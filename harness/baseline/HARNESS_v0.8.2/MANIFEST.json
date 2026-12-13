@@ -1,0 +1,424 @@
+{
+  "schema_version": "1.0.0",
+  "snapshot_id": "HARNESS_v0.8.2",
+  "harness_version": "0.8.2",
+  "created_at": "2026-12-13T06:38:28Z",
+  "created_by": "agent:build",
+  "authorization": "human-authorized public-release portability & external-user security release",
+  "supersedes": "HARNESS_v0.8.1",
+  "opencode_version": "v2.4.5",
+  "source": {
+    "root": ".",
+    "layout": "filesystem workspace; not a Git repository",
+    "workspace_is_git_repo": false
+  },
+  "scope": "interpreted harness, templates, evaluation protocols, and history schema",
+  "payload_files": 46,
+  "metadata_files": 1,
+  "files": [
+    {
+      "path": ".opencode/agents/adversarial-reviewer.md",
+      "category": "agent",
+      "restore": true,
+      "bytes": 23565,
+      "sha256": "a59776d3f6bffbde4fb839dbfbbdcc534aaca875089e9324c058432e96213556"
+    },
+    {
+      "path": ".opencode/agents/harness-evolver.md",
+      "category": "agent",
+      "restore": true,
+      "bytes": 21439,
+      "sha256": "c974bc703392d8caa3548f9cae14894380897ebcabb5db1a9bbd2a1c0ad552b5"
+    },
+    {
+      "path": ".opencode/agents/investigator.md",
+      "category": "agent",
+      "restore": true,
+      "bytes": 25598,
+      "sha256": "50383a5bfad488c9c9471f0beea1f9e30a7e83e3b3d9a5996e7de2f6a6bb5a85"
+    },
+    {
+      "path": ".opencode/agents/repo-analyst.md",
+      "category": "agent",
+      "restore": true,
+      "bytes": 23290,
+      "sha256": "0b2173976b1e196e048d9ad610931709f16ca9ef3c2f4bbc6a0bedf9e5739517"
+    },
+    {
+      "path": ".opencode/agents/test-auditor.md",
+      "category": "agent",
+      "restore": true,
+      "bytes": 23088,
+      "sha256": "4aab11bbdda71eb44f6137152260225e48d5daae257b56bcb149a98e4658eaf0"
+    },
+    {
+      "path": ".opencode/commands/explore.md",
+      "category": "command",
+      "restore": true,
+      "bytes": 2457,
+      "sha256": "980eec6874843a0caa8d922c8b154e79b988abea76d5ecdaee8da7d2a3146c3a"
+    },
+    {
+      "path": ".opencode/commands/harness-retrospective.md",
+      "category": "command",
+      "restore": true,
+      "bytes": 1628,
+      "sha256": "f6ca01a74ca3f0a2afa2db83dc94fdede586ccffda04ad8b816fd780b759872d"
+    },
+    {
+      "path": ".opencode/commands/oss-review.md",
+      "category": "command",
+      "restore": true,
+      "bytes": 1658,
+      "sha256": "0b4c8eff6aae16f4144f9d0a52dc38224d76cfa9e5199d20bb12145c7cf96a27"
+    },
+    {
+      "path": ".opencode/commands/oss-start.md",
+      "category": "command",
+      "restore": true,
+      "bytes": 2094,
+      "sha256": "7c1786fd16aa53745a5c275d144ee1fbce610f0367cfb3f924a994c034e85dbc"
+    },
+    {
+      "path": ".opencode/commands/oss-status.md",
+      "category": "command",
+      "restore": true,
+      "bytes": 3512,
+      "sha256": "ebdbc026229bb9d630ddfdb5bd41c4c6e1e4a42233f0d7de0ad2596501e59e1a"
+    },
+    {
+      "path": ".opencode/opencode.jsonc",
+      "category": "config",
+      "restore": true,
+      "bytes": 98102,
+      "sha256": "a4eaa431093f280315c4d3ad8d907b8614a9f545f14a2e3a1e14c5e37fc19f65"
+    },
+    {
+      "path": ".opencode/plugins/harness-kernel/index.ts",
+      "category": "plugin",
+      "restore": true,
+      "bytes": 133940,
+      "sha256": "63d7124d1421ff5bc728d0df4b637ad29e314e0ce5694b038c65edd32535c7bc"
+    },
+    {
+      "path": ".opencode/skills/browser-review-handoff/SKILL.md",
+      "category": "skill",
+      "restore": true,
+      "bytes": 4606,
+      "sha256": "8fddb91bc1561c8db1e34bd2e3e163bae8802258558654147155ab7db9ea01de"
+    },
+    {
+      "path": ".opencode/skills/candor/SKILL.md",
+      "category": "skill",
+      "restore": true,
+      "bytes": 6967,
+      "sha256": "dfb9dda528808884f02dac807a39751b4cd2e73f349fc2ea52950814648f5fb9"
+    },
+    {
+      "path": ".opencode/skills/continuum/SKILL.md",
+      "category": "skill",
+      "restore": true,
+      "bytes": 10437,
+      "sha256": "b9fbbd431ee8fa74b0bd8c972240f48a19931c338b491fd1d35e7e13f574cc68"
+    },
+    {
+      "path": ".opencode/skills/craft/SKILL.md",
+      "category": "skill",
+      "restore": true,
+      "bytes": 8320,
+      "sha256": "d15c37f762d2044635e804b6ef50ee59560aa4f9447c6a3816e695543c2ea324"
+    },
+    {
+      "path": ".opencode/skills/dialogue/SKILL.md",
+      "category": "skill",
+      "restore": true,
+      "bytes": 8230,
+      "sha256": "df3e90b0f1faa80355707d5763ecb833a6c333a55f20bedb64923855b5357921"
+    },
+    {
+      "path": ".opencode/skills/discern/SKILL.md",
+      "category": "skill",
+      "restore": true,
+      "bytes": 3915,
+      "sha256": "d920ab0743fb2c1a518c7b63ca87b3dd214fcefb22dc4cbcd482f9ec38ad7cb6"
+    },
+    {
+      "path": ".opencode/skills/harness-retrospective/SKILL.md",
+      "category": "skill",
+      "restore": true,
+      "bytes": 6178,
+      "sha256": "c59300f39a1937fde4729406c8b3cb0dee5f0b19de551262da23b06e8f83bc20"
+    },
+    {
+      "path": ".opencode/skills/implementation-verification/SKILL.md",
+      "category": "skill",
+      "restore": true,
+      "bytes": 4368,
+      "sha256": "a7dd209dd47e369076e60d9a92735f1594dc49ded13e1b694b9bd2556bcae66d"
+    },
+    {
+      "path": ".opencode/skills/inquiry/SKILL.md",
+      "category": "skill",
+      "restore": true,
+      "bytes": 5396,
+      "sha256": "42650a010d6600101bb0e9b3c1f4ee52d626a26c271860a0897a0bd53c181e0e"
+    },
+    {
+      "path": ".opencode/skills/issue-qualification/SKILL.md",
+      "category": "skill",
+      "restore": true,
+      "bytes": 4011,
+      "sha256": "ebe652cabcab34d26f9882635b873d6a5e777bdf2980d2ad8d954949afbb9f09"
+    },
+    {
+      "path": ".opencode/skills/repository-recon/SKILL.md",
+      "category": "skill",
+      "restore": true,
+      "bytes": 3462,
+      "sha256": "3eeb1dca05d469d58bb63df2ff775a1a4abcb2c696ca0962654090630577d408"
+    },
+    {
+      "path": ".opencode/skills/steward/SKILL.md",
+      "category": "skill",
+      "restore": true,
+      "bytes": 5168,
+      "sha256": "ed8c1a7840b52a7bf77c81fe6610682bc31f53c0d4e188005a9708f767122486"
+    },
+    {
+      "path": ".opencode/skills/trust/SKILL.md",
+      "category": "skill",
+      "restore": true,
+      "bytes": 7452,
+      "sha256": "1a14c46b82923e0a69b66687a3c186eddf3782ab58f2be2f7f9e86b00fee2ffa"
+    },
+    {
+      "path": "AGENTS.md",
+      "category": "instruction",
+      "restore": true,
+      "bytes": 6783,
+      "sha256": "77f61f578ac6a65875e63e77d3045d6738e29b558798b54d068b0d4935750936"
+    },
+    {
+      "path": "AGENT_ROUTING.md",
+      "category": "routing",
+      "restore": true,
+      "bytes": 7728,
+      "sha256": "6b0794dc801738f1daa51d0638a6a5a8711dd492a441db82d2bc1bd6bf010752"
+    },
+    {
+      "path": "ARCHITECTURE.md",
+      "category": "architecture",
+      "restore": true,
+      "bytes": 14266,
+      "sha256": "ec0fb7868e18f0324a6a4a042013805dcb77c71af367e83edb7a21c32b024556"
+    },
+    {
+      "path": "EVOLUTION_PROTOCOL.md",
+      "category": "governance",
+      "restore": true,
+      "bytes": 17686,
+      "sha256": "8bf9ec7407feb37de46674040b3aa721118d26407be0ae9a734f200d21c8ca88"
+    },
+    {
+      "path": "README.md",
+      "category": "snapshot-metadata",
+      "restore": false,
+      "bytes": 2792,
+      "sha256": "a4209982d1ee2f3a2370527118e2fc3e8b43d1841f9f0e0eb5b023011fccff18"
+    },
+    {
+      "path": "RESEARCH_BASIS.md",
+      "category": "research",
+      "restore": true,
+      "bytes": 26004,
+      "sha256": "8ebba88d138a0697a24ecf6b14d41ceed26ab4f000cff8efbb7f6d0331a0cea6"
+    },
+    {
+      "path": "WORKFLOW.md",
+      "category": "workflow",
+      "restore": true,
+      "bytes": 6977,
+      "sha256": "c902ecfd0724eafe950fd88be2a0dbce4f4fdc1d46cf79c0a3e6bce36b645580"
+    },
+    {
+      "path": "evaluations/protocols/harness-evolution.md",
+      "category": "evaluation-protocol",
+      "restore": true,
+      "bytes": 10456,
+      "sha256": "c3e518b685778710212f027c250a80371536ad1ee77d41061091ae79eb51dcca"
+    },
+    {
+      "path": "evaluations/protocols/model-comparison.md",
+      "category": "evaluation-protocol",
+      "restore": true,
+      "bytes": 9420,
+      "sha256": "ecd2446e4e25479a3a7fc3a492c3554041f039098b230b1127d7c77888591009"
+    },
+    {
+      "path": "harness/README.md",
+      "category": "harness-guide",
+      "restore": true,
+      "bytes": 4354,
+      "sha256": "a3775a1b44c1344920ae3438dc2c5a57240a39200b1c9b3bf1056d399c17da94"
+    },
+    {
+      "path": "harness/history/README.md",
+      "category": "history-guide",
+      "restore": true,
+      "bytes": 10438,
+      "sha256": "99fef0585c398278d6c4b2636d0d5725490814dd01292190f003f6451083e7b4"
+    },
+    {
+      "path": "harness/history/event.schema.json",
+      "category": "history-schema",
+      "restore": true,
+      "bytes": 9252,
+      "sha256": "2f1e9d739d5b2e35764a21ac2086415011574918d50dd78474f7eeed1ac124f2"
+    },
+    {
+      "path": "templates/browser-handoff.md",
+      "category": "template",
+      "restore": true,
+      "bytes": 1863,
+      "sha256": "486b14f9a8ef79eabd3fa6bb155cf1794658305ab10f1fe9a64d248dcfc1b4ef"
+    },
+    {
+      "path": "templates/harness-proposal.md",
+      "category": "template",
+      "restore": true,
+      "bytes": 3358,
+      "sha256": "7494ff5b3cd3847c2cac9775c1e7f702a14cc524b0b3f6224d2cc9c7223ad6f1"
+    },
+    {
+      "path": "templates/implementation-spec.md",
+      "category": "template",
+      "restore": true,
+      "bytes": 1523,
+      "sha256": "f518ac080c601b7a1ff34c9b272807e145e51bed423922ec31a90a0555352605"
+    },
+    {
+      "path": "templates/issue-brief.md",
+      "category": "template",
+      "restore": true,
+      "bytes": 1499,
+      "sha256": "7504ac0ea7847cd44af82e6787107378fa9917780411fb9ac9583e5cebecbfeb"
+    },
+    {
+      "path": "templates/pr-description.md",
+      "category": "template",
+      "restore": true,
+      "bytes": 1051,
+      "sha256": "89e11afc09e1be7fdd6e99bdf17b59c493efa4c04110c91fe5ef156e0700858a"
+    },
+    {
+      "path": "templates/repository-context.md",
+      "category": "template",
+      "restore": true,
+      "bytes": 1781,
+      "sha256": "1f26f0c560588254f17c7ff5507436b2bbcfc9e059f5afc889e954930d11d0b0"
+    },
+    {
+      "path": "templates/retrospective.md",
+      "category": "template",
+      "restore": true,
+      "bytes": 1335,
+      "sha256": "2ef11e1a14fbe860fbc9bcaf97d1105cf9539185d3171900ec8712ceea4b9cd5"
+    },
+    {
+      "path": "templates/review-report.md",
+      "category": "template",
+      "restore": true,
+      "bytes": 1226,
+      "sha256": "eb9ad410fc3d7bf00d91b5d2ec5e7eb3314b4b760f3a3aab98b93993a83f6866"
+    },
+    {
+      "path": "templates/task-manifest.json",
+      "category": "template",
+      "restore": true,
+      "bytes": 2133,
+      "sha256": "cfe3884901f1d9185344dbcf524439d52a06178d16a134af4fdd864393583558"
+    },
+    {
+      "path": "templates/test-evidence.md",
+      "category": "template",
+      "restore": true,
+      "bytes": 1416,
+      "sha256": "7d6b5661e7c873f942e51505929a96bb3c5b037dd7f4fa22d6ec8cf560a0ece2"
+    }
+  ],
+  "excluded": [
+    {
+      "path": "README.md",
+      "reason": "Active workspace orientation document; the snapshot root README.md is snapshot metadata. Hash recorded here for evidence.",
+      "sha256": "325e919345d20cceb375edfc66ded304d00a5718c36216e06b4ee7e83027b429"
+    },
+    {
+      "path": "scripts/**",
+      "reason": "Executable tools, tracked in harness/integrity/scripts.json."
+    },
+    {
+      "path": "tests/**",
+      "reason": "Regression tests; executable verification surface."
+    },
+    {
+      "path": "harness/integrity/**",
+      "reason": "Script integrity manifest; tracked separately from interpreted payload."
+    },
+    {
+      "path": "harness/releases/**",
+      "reason": "Release evidence and security backlog."
+    },
+    {
+      "path": "harness/history/events.jsonl",
+      "reason": "Append-only history; captured by events, not by a snapshot.",
+      "sha256": "430d140783bb16f9bdcc03311cafa89d0dc0db35e2efc23a039c4e65b977b9bc"
+    },
+    {
+      "path": "harness/history/index.json",
+      "reason": "Derived cache rebuilt from events.jsonl.",
+      "sha256": "f1a8a16442ef612b84c62eff30ab9fa1b9881d28fd4ffaf113136277b7c118a4"
+    },
+    {
+      "path": "harness/baseline/**",
+      "reason": "Snapshot storage."
+    },
+    {
+      "path": "harness/accepted/**",
+      "reason": "Human-approved snapshot storage."
+    },
+    {
+      "path": "harness/proposals/**, harness/experiments/**",
+      "reason": "Evolution workspace."
+    },
+    {
+      "path": "repositories/**, worktrees/**",
+      "reason": "Upstream clones and contribution branches; data, not harness state."
+    },
+    {
+      "path": "contributions/**",
+      "reason": "Per-contribution evidence packages."
+    },
+    {
+      "path": "lab/**",
+      "reason": "Mutable autonomous engineering & research workbench (investigations, scratch probes, reusable tools, conceptual memory)."
+    },
+    {
+      "path": "evaluations/cases/**, evaluations/runs/**",
+      "reason": "Evaluation data and outputs, not harness state."
+    }
+  ],
+  "restore": {
+    "tool": "scripts/restore-snapshot.py",
+    "payload_only": true,
+    "not_restored": [
+      "README.md",
+      "MANIFEST.json",
+      "SHA256SUMS"
+    ]
+  },
+  "verification": {
+    "manifest": "scripts/check-baseline.py",
+    "hashes": "sha256sum -c SHA256SUMS",
+    "workspace": "scripts/verify-workspace.sh"
+  }
+}

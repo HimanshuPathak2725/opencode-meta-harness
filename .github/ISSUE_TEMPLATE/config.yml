@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a Security Vulnerability (Private)
+    url: https://github.com/HimanshuPathak2725/opencode-meta-harness/security/advisories/new
+    about: Do NOT open a public issue for sandbox escapes, policy/plugin bypasses, B3/DLP leaks, or cryptographic integrity bugs. Use GitHub Private Vulnerability Reporting per SECURITY.md.

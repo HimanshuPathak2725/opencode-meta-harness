@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" fill="none" role="img" aria-labelledby="d2-title d2-desc">
+  <title id="d2-title">Three-Membrane Trust Model &amp; 5-Surface Host Wall</title>
+  <desc id="d2-desc">Security boundary schematic dividing two workspace-resident surfaces on the left from three agent-denied host state stores under ~/.local/state/ on the right across the Host Wall, with explicit local_same_uid_ed25519 threat model boundaries.</desc>
+  <defs>
+    <marker id="d2-arr-blue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L7 4 L0 7 Z" fill="#B33014"/>
+    </marker>
+    <marker id="d2-arr-ro" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0.5 1 L7 4 L0.5 7 Z" fill="#FBF9F4" stroke="#185643" stroke-width="1.3"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="958" height="498" rx="8" fill="#FBF9F4" stroke="#D6CFC0" stroke-width="1.5"/>
+  <text x="24" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#5E594F">FIG. 2 · THREE-MEMBRANE TRUST MODEL &amp; 5-SURFACE HOST WALL (local_same_uid_ed25519)</text>
+
+  <!-- LEFT ZONE: WORKSPACE -->
+  <rect x="20" y="48" width="408" height="332" rx="6" fill="#F9EAE5" fill-opacity="0.35" stroke="#B33014" stroke-width="2"/>
+  <text x="36" y="72" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#9B2710">WORKSPACE ZONE (INSIDE REPOSITORY / TARBALL)</text>
+
+  <!-- Surface 1 -->
+  <rect x="36" y="88" width="376" height="78" rx="5" fill="#FBF9F4" stroke="#5B9481" stroke-width="1.5"/>
+  <rect x="292" y="96" width="108" height="20" rx="10" fill="#E5F0EB" stroke="#5B9481"/>
+  <text x="346" y="110" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#144A39">AGENT R/W</text>
+  <text x="48" y="110" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#141311">1. Working Scratchpad</text>
+  <text x="48" y="129" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#144A39">lab/memory/entries.jsonl · lab/tools/*.py</text>
+  <text x="48" y="149" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#3F3C36">Mutable notes &amp; diagnostic scripts (DLP-scrubbed)</text>
+
+  <!-- Surface 2 -->
+  <rect x="36" y="178" width="376" height="78" rx="5" fill="#FBF9F4" stroke="#CC7A68" stroke-width="1.5"/>
+  <rect x="292" y="186" width="108" height="20" rx="10" fill="#F9EAE5" stroke="#CC7A68"/>
+  <text x="346" y="200" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#9B2710">EDIT DENIED</text>
+  <text x="48" y="200" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#141311">2. Governance Audit Ledger</text>
+  <text x="48" y="219" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#9B2710">harness/history/events.jsonl</text>
+  <text x="48" y="239" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#3F3C36">Append-only SHA-256 chain · Human / append-event.py</text>
+
+  <!-- Governed Payload & Local Config -->
+  <rect x="36" y="268" width="376" height="96" rx="5" fill="#FBF9F4" stroke="#CC7A68" stroke-width="1.5"/>
+  <rect x="268" y="276" width="132" height="20" rx="10" fill="#F7EFE0" stroke="#BA8B3E"/>
+  <text x="334" y="290" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#7D4712">ASK / HARD-DENY</text>
+  <text x="48" y="290" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#141311">Governed Payload &amp; Local Pins</text>
+  <text x="48" y="311" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#3F3C36">HARNESS_v0.8.2/ (immutable) · local-contributor.json</text>
+  <text x="48" y="330" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#3F3C36">harness/integrity/{witness,human-approval,m3-witness}.pub</text>
+  <text x="48" y="349" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#9B2710">Agent edit/shell hard-denied; gitignored per workstation</text>
+
+  <!-- CENTER: HOST WALL -->
+  <rect x="444" y="48" width="72" height="332" rx="4" fill="#F9EAE5" stroke="#B33014" stroke-width="2"/>
+  <text x="480" y="135" text-anchor="middle" transform="rotate(-90 480 135)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#9B2710">HOST WALL</text>
+  <text x="480" y="255" text-anchor="middle" transform="rotate(-90 480 255)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#9B2710">bwrap mask · V2 policies · 0700</text>
+
+  <!-- RIGHT ZONE: HOST STATE (~/.local/state/) -->
+  <rect x="532" y="48" width="408" height="332" rx="6" fill="#F5EAD9" fill-opacity="0.45" stroke="#7D4712" stroke-width="2"/>
+  <text x="548" y="72" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#6D3C0E">HOST STATE ZONE (~/.local/state/ · 0700/0600)</text>
+
+  <!-- Surface 3 -->
+  <rect x="548" y="88" width="376" height="82" rx="4" fill="#FBF9F4" stroke="#B88A56" stroke-width="1.5"/>
+  <rect x="548" y="88" width="5" height="82" rx="2" fill="#7D4712"/>
+  <rect x="782" y="96" width="130" height="20" rx="10" fill="#F9EAE5" stroke="#CC7A68"/>
+  <text x="847" y="110" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#9B2710">WRITE-ONLY SPOOL</text>
+  <text x="564" y="110" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#141311">3. Raw Capture Drop-Box</text>
+  <text x="564" y="130" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#6D3C0E">~/.local/state/opencode/harness-spool/</text>
+  <text x="564" y="152" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#3F3C36">Plugin appends DLP-scrubbed events; agent read/shell denied</text>
+
+  <!-- Surface 4 -->
+  <rect x="548" y="182" width="376" height="86" rx="4" fill="#FBF9F4" stroke="#7D4712" stroke-width="1.75"/>
+  <rect x="548" y="182" width="5" height="86" rx="2" fill="#7D4712"/>
+  <rect x="784" y="190" width="128" height="20" rx="10" fill="#E5F0EB" stroke="#5B9481"/>
+  <text x="848" y="204" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#185643">RO --m2-safe ONLY</text>
+  <text x="564" y="204" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#141311">4. Trusted Learning Store (Membrane 3)</text>
+  <text x="564" y="224" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#6D3C0E">~/.local/state/meta-harness/</text>
+  <text x="564" y="246" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#3F3C36">Episodes, Diagnoses, KnowledgeUnits · atomic .tx/ · Ed25519</text>
+
+  <!-- Surface 5 -->
+  <rect x="548" y="280" width="376" height="84" rx="4" fill="#FBF9F4" stroke="#B33014" stroke-width="1.5"/>
+  <rect x="548" y="280" width="5" height="84" rx="2" fill="#B33014"/>
+  <rect x="798" y="288" width="114" height="20" rx="10" fill="#F9EAE5" stroke="#CC7A68"/>
+  <text x="855" y="302" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#9B2710">ZERO AGENT ACCESS</text>
+  <text x="564" y="302" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#141311">5. Host Trust Anchor</text>
+  <text x="564" y="322" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#9B2710">~/.local/state/oss-contribution-harness/</text>
+  <text x="564" y="344" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#3F3C36">Private Ed25519 keys · Merkle witness · Optional eval-vault</text>
+
+  <!-- Controlled apertures across wall -->
+  <line x1="412" y1="126" x2="544" y2="126" stroke="#B33014" stroke-width="1.75" marker-end="url(#d2-arr-blue)"/>
+  <line x1="548" y1="226" x2="416" y2="226" stroke="#185643" stroke-width="1.75" marker-end="url(#d2-arr-ro)"/>
+
+  <!-- Bottom Honest Threat Model Callout -->
+  <rect x="20" y="396" width="920" height="84" rx="6" fill="#F7EFE0" stroke="#BA8B3E" stroke-width="1.5"/>
+  <text x="36" y="420" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#7D4712">HONEST THREAT MODEL BOUNDARY · local_same_uid_ed25519</text>
+  <text x="36" y="442" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#141311">• OS-enforced inside Linux bwrap:strict / opencode-eval; application/policy-enforced in OpenCode V2 sessions.</text>
+  <text x="36" y="463" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#3F3C36">• Does NOT defend against a manually approved arbitrary host shell command under the same UID or local rollback without remote C2SP cosigning.</text>
+</svg>

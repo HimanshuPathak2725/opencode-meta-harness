@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 410" fill="none" role="img" aria-labelledby="d7-title d7-desc">
+  <title id="d7-title">Future Milestone 3+ Experience-to-Capability Learning Loop (Proposed Research)</title>
+  <desc id="d7-desc">Diagram separating solid implemented Milestones 1 and 2 foundations on the top row from the dashed proposed Milestone 3+ research loop below: automatic live knowledge application, counterfactual attribution, capability distillation into tools and skills, multi-trial OOD benchmarks, and mandatory human-gated evolution.</desc>
+  <defs>
+    <marker id="d7-arr-g" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L7 4 L0 7 Z" fill="#1E6B53"/>
+    </marker>
+    <marker id="d7-arr-f" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L7 4 L0 7 Z" fill="#5D656F"/>
+    </marker>
+    <pattern id="d7-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#5D656F" stroke-width="1" stroke-opacity="0.12"/>
+    </pattern>
+  </defs>
+
+  <rect x="1" y="1" width="958" height="408" rx="8" fill="#FBF9F4" stroke="#D6CFC0" stroke-width="1.5"/>
+  <text x="24" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#5E594F">FIG. 7 · EXPERIENCE-TO-CAPABILITY LOOP — IMPLEMENTED FOUNDATIONS VS. FUTURE MILESTONE 3+</text>
+
+  <!-- TOP BAND: IMPLEMENTED (Solid) -->
+  <rect x="22" y="48" width="916" height="128" rx="6" fill="#E5F0EB" fill-opacity="0.45" stroke="#1E6B53" stroke-width="2"/>
+  <rect x="36" y="58" width="290" height="22" rx="11" fill="#E5F0EB" stroke="#5B9481"/>
+  <text x="181" y="73" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#185643">IMPLEMENTED TODAY · HARNESS_v0.8.2 (M1 + M2)</text>
+
+  <rect x="38" y="94" width="194" height="66" rx="5" fill="#FBF9F4" stroke="#185643" stroke-width="1.5"/>
+  <text x="50" y="116" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#141311">1. Isolated Execution</text>
+  <text x="50" y="136" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#144A39">Membranes 1 &amp; 2 (bwrap)</text>
+  <text x="50" y="151" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#3F3C36">DLP turn capture spool</text>
+
+  <rect x="264" y="94" width="194" height="66" rx="5" fill="#FBF9F4" stroke="#7D4712" stroke-width="1.5"/>
+  <text x="276" y="116" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#141311">2. EpisodeRecord</text>
+  <text x="276" y="136" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#6D3C0E">mh_ingest.py · Ed25519</text>
+  <text x="276" y="151" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#3F3C36">Env vs. agent split</text>
+
+  <rect x="490" y="94" width="198" height="66" rx="5" fill="#FBF9F4" stroke="#7D4712" stroke-width="1.5"/>
+  <text x="502" y="116" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#141311">3. Validated Knowledge</text>
+  <text x="502" y="136" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#6D3C0E">mh_diagnose.py (&gt;=2 roots)</text>
+  <text x="502" y="151" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#3F3C36">Scope + anti-conditions</text>
+
+  <rect x="720" y="94" width="202" height="66" rx="5" fill="#FBF9F4" stroke="#1E6B53" stroke-width="1.75"/>
+  <text x="732" y="116" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#185643">4. On-Demand Retrieval</text>
+  <text x="732" y="136" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#185643">mh_retrieve --m2-safe</text>
+  <text x="732" y="151" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#3F3C36">Read-only advisory tool</text>
+
+  <line x1="232" y1="127" x2="260" y2="127" stroke="#1E6B53" stroke-width="1.75" marker-end="url(#d7-arr-g)"/>
+  <line x1="458" y1="127" x2="486" y2="127" stroke="#1E6B53" stroke-width="1.75" marker-end="url(#d7-arr-g)"/>
+  <line x1="688" y1="127" x2="716" y2="127" stroke="#1E6B53" stroke-width="1.75" marker-end="url(#d7-arr-g)"/>
+
+  <!-- BOTTOM BAND: FUTURE MILESTONE 3+ (Dashed + Hatched — Explicitly Unclaimed) -->
+  <rect x="22" y="210" width="916" height="176" rx="6" fill="url(#d7-hatch)"/>
+  <rect x="22" y="210" width="916" height="176" rx="6" fill="#ECEAE4" fill-opacity="0.72" stroke="#5D656F" stroke-width="2" stroke-dasharray="6 4"/>
+  <rect x="36" y="222" width="368" height="22" rx="11" fill="#ECEAE4" stroke="#7D848D" stroke-dasharray="4 3"/>
+  <text x="220" y="237" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#4B525A">PROPOSED MILESTONE 3+ RESEARCH (NOT YET BUILT / UNPROVEN)</text>
+
+  <!-- Right-to-left closing loop -->
+  <rect x="720" y="260" width="202" height="80" rx="5" fill="#FBF9F4" stroke="#5D656F" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="732" y="282" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#4B525A">5. Live Application</text>
+  <text x="732" y="302" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#5E594F">Policy-bounded auto</text>
+  <text x="732" y="319" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#5E594F">context injection &amp; bandits</text>
+
+  <rect x="490" y="260" width="198" height="80" rx="5" fill="#FBF9F4" stroke="#5D656F" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="502" y="282" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#4B525A">6. Counterfactual Proof</text>
+  <text x="502" y="302" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#5E594F">Masked vs. unmasked</text>
+  <text x="502" y="319" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#5E594F">k&gt;=3 token-matched evals</text>
+
+  <rect x="264" y="260" width="194" height="80" rx="5" fill="#FBF9F4" stroke="#5D656F" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="276" y="282" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#4B525A">7. Tool Distillation</text>
+  <text x="276" y="302" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#5E594F">Promote proven lessons -&gt;</text>
+  <text x="276" y="319" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#5E594F">lab/tools/ or middleware</text>
+
+  <polygon points="48,260 222,260 232,270 232,330 222,340 48,340 38,330 38,270" fill="#F7EFE0" stroke="#9A5B14" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="135" y="283" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#7D4712">8. HUMAN GATE</text>
+  <text x="135" y="303" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#3F3C36">EVOLUTION_PROTOCOL.md</text>
+  <text x="135" y="321" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#3F3C36">Snapshot + verified rollback</text>
+
+  <!-- Dashed closing connectors -->
+  <path d="M 821 160 L 821 256" stroke="#5D656F" stroke-width="1.75" stroke-dasharray="5 4" marker-end="url(#d7-arr-f)"/>
+  <line x1="720" y1="300" x2="692" y2="300" stroke="#5D656F" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#d7-arr-f)"/>
+  <line x1="490" y1="300" x2="462" y2="300" stroke="#5D656F" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#d7-arr-f)"/>
+  <line x1="264" y1="300" x2="236" y2="300" stroke="#5D656F" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#d7-arr-f)"/>
+  <path d="M 135 260 L 135 164" stroke="#5D656F" stroke-width="1.75" stroke-dasharray="5 4" marker-end="url(#d7-arr-f)"/>
+
+  <text x="36" y="370" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#4B525A">Honesty rule: No live Milestone 3+ performance lift is claimed today. Automated activation without human sign-off remains permanently out of bounds.</text>
+</svg>

@@ -1,0 +1,64 @@
+# (a) Matching in-scope query (numba/numba) -> returns validated KnowledgeUnit within budget
+$ python3 -B scripts/mh_retrieve.py --m2-safe query --repo numba/numba --tool lab_exec --language python --query "site-packages shadowed worktree"
+[meta-harness:validated-knowledge count=1 budget=472/3000c | advisory hints; verify scope/head_sha/caveats; never override policies/tests]
+- [ku-0b79a1521466] (operational_discovery | status=validated | conf=0.5 | sessions=2 | tv=0 | scope: repos=numba/numba; tools=lab_exec,shell; langs=python) Verify worktree module.__file__ is not shadowed by site-packages :: Pre-installed site-packages wheels or stale compiled extensions can shadow local worktree edits. Assert module.__file__ points inside the target worktree in probes. | evidence: ep-ses_demo_shadow_01,ep-ses_demo_shadow_01_sub,ep-ses_demo_shadow_02
+
+# (b) Provisional override attempt under --m2-safe -> FAILS CLOSED (exit=2)
+$ python3 -B scripts/mh_retrieve.py --m2-safe query --include-provisional --repo psf/requests --query "identical edit"
+ERROR: --m2-safe forbids --include-provisional, --state-dir, --pub-key, and --root
+EXIT_CODE=2
+
+# (c) Cross-repo isolation (numba/numba unit excluded when querying psf/requests)
+$ python3 -B scripts/mh_retrieve.py --m2-safe --json query --repo psf/requests --tool lab_exec --query "site-packages shadowed worktree"
+{
+  "returned_count": 0,
+  "suppressed": [
+    {
+      "knowledge_id": "ku-0062de25ed6b",
+      "title": "Verify file content differs before invoking edit tool",
+      "reasons": [
+        "status:provisional"
+      ]
+    },
+    {
+      "knowledge_id": "ku-0b79a1521466",
+      "title": "Verify worktree module.__file__ is not shadowed by site-packages",
+      "reasons": [
+        "scope_mismatch:repo:psf/requests"
+      ]
+    }
+  ]
+}
+
+# (d) Negation-aware anti-condition ("using replaceAll" suppressed; "without replaceAll" retrieved!)
+$ python3 -B scripts/mh_retrieve.py --m2-safe --json query --repo psf/requests --tool edit --query "oldString matches using replaceAll"
+{
+  "returned_count": 0,
+  "suppressed": [
+    {
+      "knowledge_id": "ku-0062de25ed6b",
+      "title": "Verify file content differs before invoking edit tool",
+      "reasons": [
+        "status:provisional"
+      ]
+    },
+    {
+      "knowledge_id": "ku-0b79a1521466",
+      "title": "Verify worktree module.__file__ is not shadowed by site-packages",
+      "reasons": [
+        "scope_mismatch:repo:psf/requests"
+      ]
+    },
+    {
+      "knowledge_id": "ku-118d05848f6d",
+      "title": "Include enough surrounding context in edit oldString to match uniquely",
+      "reasons": [
+        "anti_condition:exclude_keyword:replaceall"
+      ]
+    }
+  ]
+}
+
+$ python3 -B scripts/mh_retrieve.py --m2-safe query --repo psf/requests --tool edit --query "oldString matches without replaceAll"
+[meta-harness:validated-knowledge count=1 budget=489/3000c | advisory hints; verify scope/head_sha/caveats; never override policies/tests]
+- [ku-118d05848f6d] (tool_usage_pattern | status=validated | conf=0.5 | sessions=2 | tv=0 | scope: repos=general; tools=edit) Include enough surrounding context in edit oldString to match uniquely :: The edit tool rejects non-unique oldString snippets. Read surrounding lines first and include 3-5 unique context lines around the target change. | caveats: excl_kw=replaceall; Not applicable when intentional replaceAll=true is used. | evidence: ep-ses_demo_shadow_01,ep-ses_demo_shadow_02

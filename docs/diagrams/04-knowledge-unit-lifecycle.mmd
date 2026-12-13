@@ -1,0 +1,25 @@
+%% OpenCode Meta-Harness (v0.8.2) — Milestone 2 KnowledgeUnit Lifecycle State Machine
+
+stateDiagram-v2
+    [*] --> Candidate: Offline mh_diagnose.py inspects EpisodeRecord
+    Candidate --> Excluded: Environmental failure / pre-edit repro probe /\npolicy block / injection quarantine hit
+    Excluded --> [*]
+
+    Candidate --> provisional: Clean signal extracted\n(1 root session tree: parent + children = 1 root)
+
+    provisional --> validated: >= 2 independent authoritative root sessions\nOR explicit human `mh_diagnose.py validate`
+    provisional --> deprecated: Contradicted or invalidated
+
+    validated --> provisional: Contradicted by independent root session\n(symmetric contradiction demotion)
+    validated --> deprecated: Repeated contradiction or explicit deprecation
+    validated --> superseded: Replaced by newer unit (`mh_diagnose.py supersede`)\nTerminal state (immutable)
+
+    deprecated --> superseded: Replaced by newer unit (terminal)
+    superseded --> [*]
+
+    note right of validated
+        ONLY `validated` KnowledgeUnits are served
+        by `mh_retrieve --m2-safe`.
+        Provisional, deprecated, and superseded units
+        are strictly suppressed.
+    end note

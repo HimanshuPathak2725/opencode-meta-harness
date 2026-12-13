@@ -1,0 +1,15 @@
+[metadata]
+id = "eng_01_lru_ttl_eviction"
+track = "eng"
+difficulty = "medium"
+description = "Fix LRU+TTL eviction ordering, expired-key pruning, and maxsize=0 handling in ttlcache."
+
+[agent]
+timeout_sec = 180
+
+[verifier]
+timeout_sec = 45
+
+[two_membrane]
+kind = "coding"
+quarantine_nested = true

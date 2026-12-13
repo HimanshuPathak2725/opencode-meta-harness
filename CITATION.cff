@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this software or benchmark suite in your research, please cite it using the metadata below."
+type: software
+title: "opencode-meta-harness: Three-Membrane Autonomous Engineering Harness and Self-Improving Meta-Harness Research Platform"
+version: "0.8.2"
+date-released: "2026-12-13"
+license: Apache-2.0
+repository-code: "https://github.com/HimanshuPathak2725/opencode-meta-harness"
+url: "https://github.com/HimanshuPathak2725/opencode-meta-harness"
+authors:
+  - family-names: Pathak
+    given-names: Himanshu
+    alias: HimanshuPathak2725
+keywords:
+  - opencode
+  - autonomous-engineering
+  - meta-harness
+  - bubblewrap
+  - agent-security
+  - agent-evaluation
+  - harbor-benchmark
+abstract: >-
+  A Linux bubblewrap kernel-isolated autonomous engineering harness and
+  extensible self-improving meta-harness research platform for OpenCode V2,
+  combining hard OS/policy/cryptographic perimeter controls (Membrane 1),
+  metered reversible-context execution (Membrane 2), and Ed25519-verified
+  experience capture, anti-contaminated offline diagnosis, and read-only
+  validated cross-session retrieval foundations (Membrane 3, M1+M2).

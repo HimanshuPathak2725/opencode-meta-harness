@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none" role="img" aria-labelledby="d1-title d1-desc">
+  <title id="d1-title">OpenCode Meta-Harness — Complete Three-Membrane Architecture (v0.8.2)</title>
+  <desc id="d1-desc">Master architecture diagram showing Membrane 1 hard kernel and policy perimeter enclosing Membrane 2 fluid cognitive interior, separated by the Host Wall air-gap from Membrane 3 Trusted Learning Store built in Milestones 1 and 2, with a dashed Future Milestone 3+ research loop below.</desc>
+  <defs>
+    <marker id="d1-arr-m3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L7 4 L0 7 Z" fill="var(--m3-stroke, #7D4712)"/>
+    </marker>
+    <marker id="d1-arr-ro" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0.5 1 L7 4 L0.5 7 Z" fill="var(--bg-surface, #FBF9F4)" stroke="var(--m2-stroke, #185643)" stroke-width="1.3"/>
+    </marker>
+    <marker id="d1-arr-fut" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L7 4 L0 7 Z" fill="var(--future-stroke, #5D656F)"/>
+    </marker>
+    <pattern id="d1-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="var(--future-stroke, #5D656F)" stroke-width="1" stroke-opacity="0.14"/>
+    </pattern>
+  </defs>
+
+  <!-- Outer GitHub-safe & theme-adaptive plate -->
+  <rect class="svg-outer-frame" x="1" y="1" width="958" height="538" rx="4" fill="var(--bg-surface, #FBF9F4)" stroke="var(--border-subtle, #D6CFC0)" stroke-width="1.2"/>
+
+  <!-- Plate header -->
+  <text x="24" y="30" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="var(--text-muted, #5E594F)">FIG. 1 · THREE-MEMBRANE META-HARNESS ARCHITECTURE (HARNESS_v0.8.2)</text>
+  <rect x="658" y="14" width="132" height="22" rx="3" fill="var(--m2-bg, #E5F0EB)" stroke="var(--m2-border, #5B9481)"/>
+  <text x="724" y="29" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="600" fill="var(--m2-ink, #144A39)">SOLID = SHIPPED</text>
+  <rect x="798" y="14" width="138" height="22" rx="3" fill="var(--future-bg, #ECEAE4)" stroke="var(--future-border, #7D848D)" stroke-dasharray="4 3"/>
+  <text x="867" y="29" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="600" fill="var(--future-ink, #4B525A)">DASHED = FUTURE</text>
+
+  <!-- MEMBRANE 1 SHELL -->
+  <g data-trace-node="m1-frame">
+    <polygon points="32,52 512,52 524,64 524,380 512,392 32,392 20,380 20,64" fill="var(--m1-bg, #F9EAE5)" fill-opacity="0.45" stroke="var(--m1-stroke, #B33014)" stroke-width="2"/>
+    <rect x="34" y="64" width="166" height="22" rx="3" fill="var(--m1-bg, #F9EAE5)" stroke="var(--m1-border, #CC7A68)"/>
+    <text x="117" y="79" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700" fill="var(--m1-ink, #9B2710)">MEMBRANE 1 · PERIMETER</text>
+    <text x="212" y="79" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="var(--text-primary, #141311)">Hard Kernel, Policy &amp; Cryptographic Wall</text>
+  </g>
+
+  <g data-trace-node="m1-bwrap">
+    <rect x="36" y="96" width="228" height="46" rx="3" fill="var(--bg-surface, #FBF9F4)" stroke="var(--m1-border, #CC7A68)" stroke-width="1.35"/>
+    <text x="48" y="115" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="var(--m1-ink, #9B2710)">Linux bwrap:strict Sandbox</text>
+    <text x="48" y="132" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10" fill="var(--text-secondary, #3F3C36)">--unshare-net · --clearenv · RO / · 2.5 GiB</text>
+  </g>
+
+  <g data-trace-node="m1-policy">
+    <rect x="276" y="96" width="232" height="46" rx="3" fill="var(--bg-surface, #FBF9F4)" stroke="var(--m1-border, #CC7A68)" stroke-width="1.35"/>
+    <text x="288" y="115" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="var(--m1-ink, #9B2710)">OpenCode V2 Hard Policies</text>
+    <text x="288" y="132" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10" fill="var(--text-secondary, #3F3C36)">855 perms · 175 policies · fail-closed PRs</text>
+  </g>
+
+  <g data-trace-node="m1-quarantine">
+    <rect x="36" y="338" width="472" height="40" rx="3" fill="var(--bg-surface, #FBF9F4)" stroke="var(--m1-border, #CC7A68)" stroke-width="1.35"/>
+    <text x="48" y="356" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="var(--m1-ink, #9B2710)">Quarantine &amp; Provenance Perimeter</text>
+    <text x="48" y="371" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10" fill="var(--text-secondary, #3F3C36)">0-byte B3/secret masks · sanitized .git/config overlay · GIT_CEILING_DIRECTORIES · Ed25519</text>
+  </g>
+
+  <!-- MEMBRANE 2 SHELL -->
+  <g data-trace-node="m2-frame">
+    <rect x="36" y="154" width="472" height="172" rx="4" fill="var(--m2-bg, #E5F0EB)" fill-opacity="0.58" stroke="var(--m2-stroke, #185643)" stroke-width="1.9"/>
+    <rect x="48" y="164" width="160" height="22" rx="3" fill="var(--m2-bg, #E5F0EB)" stroke="var(--m2-border, #5B9481)"/>
+    <text x="128" y="179" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700" fill="var(--m2-ink, #144A39)">MEMBRANE 2 · INTERIOR</text>
+    <text x="218" y="179" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="var(--text-primary, #141311)">Fluid Cognitive Workshop (harness-kernel)</text>
+  </g>
+
+  <g data-trace-node="m2-lab">
+    <rect x="50" y="196" width="214" height="52" rx="3" fill="var(--bg-surface, #FBF9F4)" stroke="var(--m2-border, #5B9481)" stroke-width="1.4"/>
+    <text x="62" y="216" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="var(--m2-ink, #144A39)">lab_exec</text>
+    <text x="62" y="234" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif" font-size="11" fill="var(--text-secondary, #3F3C36)">Single-call bwrap bash/Python · 1..7200s</text>
+  </g>
+
+  <g data-trace-node="m2-ctx">
+    <rect x="276" y="196" width="220" height="52" rx="3" fill="var(--bg-surface, #FBF9F4)" stroke="var(--m2-border, #5B9481)" stroke-width="1.4"/>
+    <text x="288" y="216" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="var(--m2-ink, #144A39)">ctx_lens + [meter] + B3</text>
+    <text x="288" y="234" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif" font-size="11" fill="var(--text-secondary, #3F3C36)">Reversible folding · Runtime B3 firewall</text>
+  </g>
+
+  <g data-trace-node="m2-subagents">
+    <rect x="50" y="258" width="214" height="54" rx="3" fill="var(--bg-surface, #FBF9F4)" stroke="var(--m2-border, #5B9481)" stroke-width="1.4"/>
+    <text x="62" y="278" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="var(--text-primary, #141311)">5 Least-Authority Subagents</text>
+    <text x="62" y="295" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="var(--text-secondary, #3F3C36)">zero-network · 13 allowlisted skills</text>
+  </g>
+
+  <g data-trace-node="m2-retrieve">
+    <rect x="276" y="258" width="220" height="54" rx="3" fill="var(--m2-bg, #E5F0EB)" stroke="var(--m2-stroke, #185643)" stroke-width="1.6"/>
+    <text x="288" y="278" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="var(--m2-ink, #144A39)">mh_retrieve (--m2-safe)</text>
+    <text x="288" y="295" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif" font-size="11" fill="var(--m2-ink, #144A39)">On-demand read-only validated lookup</text>
+  </g>
+
+  <!-- HOST WALL AIR-GAP -->
+  <g data-trace-node="wall-airgap">
+    <line x1="552" y1="52" x2="552" y2="392" stroke="var(--m1-stroke, #B33014)" stroke-width="2.5"/>
+    <rect x="520" y="399" width="66" height="19" rx="2" fill="var(--m1-bg, #F9EAE5)" stroke="var(--m1-border, #CC7A68)"/>
+    <text x="553" y="412" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="9.5" font-weight="700" fill="var(--m1-ink, #9B2710)">HOST WALL</text>
+  </g>
+
+  <!-- MEMBRANE 3 SHELL -->
+  <g data-trace-node="m3-frame">
+    <rect x="596" y="52" width="344" height="340" rx="4" fill="var(--m3-bg, #F5EAD9)" fill-opacity="0.45" stroke="var(--m3-stroke, #7D4712)" stroke-width="2"/>
+    <rect x="596" y="52" width="7" height="340" fill="var(--m3-stroke, #7D4712)"/>
+    <rect x="614" y="64" width="218" height="22" rx="3" fill="var(--m3-bg, #F5EAD9)" stroke="var(--m3-border, #B88A56)"/>
+    <text x="723" y="79" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700" fill="var(--m3-ink, #6D3C0E)">MEMBRANE 3 · MILESTONES 1 &amp; 2</text>
+    <text x="614" y="102" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="var(--text-primary, #141311)">External Trusted Learning Plane (~/.local/state/)</text>
+  </g>
+
+  <g data-trace-node="m3-spool">
+    <rect x="614" y="114" width="312" height="54" rx="3" fill="var(--bg-surface, #FBF9F4)" stroke="var(--m3-border, #B88A56)" stroke-width="1.4"/>
+    <text x="626" y="133" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700" fill="var(--m3-ink, #6D3C0E)">1. Capture Spool (Milestone 1)</text>
+    <text x="626" y="149" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10" fill="var(--text-secondary, #3F3C36)">opencode/harness-spool/ · DLP · fsync · 0700/0600</text>
+  </g>
+
+  <g data-trace-node="m3-ingest">
+    <line x1="770" y1="168" x2="770" y2="180" stroke="var(--m3-stroke, #7D4712)" stroke-width="1.5" marker-end="url(#d1-arr-m3)"/>
+    <rect x="614" y="182" width="312" height="56" rx="3" fill="var(--bg-surface, #FBF9F4)" stroke="var(--m3-border, #B88A56)" stroke-width="1.4"/>
+    <text x="626" y="201" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700" fill="var(--m3-ink, #6D3C0E)">2. EpisodeRecord Ingest (mh_ingest.py)</text>
+    <text x="626" y="218" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif" font-size="11" fill="var(--text-secondary, #3F3C36)">Separates env failures (429/OOM/timeout) from mistakes</text>
+  </g>
+
+  <g data-trace-node="m3-diag">
+    <line x1="770" y1="238" x2="770" y2="250" stroke="var(--m3-stroke, #7D4712)" stroke-width="1.5" marker-end="url(#d1-arr-m3)"/>
+    <rect x="614" y="252" width="312" height="58" rx="3" fill="var(--bg-surface, #FBF9F4)" stroke="var(--m3-border, #B88A56)" stroke-width="1.4"/>
+    <text x="626" y="271" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700" fill="var(--m3-ink, #6D3C0E)">3. Offline Diagnosis (mh_diagnose.py)</text>
+    <text x="626" y="288" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif" font-size="11" fill="var(--text-secondary, #3F3C36)">Injection quarantine · &gt;=2 independent root sessions</text>
+  </g>
+
+  <g data-trace-node="m3-store">
+    <line x1="770" y1="310" x2="770" y2="322" stroke="var(--m3-stroke, #7D4712)" stroke-width="1.5" marker-end="url(#d1-arr-m3)"/>
+    <rect x="614" y="324" width="312" height="54" rx="3" fill="var(--m2-bg, #E5F0EB)" stroke="var(--m2-border, #5B9481)" stroke-width="1.5"/>
+    <text x="626" y="343" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700" fill="var(--m2-ink, #144A39)">4. Trusted Learning Store (meta-harness/)</text>
+    <text x="626" y="360" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10" fill="var(--m2-ink, #144A39)">atomic .tx/ · SHA-256 chain · Ed25519 (m3-witness.pub)</text>
+  </g>
+
+  <!-- Cross-boundary arrows (Granularly traceable!) -->
+  <g data-trace-node="wall-spool">
+    <path d="M 496 208 L 538 208 L 538 141 L 610 141" stroke="var(--m3-stroke, #7D4712)" stroke-width="2" marker-end="url(#d1-arr-m3)"/>
+    <rect x="524" y="158" width="64" height="18" rx="2" fill="var(--m3-bg, #F5EAD9)" stroke="var(--m3-border, #B88A56)"/>
+    <text x="556" y="170" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="9.5" font-weight="700" fill="var(--m3-ink, #6D3C0E)">DLP SPOOL</text>
+  </g>
+
+  <g data-trace-node="wall-query">
+    <path d="M 614 352 L 574 352 L 574 285 L 500 285" stroke="var(--m2-stroke, #185643)" stroke-width="2" marker-end="url(#d1-arr-ro)"/>
+    <rect x="524" y="299" width="64" height="18" rx="2" fill="var(--m2-bg, #E5F0EB)" stroke="var(--m2-border, #5B9481)"/>
+    <text x="556" y="311" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="9.5" font-weight="700" fill="var(--m2-ink, #144A39)">RO QUERY</text>
+  </g>
+
+  <!-- FUTURE MILESTONE 3+ BAND (Dashed + Hatched — Explicitly Unclaimed) -->
+  <g data-trace-node="future-all">
+    <rect x="20" y="430" width="920" height="90" rx="4" fill="url(#d1-hatch)"/>
+    <rect x="20" y="430" width="920" height="90" rx="4" fill="var(--future-bg, #ECEAE4)" fill-opacity="0.72" stroke="var(--future-stroke, #5D656F)" stroke-width="1.75" stroke-dasharray="6 4"/>
+    <rect x="34" y="442" width="286" height="22" rx="3" fill="var(--future-bg, #ECEAE4)" stroke="var(--future-border, #7D848D)" stroke-dasharray="4 3"/>
+    <text x="177" y="457" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700" fill="var(--future-ink, #4B525A)">MILESTONE 3+ · FUTURE RESEARCH (UNCLAIMED)</text>
+    <text x="334" y="457" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600" fill="var(--text-secondary, #3F3C36)">Open research frontier — live cross-session improvement is NOT yet demonstrated</text>
+
+    <rect x="36" y="474" width="276" height="34" rx="3" fill="var(--bg-surface, #FBF9F4)" stroke="var(--future-border, #7D848D)" stroke-dasharray="5 3"/>
+    <text x="174" y="495" text-anchor="middle" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="var(--future-ink, #4B525A)">Automatic Live Context Injection &amp; Bandits</text>
+
+    <rect x="342" y="474" width="276" height="34" rx="3" fill="var(--bg-surface, #FBF9F4)" stroke="var(--future-border, #7D848D)" stroke-dasharray="5 3"/>
+    <text x="480" y="495" text-anchor="middle" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="var(--future-ink, #4B525A)">Counterfactual Attribution &amp; Tool Distillation</text>
+
+    <rect x="648" y="474" width="276" height="34" rx="3" fill="var(--bg-surface, #FBF9F4)" stroke="var(--future-border, #7D848D)" stroke-dasharray="5 3"/>
+    <text x="786" y="495" text-anchor="middle" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="var(--future-ink, #4B525A)">Multi-Trial (k&gt;=3) Cross-Session Benchmarks</text>
+
+    <path d="M 786 392 L 786 426" stroke="var(--future-stroke, #5D656F)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#d1-arr-fut)"/>
+    <path d="M 174 430 L 174 396" stroke="var(--future-stroke, #5D656F)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#d1-arr-fut)"/>
+  </g>
+</svg>

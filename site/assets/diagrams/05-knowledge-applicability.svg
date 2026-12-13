@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" fill="none" role="img" aria-labelledby="d5-title d5-desc">
+  <title id="d5-title">KnowledgeUnit Applicability Scopes &amp; Negation-Aware Anti-Conditions</title>
+  <desc id="d5-desc">Anatomical diagram of a validated KnowledgeUnit showing structured applicability predicates on the left, explicit anti-conditions on the right, and concrete whole-word negation-aware retrieval verdicts below.</desc>
+
+  <rect x="1" y="1" width="958" height="388" rx="8" fill="#FBF9F4" stroke="#D6CFC0" stroke-width="1.5"/>
+  <text x="24" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#5E594F">FIG. 5 · KNOWLEDGEUNIT ANATOMY — APPLICABILITY SCOPES &amp; ANTI-CONDITIONS</text>
+
+  <!-- Central KnowledgeUnit Header Card -->
+  <rect x="24" y="48" width="912" height="58" rx="6" fill="#E5F0EB" stroke="#1E6B53" stroke-width="1.8"/>
+  <text x="40" y="72" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#185643">KnowledgeUnit: ku-118d05848f6d  [status: validated · conf=0.50 · independent_roots=2]</text>
+  <text x="40" y="93" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#141311">Title: "Include enough surrounding context in edit oldString to match uniquely" · Evidence: ep-ses_demo_shadow_01, ep-ses_demo_shadow_02</text>
+
+  <!-- Left Panel: Applicability Predicates (WHERE IT APPLIES) -->
+  <rect x="24" y="122" width="444" height="146" rx="6" fill="#E5F0EB" fill-opacity="0.5" stroke="#185643" stroke-width="1.6"/>
+  <rect x="38" y="134" width="212" height="22" rx="11" fill="#E5F0EB" stroke="#5B9481"/>
+  <text x="144" y="149" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#144A39">APPLICABILITY · WHERE IT APPLIES</text>
+
+  <text x="40" y="178" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#141311">repos:     []  (general — transfers across repos)</text>
+  <text x="40" y="199" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#141311">tools:     ["edit"]</text>
+  <text x="40" y="220" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#141311">languages: []  (language-independent)</text>
+  <text x="40" y="241" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#141311">keywords:  ["context", "edit", "match", "oldstring", "unique"]</text>
+  <text x="40" y="259" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#3F3C36">(Repo-specific units set repos: ["numba/numba"] + target_head_sha)</text>
+
+  <!-- Right Panel: Anti-Conditions (WHERE IT MUST NOT APPLY) -->
+  <rect x="492" y="122" width="444" height="146" rx="6" fill="#F9EAE5" fill-opacity="0.55" stroke="#B33014" stroke-width="1.6"/>
+  <rect x="506" y="134" width="246" height="22" rx="11" fill="#F9EAE5" stroke="#CC7A68"/>
+  <text x="629" y="149" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#9B2710">ANTI-CONDITIONS · WHEN TO SUPPRESS</text>
+
+  <text x="508" y="178" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#141311">exclude_keywords:         ["replaceall"]</text>
+  <text x="508" y="199" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#141311">require_not_environmental: true</text>
+  <text x="508" y="220" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#141311">exclude_repos / tools:    [] / []</text>
+  <text x="508" y="241" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#141311">custom_notes:             "Not applicable when</text>
+  <text x="508" y="258" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#9B2710">                          intentional replaceAll=true"</text>
+
+  <!-- Bottom Verified Whole-Word Negation-Aware Examples -->
+  <text x="24" y="294" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#5E594F">VERIFIED NEGATION-AWARE EVALUATION (scripts/mh_retrieve.py --m2-safe)</text>
+
+  <rect x="24" y="306" width="292" height="64" rx="5" fill="#F9EAE5" stroke="#CC7A68"/>
+  <text x="36" y="326" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#9B2710">SUPPRESSED · AFFIRMATIVE</text>
+  <text x="36" y="344" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#141311">"oldString matches using replaceAll"</text>
+  <text x="36" y="361" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#9B2710">reason: exclude_keyword:replaceall</text>
+
+  <rect x="334" y="306" width="292" height="64" rx="5" fill="#E5F0EB" stroke="#5B9481"/>
+  <text x="346" y="326" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#185643">RETRIEVED · NEGATED CONTEXT</text>
+  <text x="346" y="344" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#141311">"oldString matches without replaceAll"</text>
+  <text x="346" y="361" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#185643">negation detected -&gt; unit returned</text>
+
+  <rect x="644" y="306" width="292" height="64" rx="5" fill="#F9EAE5" stroke="#CC7A68"/>
+  <text x="656" y="326" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#9B2710">SUPPRESSED · ENV INCIDENT</text>
+  <text x="656" y="344" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#141311">--environmental-incident (429/OOM)</text>
+  <text x="656" y="361" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#9B2710">reason: require_not_environmental</text>
+</svg>

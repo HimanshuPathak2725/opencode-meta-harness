@@ -1,0 +1,15 @@
+[metadata]
+id = "eng_04_semver_range_resolver"
+track = "eng"
+difficulty = "hard"
+description = "Fix SemVer prerelease precedence, caret/tilde range semantics (^0.2.3, ^0.0.3), and backtracking dependency resolver."
+
+[agent]
+timeout_sec = 210
+
+[verifier]
+timeout_sec = 45
+
+[two_membrane]
+kind = "coding"
+quarantine_nested = true

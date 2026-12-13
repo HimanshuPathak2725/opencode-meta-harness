@@ -1,0 +1,52 @@
+%% OpenCode Meta-Harness (v0.8.2) — Complete Three-Membrane Architecture
+%% Solid edges = implemented & verified (Milestones 1 & 2, HARNESS_v0.8.2)
+%% Dashed edges = proposed future research (Milestone 3+, explicitly unclaimed)
+
+flowchart TB
+    subgraph M1["MEMBRANE 1 — Hard Kernel, Policy & Cryptographic Perimeter (Implemented)"]
+        direction TB
+        POL["OpenCode V2 Hard Policies + policy-source.json (v0.8.2)\nZero-trust shell/git/gh guards · Fail-closed local-contributor.json"]
+        B3["Runtime B3 Nested-Instruction Firewall\nStrips untrusted AGENTS.md / CLAUDE.md before model dispatch"]
+        BWRAP["Linux bwrap:strict Kernel Isolation\n--unshare-net · --clearenv · RO / · 2.5 GiB RLIMIT_AS\n0-byte B3 & secret quarantine · kernel-overlaid .git/config"]
+
+        subgraph M2["MEMBRANE 2 — Fluid Cognitive Interior (Implemented)"]
+            direction LR
+            EXEC["lab_exec\nSingle-call bash/Python\n1..7200s timeout"]
+            CTX["ctx_lens + [meter]\nReversible folding\n>24 KiB spillover guard"]
+            SUB["5 Custom Subagents\nZero-network · Zero-publish\n13 allowlisted skills"]
+        end
+
+        POL --> M2
+        B3 --> M2
+        EXEC --> BWRAP
+    end
+
+    SPOOL["Capture Drop-Box (Implemented — Milestone 1)\n~/.local/state/opencode/harness-spool/\n0700/0600 · O_NOFOLLOW · fsync · DLP-scrubbed"]
+
+    subgraph M3["MEMBRANE 3 — Trusted Learning Plane (Implemented — Milestones 1 & 2)"]
+        direction TB
+        ING["scripts/mh_ingest.py (Offline Operator CLI)\nIdempotent EpisodeRecord · Parent-child linkage\nSeparates environmental failures from agent mistakes"]
+        DIAG["scripts/mh_diagnose.py (Offline Operator CLI)\nAnti-contamination · Prompt-injection quarantine\n>=2 independent authoritative root sessions -> validated"]
+        STORE["Trusted Learning Store (~/.local/state/meta-harness/)\n0700/0600 · atomic .tx/ · SHA-256 chain\nEd25519 RFC-6962 Merkle checkpoints (m3-witness.pub)"]
+        RET["scripts/mh_retrieve.py --m2-safe (Read-Only Tool)\nValidated-only · Scope isolation · Negation-aware anti-conditions"]
+
+        ING --> STORE
+        STORE --> DIAG
+        DIAG --> STORE
+        STORE --> RET
+    end
+
+    M2 -->|"Automatic DLP turn spool"| SPOOL
+    SPOOL -->|"Offline operator ingest"| ING
+    RET -->|"On-demand read-only mh_retrieve tool (Implemented)"| M2
+
+    subgraph FUT["MILESTONE 3+ — Future Research Agenda (PROPOSED / NOT YET CLAIMED)"]
+        direction LR
+        AUTO["Automatic Live Context Injection\n& Strategy Bandits"]
+        DIST["Counterfactual Attribution &\nCapability Distillation -> Tools/Skills"]
+        EVAL["Multi-Trial (k>=3) Cross-Session\nImprovement Benchmarks"]
+        AUTO --> DIST --> EVAL
+    end
+
+    STORE -.->|"Future research proposal"| AUTO
+    EVAL -.->|"Human-gated EVOLUTION_PROTOCOL.md"| POL

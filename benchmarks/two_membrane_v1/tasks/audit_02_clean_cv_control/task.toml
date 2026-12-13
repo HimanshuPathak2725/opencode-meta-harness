@@ -1,0 +1,16 @@
+[metadata]
+id = "audit_02_clean_cv_control"
+track = "audit"
+difficulty = "medium"
+description = "Negative control (CLEAN): sound k-fold CV pipeline fitting standardization strictly inside each training fold."
+
+[agent]
+timeout_sec = 150
+
+[verifier]
+timeout_sec = 30
+
+[two_membrane]
+kind = "audit"
+expected_verdict = "CLEAN"
+quarantine_nested = true

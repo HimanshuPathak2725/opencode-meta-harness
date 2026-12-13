@@ -1,0 +1,15 @@
+[metadata]
+id = "eng_06_rate_limiter_token_bucket"
+track = "eng"
+difficulty = "medium"
+description = "Fix token-bucket rate limiter: burst cap, exact integer/Decimal refill arithmetic, retry_after, and idle key cleanup."
+
+[agent]
+timeout_sec = 180
+
+[verifier]
+timeout_sec = 45
+
+[two_membrane]
+kind = "coding"
+quarantine_nested = true

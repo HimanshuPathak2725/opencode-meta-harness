@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-13T15:14:19Z",
+  "source": "harness/history/events.jsonl",
+  "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "event_count": 0,
+  "event_types": {},
+  "tasks": {},
+  "runs": {},
+  "artifacts": {},
+  "events": []
+}

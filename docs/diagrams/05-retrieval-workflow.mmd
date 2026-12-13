@@ -1,0 +1,26 @@
+%% OpenCode Meta-Harness (v0.8.2) — Milestone 2 Cross-Session Retrieval Workflow (--m2-safe)
+
+flowchart TD
+    Q["Agent invokes mh_retrieve tool (On-Demand)\n--repo · --tool · --language · --query\n[--environmental-incident]"]
+    SAFE{"--m2-safe Contract Enforcement\nForbids --include-provisional,\n--state-dir, --pub-key, --root"}
+    VER{"Fail-Closed Integrity Verification\nVerify Ed25519 checkpoint, SHA-256 chain,\nSTATE_MANIFEST.json & 0700/0600 modes"}
+    STAT{"Lifecycle Status Gate\nstatus == 'validated' ONLY"}
+    SCOPE{"Scope Isolation Gate\nRepo match (or general) · Tool/Lang relevance"}
+    ANTI{"Anti-Condition Filter\n1. require_not_environmental vs --environmental-incident\n2. exclude_repos / exclude_tools / exclude_tiers\n3. Whole-word negation-aware exclude_keywords\n   ('using replaceAll' -> suppress;\n    'without replaceAll' -> allow!)"}
+    BUDGET["Deterministic Lexical Ranking + Budget Cap\nMax <= 3000 chars · Advisory framing header\nIncludes scope, confidence, evidence IDs & caveats"]
+    OUT["Returned to Agent Context\n(Read-Only Advisory Hints — Never Overrides Policies/Tests)"]
+
+    DENY["Fail Closed (exit != 0)"]
+    SUPP["Suppressed (Recorded with exact reason)"]
+
+    Q --> SAFE
+    SAFE -->|"violation"| DENY
+    SAFE -->|"ok"| VER
+    VER -->|"tamper / missing key"| DENY
+    VER -->|"VERIFIED"| STAT
+    STAT -->|"provisional / deprecated / superseded"| SUPP
+    STAT -->|"validated"| SCOPE
+    SCOPE -->|"repo mismatch"| SUPP
+    SCOPE -->|"in-scope"| ANTI
+    ANTI -->|"anti-condition triggered"| SUPP
+    ANTI -->|"passes all guards"| BUDGET --> OUT

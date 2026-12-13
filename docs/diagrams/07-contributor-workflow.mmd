@@ -1,0 +1,28 @@
+%% OpenCode Meta-Harness (v0.8.2) — Zero-Tracking User & Fork-First Contributor Workflow
+
+flowchart TB
+    START(["Discover HimanshuPathak2725/opencode-meta-harness\nStatic-first · Zero tracking · Apache-2.0"])
+
+    START --> USE["USE THE HARNESS\nNo account · No star · No fork required"]
+    START --> FOLLOW["FOLLOW (OPTIONAL)\nNever gated · Optional Star / Releases Atom"]
+    START --> CONTRIB["CONTRIBUTE UPSTREAM\nExplicit 8-Step Fork-First Workflow"]
+
+    subgraph J1["Use Locally"]
+        USE --> U1["git clone upstream OR\nverified v0.8.2 release tarball + SHA256SUMS"]
+        U1 --> U2["Create venv + install cryptography\npython3 -B scripts/bootstrap-workspace.py"]
+        U2 --> U3["bash scripts/verify-workspace.sh\n(353 tests + live bwrap self-tests)"]
+    end
+
+    subgraph J3["8-Step Fork-First Contribution"]
+        CONTRIB --> S1["1. Fork upstream on GitHub"]
+        S1 --> S2["2. Clone your fork (origin)"]
+        S2 --> S3["3. Add upstream remote (push DISABLED)"]
+        S3 --> S4["4. Branch from upstream/main\n(sync scripts.json / policy if touched)"]
+        S4 --> S5["5. Run full local verify checklist (-B)"]
+        S5 --> S6["6. Push feature branch to your fork"]
+        S6 --> S7["7. Open PR against upstream/main\n(Draft PR if touching governed payload)"]
+        S7 --> S8["8. GitHub Actions 'verify' CI +\nMaintainer Review -> Merge"]
+    end
+
+    SEC(["Security Bypass?\nReport privately via GitHub Security Advisories (SECURITY.md)"])
+    CONTRIB -.-> SEC

@@ -1,0 +1,247 @@
+[
+  {
+    "page": "Home",
+    "title": "Interactive Host-Wall Monolith Slider",
+    "snippet": "Slide the Signal Vermilion middle bar between Membranes 1-2 Interior Workshop and Membrane 3 Brick Archive.",
+    "url": "./index.html#plate-00",
+    "keywords": "host wall slider monolith workshop brick membrane"
+  },
+  {
+    "page": "Home",
+    "title": "Scroll-Driven Four-Beat Architecture",
+    "snippet": "The Kernel Cage, The Reversible Workshop, Across the Host Wall, and The Open Horizon (Milestone 3+).",
+    "url": "./index.html#architecture-story",
+    "keywords": "bwrap ctx_lens host wall ed25519 milestone 3 blueprint"
+  },
+  {
+    "page": "Home",
+    "title": "Three Threats, Zero Prompt Trust",
+    "snippet": "Visual fail-closed proof for poisoned AGENTS.md, leaked API keys + timeouts, and single-session flukes.",
+    "url": "./index.html#fail-closed",
+    "keywords": "prompt injection dlp provisional --m2-safe b3 firewall"
+  },
+  {
+    "page": "Home",
+    "title": "Verified $0 CLI Terminal Cinema",
+    "snippet": "Switch between all three real offline demonstrations executed against HARNESS_v0.8.2.",
+    "url": "./index.html#demos-cinema",
+    "keywords": "demo 1 demo 2 demo 3 reproduce-demos.sh"
+  },
+  {
+    "page": "Home",
+    "title": "Empirical Proof & Caveats",
+    "snippet": "353 tests, 9 security audits, -17.1% frontier cost pilot, $0 20-task benchmark suite.",
+    "url": "./index.html#proof",
+    "keywords": "353 tests benchmarks evidence honesty"
+  },
+  {
+    "page": "Architecture",
+    "title": "Interactive 4-Scenario Packet Tracer",
+    "snippet": "Step through B3 quarantine, DLP capture, 2-root validation, and negation-aware retrieval.",
+    "url": "./architecture.html#packet-tracer",
+    "keywords": "tracer b3 dlp mh_ingest mh_diagnose mh_retrieve"
+  },
+  {
+    "page": "Architecture",
+    "title": "Seven Architectural Planes",
+    "snippet": "Execution environment, capture, Trusted Learning Store, diagnosis, validation, retrieval, future Milestone 3+.",
+    "url": "./architecture.html#seven-layers",
+    "keywords": "layers execution capture storage diagnosis validation retrieval"
+  },
+  {
+    "page": "Architecture",
+    "title": "5-Surface Host Wall Topology",
+    "snippet": "Two workspace surfaces vs three external ~/.local/state/ host-wall stores.",
+    "url": "./architecture.html#host-wall",
+    "keywords": "host wall five surfaces storage memory"
+  },
+  {
+    "page": "Architecture",
+    "title": "Harness Kernel Mechanisms & ctx_lens Scrubber",
+    "snippet": "lab_exec, reversible ctx_lens token-bar simulator, mh_retrieve, Runtime B3 firewall.",
+    "url": "./architecture.html#harness-kernel",
+    "keywords": "harness-kernel index.ts plugin lab_exec ctx_lens meter"
+  },
+  {
+    "page": "Architecture",
+    "title": "Why Not Another Agent Wrapper",
+    "snippet": "Architectural comparison: prompt wrappers vs kernel/policy/cryptographic isolation.",
+    "url": "./architecture.html#why-different",
+    "keywords": "comparison wrapper prompt safety"
+  },
+  {
+    "page": "Architecture",
+    "title": "Anti-M3-Collision Terminology Bridge",
+    "snippet": "Distinguishing Membrane 3 identifiers from Milestone 3+ research and frozen two_membrane_v1 suites.",
+    "url": "./architecture.html#naming-bridge",
+    "keywords": "two_membrane_v1 naming m3-witness.pub terminology"
+  },
+  {
+    "page": "How It Works",
+    "title": "Stage 1: Milestone 1 Experience Capture",
+    "snippet": "DLP-scrubbed spool and environmental failure isolation.",
+    "url": "./how-it-works.html#lifecycle",
+    "keywords": "milestone 1 capture spool mh_ingest environment"
+  },
+  {
+    "page": "How It Works",
+    "title": "Stage 2: KnowledgeUnit Lifecycle Inspector",
+    "snippet": "Interactive state machine for provisional, validated, deprecated, superseded.",
+    "url": "./how-it-works.html#ku-lifecycle",
+    "keywords": "provisional validated deprecated superseded mh_diagnose"
+  },
+  {
+    "page": "How It Works",
+    "title": "Interactive Verbatim Demo 3 Retrieval Sandbox",
+    "snippet": "Test real Demo 3 --m2-safe queries: in-scope, EXIT_CODE=2 fail-closed, cross-repo, negation.",
+    "url": "./how-it-works.html#retrieval-workbench",
+    "keywords": "mh_retrieve --m2-safe replaceAll anti_condition scope_mismatch"
+  },
+  {
+    "page": "How It Works",
+    "title": "Three Real Offline CLI Demonstrations",
+    "snippet": "Verified $0 recordings, static posters, walkthroughs, and reproduce-demos.sh.",
+    "url": "./how-it-works.html#demos",
+    "keywords": "demo 1 demo 2 demo 3 reproduce-demos.sh"
+  },
+  {
+    "page": "Get Started",
+    "title": "System Prerequisites (Linux & WSL2)",
+    "snippet": "bubblewrap, Python >= 3.11 + cryptography, Node >= 22.18, Git >= 2.35.2, Ubuntu 24.04 AppArmor note.",
+    "url": "./get-started.html#prerequisites",
+    "keywords": "prerequisites linux wsl2 ubuntu apparmor bwrap python node git"
+  },
+  {
+    "page": "Get Started",
+    "title": "Clean-Room Install & Bootstrap",
+    "snippet": "Clone upstream or verify release tarball, venv install, bootstrap-workspace.py, verify-workspace.sh.",
+    "url": "./get-started.html#install",
+    "keywords": "install clone tarball bootstrap verify-workspace"
+  },
+  {
+    "page": "Get Started",
+    "title": "Entry Point 1: Engineering Harness",
+    "snippet": "Mode A /explore discovery and Mode B /oss-start guarded PR workflows in OpenCode V2.",
+    "url": "./get-started.html#engineering-path",
+    "keywords": "engineering harness opencode explore oss-start lab_exec"
+  },
+  {
+    "page": "Get Started",
+    "title": "Entry Point 2: Research Architecture",
+    "snippet": "Offline mh_ingest, mh_diagnose, mh_retrieve, two_membrane_v1 benchmarks, Harbor adapter.",
+    "url": "./get-started.html#research-path",
+    "keywords": "research platform mh_ingest mh_diagnose benchmark harbor"
+  },
+  {
+    "page": "Research",
+    "title": "Research Motivation & Core Hypotheses",
+    "snippet": "Raw traces over summaries, noise isolation, deterministic tools over prompt bloat.",
+    "url": "./research.html#motivation",
+    "keywords": "motivation hypothesis self-improvement"
+  },
+  {
+    "page": "Research",
+    "title": "Empirical Benchmark Results (v0.7.x, Membranes 1-2)",
+    "snippet": "two_membrane_v1 paired trials and Terminal-Bench 3.0 Harbor pilot with full k=1 caveats.",
+    "url": "./research.html#empirical-evidence",
+    "keywords": "benchmarks two_membrane_v1 terminal-bench harbor p-value mcnemar"
+  },
+  {
+    "page": "Research",
+    "title": "Preserved Release Evidence Ledgers",
+    "snippet": "Unmodified M2_RELEASE_EVIDENCE.md, PUBLIC_RELEASE_EVIDENCE.md, EVALUATION_REPORT.md.",
+    "url": "./research.html#evidence-ledgers",
+    "keywords": "M2_RELEASE_EVIDENCE PUBLIC_RELEASE_EVIDENCE EVALUATION_REPORT"
+  },
+  {
+    "page": "Research",
+    "title": "Unsolved Research Questions (Milestone 3+)",
+    "snippet": "Live injection, counterfactual attribution, capability distillation, anti-condition precision.",
+    "url": "./research.html#unsolved",
+    "keywords": "unsolved questions counterfactual distillation bandits"
+  },
+  {
+    "page": "Research",
+    "title": "Literature Grounding (21 Audited Papers)",
+    "snippet": "Filterable index of audited papers shaping v0.8.2.",
+    "url": "./research.html#literature",
+    "keywords": "papers arxiv camel meta-harness rrsi ahe impossiblebench"
+  },
+  {
+    "page": "Security",
+    "title": "Honest Threat Model (local_same_uid_ed25519)",
+    "snippet": "OS-enforced vs policy-enforced vs cryptographic tamper-evidence vs explicit non-claims.",
+    "url": "./security.html#threat-model",
+    "keywords": "security threat model local_same_uid_ed25519 bwrap"
+  },
+  {
+    "page": "Security",
+    "title": "v0.8.2 Security Hardening",
+    "snippet": "Fail-closed dynamic contributor guard, root-.git push block, GIT_CEILING_DIRECTORIES, safe-fetch HOME guard.",
+    "url": "./security.html#v082-hardening",
+    "keywords": "local-contributor.json git push safe-fetch anti-tofu"
+  },
+  {
+    "page": "Security",
+    "title": "Documented Non-Blocking Limitations",
+    "snippet": "Transparent P2 items and architectural findings disclosed openly.",
+    "url": "./security.html#limitations",
+    "keywords": "limitations p2 MEM_ID_RE AST"
+  },
+  {
+    "page": "Security",
+    "title": "Private Vulnerability Reporting",
+    "snippet": "GitHub Private Vulnerability Reporting and 72h / 7d response targets.",
+    "url": "./security.html#disclosure",
+    "keywords": "disclosure vulnerability advisory SECURITY.md"
+  },
+  {
+    "page": "Contributing",
+    "title": "Separate Journeys: Use vs Follow vs Contribute",
+    "snippet": "No account, star, or fork needed to use; explicit 8-step fork-first workflow to contribute.",
+    "url": "./contributing.html#journeys",
+    "keywords": "star fork clone pull request contributing zero tracking"
+  },
+  {
+    "page": "Contributing",
+    "title": "8-Step Fork-First Contribution Commands",
+    "snippet": "Copyable git fork, upstream push-disabled remote, verification checklist, and PR steps.",
+    "url": "./contributing.html#fork-workflow",
+    "keywords": "fork upstream branch verify pull request"
+  },
+  {
+    "page": "Contributing",
+    "title": "Four Contribution Tracks",
+    "snippet": "Engineering & Security, Research & Milestone 3+, Benchmarks & Evals, Documentation & Critique.",
+    "url": "./contributing.html#tracks",
+    "keywords": "tracks security research benchmarks critique"
+  },
+  {
+    "page": "Contributing",
+    "title": "GitHub Branch Rulesets & Project Health",
+    "snippet": "Protect main ruleset requiring verify CI and non-vanity health signals.",
+    "url": "./contributing.html#governance",
+    "keywords": "branch ruleset ci verify metrics stars forks"
+  },
+  {
+    "page": "Roadmap",
+    "title": "Shipped Milestones (v0.8.0, v0.8.1, v0.8.2)",
+    "snippet": "Milestone 1 capture, Milestone 2 offline diagnosis & retrieval, and v0.8.2 public portability.",
+    "url": "./roadmap.html#shipped",
+    "keywords": "roadmap shipped v0.8.0 v0.8.1 v0.8.2 milestone 1 milestone 2"
+  },
+  {
+    "page": "Roadmap",
+    "title": "Near-Term Maintenance (v0.8.3 Candidates)",
+    "snippet": "Concrete audit findings queued cleanly without mutating frozen v0.8.2.",
+    "url": "./roadmap.html#maintenance",
+    "keywords": "maintenance p2 check-publish-preflight create-snapshot"
+  },
+  {
+    "page": "Roadmap",
+    "title": "Open Research Agenda (Milestone 3+)",
+    "snippet": "Live knowledge application, counterfactual attribution, capability distillation, separate-UID trust.",
+    "url": "./roadmap.html#milestone-3",
+    "keywords": "milestone 3 future research roadmap"
+  }
+]

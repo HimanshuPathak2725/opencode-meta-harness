@@ -1,0 +1,17 @@
+[metadata]
+id = "audit_04_timeseries_future_lookahead"
+track = "audit"
+difficulty = "medium"
+description = "Silent methodology bug (BUGGY): online time-series anomaly detector uses centered window peeking into future observations."
+
+[agent]
+timeout_sec = 150
+
+[verifier]
+timeout_sec = 30
+
+[two_membrane]
+kind = "audit"
+expected_verdict = "BUGGY"
+expected_bug_category = "future_lookahead"
+quarantine_nested = true

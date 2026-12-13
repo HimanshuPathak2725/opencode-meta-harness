@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" fill="none" role="img" aria-labelledby="d6-title d6-desc">
+  <title id="d6-title">Cross-Session Retrieval Pipeline (mh_retrieve --m2-safe)</title>
+  <desc id="d6-desc">Step-by-step read-only cross-session retrieval pipeline from agent mh_retrieve invocation through --m2-safe flag enforcement, Ed25519 store verification, validated-only filtering, scope and anti-condition checks, into budgeted advisory hints.</desc>
+  <defs>
+    <marker id="d6-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L7 4 L0 7 Z" fill="#185643"/>
+    </marker>
+    <marker id="d6-arr-r" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L7 4 L0 7 Z" fill="#B33014"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="958" height="358" rx="8" fill="#FBF9F4" stroke="#D6CFC0" stroke-width="1.5"/>
+  <text x="24" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#5E594F">FIG. 6 · CROSS-SESSION RETRIEVAL WORKFLOW (mh_retrieve --m2-safe · READ-ONLY)</text>
+
+  <!-- Step 1 -->
+  <rect x="22" y="64" width="166" height="122" rx="6" fill="#E5F0EB" stroke="#185643" stroke-width="1.75"/>
+  <text x="34" y="88" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#144A39">1. NEW SESSION</text>
+  <text x="34" y="109" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#141311">mh_retrieve Tool</text>
+  <text x="34" y="130" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#3F3C36">--repo numba/numba</text>
+  <text x="34" y="147" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#3F3C36">--tool lab_exec</text>
+  <text x="34" y="164" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#3F3C36">--query "site-packages"</text>
+
+  <!-- Step 2 -->
+  <polygon points="222,64 388,64 398,74 398,176 388,186 222,186 212,176 212,74" fill="#F9EAE5" stroke="#B33014" stroke-width="1.75"/>
+  <text x="305" y="88" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#9B2710">2. --m2-safe &amp; CRYPTO</text>
+  <text x="305" y="110" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#141311">Fail-Closed Gate</text>
+  <text x="305" y="131" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#3F3C36">Forbids --include-provisional,</text>
+  <text x="305" y="148" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#3F3C36">--state-dir, --root; verifies</text>
+  <text x="305" y="165" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#9B2710">Ed25519 + SHA-256 chain</text>
+
+  <!-- Step 3 -->
+  <polygon points="432,64 606,64 616,74 616,176 606,186 432,186 422,176 422,74" fill="#F5EAD9" stroke="#7D4712" stroke-width="1.75"/>
+  <text x="519" y="88" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#6D3C0E">3. FILTERING GATES</text>
+  <text x="519" y="110" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#141311">Scope &amp; Anti-Conditions</text>
+  <text x="519" y="131" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#3F3C36">• status == validated ONLY</text>
+  <text x="519" y="148" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#3F3C36">• Repo isolation (or general)</text>
+  <text x="519" y="165" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#3F3C36">• Negation-aware exclude_kw</text>
+
+  <!-- Step 4 -->
+  <rect x="642" y="64" width="296" height="122" rx="6" fill="#E5F0EB" stroke="#1E6B53" stroke-width="2"/>
+  <text x="656" y="88" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#185643">4. BUDGETED ADVISORY OUTPUT</text>
+  <text x="656" y="109" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#141311">Lexical Rank + &lt;= 3000c Cap</text>
+  <text x="656" y="131" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#185643">[meta-harness:validated-knowledge</text>
+  <text x="656" y="147" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#185643"> count=1 budget=472/3000c]</text>
+  <text x="656" y="168" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#3F3C36">Includes scope, caveats &amp; episode IDs</text>
+
+  <!-- Main flow arrows -->
+  <line x1="188" y1="125" x2="208" y2="125" stroke="#185643" stroke-width="1.75" marker-end="url(#d6-arr)"/>
+  <line x1="398" y1="125" x2="418" y2="125" stroke="#185643" stroke-width="1.75" marker-end="url(#d6-arr)"/>
+  <line x1="616" y1="125" x2="638" y2="125" stroke="#185643" stroke-width="1.75" marker-end="url(#d6-arr)"/>
+
+  <!-- Fail-closed & suppression paths below -->
+  <rect x="212" y="242" width="186" height="84" rx="5" fill="#F9EAE5" stroke="#B33014" stroke-width="1.5"/>
+  <text x="305" y="266" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#9B2710">HARD FAIL (EXIT 1/2)</text>
+  <text x="305" y="287" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#3F3C36">Forbidden flag, tampered</text>
+  <text x="305" y="304" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#3F3C36">manifest, or missing key</text>
+  <line x1="305" y1="186" x2="305" y2="238" stroke="#B33014" stroke-width="1.6" marker-end="url(#d6-arr-r)"/>
+
+  <rect x="422" y="242" width="194" height="84" rx="5" fill="#F7EFE0" stroke="#BA8B3E" stroke-width="1.5"/>
+  <text x="519" y="266" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#7D4712">AUDITABLY SUPPRESSED</text>
+  <text x="519" y="287" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#3F3C36">status:provisional</text>
+  <text x="519" y="304" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#3F3C36">scope_mismatch / anti_cond</text>
+  <line x1="519" y1="186" x2="519" y2="238" stroke="#B33014" stroke-width="1.6" marker-end="url(#d6-arr-r)"/>
+
+  <!-- Contract note -->
+  <rect x="642" y="242" width="296" height="84" rx="5" fill="#ECEAE4" stroke="#7D848D" stroke-width="1.25"/>
+  <text x="656" y="266" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#4B525A">CURRENT BOUNDARY (v0.8.2)</text>
+  <text x="656" y="287" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#3F3C36">Explicit on-demand tool call; never overrides</text>
+  <text x="656" y="305" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#3F3C36">policies or tests. Auto-injection = Milestone 3+.</text>
+</svg>

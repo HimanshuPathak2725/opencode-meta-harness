@@ -1,0 +1,233 @@
+/* OpenCode Meta-Harness — Archival Scientific Monograph Design Tokens (v0.8.2)
+ * Selected Creative Direction A: Warm Archival Vellum (Light) & Carbon Proof Sheet (Dark).
+ * Zero external CDN/font requests; 100% self-hosted SIL OFL-1.1 WOFF2; WCAG 2.1 AA/AAA verified.
+ */
+
+@font-face {
+  font-family: "Newsreader";
+  src: url("../fonts/newsreader-latin-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("../fonts/newsreader-latin-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("../fonts/newsreader-latin-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("../fonts/ibm-plex-sans-latin-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("../fonts/ibm-plex-sans-latin-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("../fonts/ibm-plex-sans-latin-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/jetbrains-mono-latin-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/jetbrains-mono-latin-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Archival Vellum Surfaces */
+  --bg-canvas:          #F5F2EA;
+  --bg-surface:         #FBF9F4;
+  --bg-subtle:          #EAE4D7;
+  --bg-code:            #EDE8DC;
+  --bg-terminal:        #161513;
+
+  /* Carbon Ink Typography */
+  --text-primary:       #141311;
+  --text-secondary:     #3F3C36;
+  --text-muted:         #5E594F;
+
+  /* Architectural Hairlines */
+  --border-subtle:      #D6CFC0;
+  --border-strong:      #8C8476;
+  --rule-ink:           #141311;
+  --focus-ring:         #B33014;
+
+  /* Membrane 1 & Host Wall — Signal Vermilion */
+  --m1-ink:             #9B2710;
+  --m1-stroke:          #B33014;
+  --m1-bg:              #F9EAE5;
+  --m1-border:          #CC7A68;
+
+  /* Membrane 2 & Verified — Oxidized Verdigris / Botanical Pine */
+  --m2-ink:             #144A39;
+  --m2-stroke:          #185643;
+  --m2-bg:              #E5F0EB;
+  --m2-border:          #5B9481;
+
+  /* Membrane 3 — Archival Ochre / Sealed Bronze */
+  --m3-ink:             #6D3C0E;
+  --m3-stroke:          #7D4712;
+  --m3-bg:              #F5EAD9;
+  --m3-border:          #B88A56;
+
+  /* Epistemic Status Semantics */
+  --verified-ink:       #144A39;
+  --verified-stroke:    #185643;
+  --verified-bg:        #E5F0EB;
+  --verified-border:    #5B9481;
+
+  --provisional-ink:    #6D3C0E;
+  --provisional-stroke: #7D4712;
+  --provisional-bg:     #F5EAD9;
+  --provisional-border: #B88A56;
+
+  --danger-ink:         #9B2710;
+  --danger-stroke:      #B33014;
+  --danger-bg:          #F9EAE5;
+  --danger-border:      #CC7A68;
+
+  /* Future Milestone 3+ — Drafting Slate (exclusively dashed) */
+  --future-ink:         #4B525A;
+  --future-stroke:      #5D656F;
+  --future-bg:          #ECEAE4;
+  --future-border:      #7D848D;
+
+  /* Primary Editorial Action */
+  --cta-bg:             #141311;
+  --cta-bg-hover:       #2B2925;
+  --cta-text:           #FBF9F4;
+
+  /* Typography Families */
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans:  "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono:  "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* Editorial Type Scale */
+  --text-display: clamp(2.1rem, 3.5vw, 3.2rem);
+  --text-h1:      clamp(1.85rem, 2.9vw, 2.55rem);
+  --text-h2:      clamp(1.45rem, 2.1vw, 1.95rem);
+  --text-h3:      1.125rem;
+  --text-lead:    1.125rem;
+  --text-body:    0.96875rem;
+  --text-sm:      0.875rem;
+  --text-code:    0.83rem;
+  --text-eyebrow: 0.72rem;
+
+  /* Structural Grid & Radii (Crisp Swiss corners — zero bubbly SaaS rounding) */
+  --container-site: 1260px;
+  --measure-prose:  66ch;
+
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+
+  /* Calibrated Instrument Motion */
+  --ease-instrument: cubic-bezier(0.2, 0, 0, 1);
+  --dur-fast: 140ms;
+  --dur-base: 220ms;
+  --dur-slow: 340ms;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Carbon Proof Sheet Surfaces (zero navy!) */
+  --bg-canvas:          #12110F;
+  --bg-surface:         #191815;
+  --bg-subtle:          #23211C;
+  --bg-code:            #161512;
+  --bg-terminal:        #0D0C0B;
+
+  /* Warm Chalk Typography */
+  --text-primary:       #EFECE4;
+  --text-secondary:     #BDB7AA;
+  --text-muted:         #918B7E;
+
+  /* Hairlines */
+  --border-subtle:      #2E2B25;
+  --border-strong:      #696357;
+  --rule-ink:           #EFECE4;
+  --focus-ring:         #F07354;
+
+  /* Membrane 1 & Host Wall */
+  --m1-ink:             #F07354;
+  --m1-stroke:          #E86443;
+  --m1-bg:              #2E1712;
+  --m1-border:          #8E3E2A;
+
+  /* Membrane 2 & Verified */
+  --m2-ink:             #5EC9A3;
+  --m2-stroke:          #4BB590;
+  --m2-bg:              #112820;
+  --m2-border:          #2E745B;
+
+  /* Membrane 3 */
+  --m3-ink:             #E6A563;
+  --m3-stroke:          #D9944E;
+  --m3-bg:              #2B1E11;
+  --m3-border:          #855728;
+
+  /* Status */
+  --verified-ink:       #5EC9A3;
+  --verified-stroke:    #4BB590;
+  --verified-bg:        #112820;
+  --verified-border:    #2E745B;
+
+  --provisional-ink:    #E6A563;
+  --provisional-stroke: #D9944E;
+  --provisional-bg:     #2B1E11;
+  --provisional-border: #855728;
+
+  --danger-ink:         #F07354;
+  --danger-stroke:      #E86443;
+  --danger-bg:          #2E1712;
+  --danger-border:      #8E3E2A;
+
+  --future-ink:         #9EA5AE;
+  --future-stroke:      #838B96;
+  --future-bg:          #1E1F22;
+  --future-border:      #585F68;
+
+  --cta-bg:             #EFECE4;
+  --cta-bg-hover:       #DCD6C8;
+  --cta-text:           #12110F;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

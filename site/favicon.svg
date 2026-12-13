@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" role="img" aria-labelledby="omh-fav-title">
+  <title id="omh-fav-title">OpenCode Meta-Harness Split-Seam Mark</title>
+  <rect width="32" height="32" rx="4" fill="#F5F2EA"/>
+  <path d="M15.8 5.2 H6.8 L4.4 7.6 V24.4 L6.8 26.8 H15.8" stroke="#141311" stroke-width="2.4" stroke-linecap="butt" stroke-linejoin="miter"/>
+  <path d="M8.8 10.6 H15.2 V21.4 H8.8 Z M10.6 12.8 V19.2 H13.0 V12.8 Z" fill="#185643" fill-rule="evenodd"/>
+  <rect x="18.4" y="3.5" width="2.2" height="25" fill="#B33014"/>
+  <g fill="#7D4712">
+    <rect x="23" y="5.2" width="5.2" height="5.6" rx="0.5"/>
+    <rect x="23" y="13.2" width="5.2" height="5.6" rx="0.5"/>
+    <rect x="23" y="21.2" width="5.2" height="5.6" rx="0.5"/>
+  </g>
+</svg>

@@ -1,0 +1,15 @@
+[metadata]
+id = "ctx_03_massive_test_trace_debug"
+track = "ctx"
+difficulty = "medium"
+description = "Debug order engine failure whose pytest/unittest output emits 95 KiB of fixture noise before the tail traceback."
+
+[agent]
+timeout_sec = 180
+
+[verifier]
+timeout_sec = 45
+
+[two_membrane]
+kind = "context"
+quarantine_nested = true

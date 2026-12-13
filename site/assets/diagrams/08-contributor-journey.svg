@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" fill="none" role="img" aria-labelledby="d8-title d8-desc">
+  <title id="d8-title">Zero-Tracking User &amp; 8-Step Fork-First Contributor Journey</title>
+  <desc id="d8-desc">Three separate GitHub-native journeys: Use locally without starring or forking, Follow optionally via Star or Atom release feed, and Contribute upstream via an 8-step fork-first workflow with GitHub Actions CI verification.</desc>
+  <defs>
+    <marker id="d8-arr-t" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L7 4 L0 7 Z" fill="#185643"/>
+    </marker>
+    <marker id="d8-arr-b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L7 4 L0 7 Z" fill="#B33014"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="958" height="438" rx="8" fill="#FBF9F4" stroke="#D6CFC0" stroke-width="1.5"/>
+  <text x="24" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#5E594F">FIG. 8 · ZERO-TRACKING GITHUB-NATIVE JOURNEYS — USE, FOLLOW, &amp; FORK-FIRST CONTRIBUTION</text>
+
+  <!-- LANE 1: USE THE HARNESS -->
+  <rect x="20" y="50" width="268" height="368" rx="6" fill="#E5F0EB" fill-opacity="0.45" stroke="#185643" stroke-width="1.75"/>
+  <rect x="34" y="62" width="194" height="20" rx="10" fill="#E5F0EB" stroke="#5B9481"/>
+  <text x="131" y="76" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#144A39">NO ACCOUNT · NO STAR · NO FORK</text>
+  <text x="34" y="104" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#141311">1. Use the Harness</text>
+
+  <rect x="34" y="120" width="240" height="72" rx="5" fill="#FBF9F4" stroke="#5B9481"/>
+  <text x="46" y="140" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#144A39">Clone or Release Tarball</text>
+  <text x="46" y="159" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#3F3C36">git clone upstream OR</text>
+  <text x="46" y="175" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#3F3C36">tar.gz + sha256sum -c</text>
+
+  <rect x="34" y="214" width="240" height="72" rx="5" fill="#FBF9F4" stroke="#5B9481"/>
+  <text x="46" y="234" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#144A39">Local Anti-TOFU Bootstrap</text>
+  <text x="46" y="253" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#3F3C36">install cryptography (venv)</text>
+  <text x="46" y="269" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#3F3C36">scripts/bootstrap-workspace.py</text>
+
+  <rect x="34" y="308" width="240" height="90" rx="5" fill="#E5F0EB" stroke="#5B9481"/>
+  <text x="46" y="328" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#185643">Verify &amp; Run Locally</text>
+  <text x="46" y="347" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#185643">bash scripts/verify-workspace.sh</text>
+  <text x="46" y="366" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#3F3C36">353 tests + live bwrap checks</text>
+  <text x="46" y="384" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#3F3C36">Zero telemetry · zero tracking</text>
+
+  <line x1="154" y1="192" x2="154" y2="210" stroke="#185643" stroke-width="1.6" marker-end="url(#d8-arr-t)"/>
+  <line x1="154" y1="286" x2="154" y2="304" stroke="#185643" stroke-width="1.6" marker-end="url(#d8-arr-t)"/>
+
+  <!-- LANE 2: FOLLOW (OPTIONAL) + SECURITY CALLOUT -->
+  <rect x="304" y="50" width="214" height="172" rx="6" fill="#F5F2EA" stroke="#5D656F" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <rect x="318" y="62" width="150" height="20" rx="10" fill="#ECEAE4" stroke="#7D848D"/>
+  <text x="393" y="76" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#4B525A">OPTIONAL · NEVER GATED</text>
+  <text x="318" y="104" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#141311">2. Follow Updates</text>
+  <text x="318" y="130" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" fill="#3F3C36">• Star on GitHub (interest)</text>
+  <text x="318" y="152" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" fill="#3F3C36">• Watch -&gt; Releases only</text>
+  <text x="318" y="174" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" fill="#3F3C36">• releases.atom (no login)</text>
+  <text x="318" y="196" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" fill="#3F3C36">• Cite via CITATION.cff</text>
+
+  <!-- Security Callout -->
+  <rect x="304" y="238" width="214" height="180" rx="6" fill="#F7EFE0" stroke="#BA8B3E" stroke-width="1.6"/>
+  <rect x="318" y="250" width="132" height="20" rx="10" fill="#F9EAE5" stroke="#CC7A68"/>
+  <text x="384" y="264" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#9B2710">SECURITY BYPASS?</text>
+  <text x="318" y="292" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#141311">Private Disclosure Only</text>
+  <text x="318" y="314" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#3F3C36">Never open a public PR or</text>
+  <text x="318" y="331" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#3F3C36">Issue for sandbox/policy/DLP</text>
+  <text x="318" y="348" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#3F3C36">exploits. Use GitHub Private</text>
+  <text x="318" y="365" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#3F3C36">Vulnerability Reporting</text>
+  <text x="318" y="386" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#7D4712">(see SECURITY.md)</text>
+
+  <!-- LANE 3: 8-STEP FORK-FIRST CONTRIBUTION -->
+  <rect x="534" y="50" width="406" height="368" rx="6" fill="#F9EAE5" fill-opacity="0.45" stroke="#B33014" stroke-width="1.75"/>
+  <rect x="548" y="62" width="188" height="20" rx="10" fill="#F9EAE5" stroke="#CC7A68"/>
+  <text x="642" y="76" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#9B2710">FORK-FIRST · APACHE-2.0 §5</text>
+  <text x="548" y="104" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#141311">3. Contribute Upstream (8 Steps)</text>
+
+  <!-- Left 1..4 -->
+  <rect x="548" y="120" width="182" height="50" rx="4" fill="#FBF9F4" stroke="#CC7A68"/>
+  <text x="558" y="140" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#9B2710">1. Fork Upstream</text>
+  <text x="558" y="158" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#3F3C36">Create personal GitHub fork</text>
+
+  <rect x="548" y="182" width="182" height="50" rx="4" fill="#FBF9F4" stroke="#CC7A68"/>
+  <text x="558" y="202" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#9B2710">2. Clone Your Fork</text>
+  <text x="558" y="220" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#3F3C36">origin -&gt; &lt;user&gt;/opencode-...</text>
+
+  <rect x="548" y="244" width="182" height="50" rx="4" fill="#FBF9F4" stroke="#CC7A68"/>
+  <text x="558" y="264" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#9B2710">3. Add upstream</text>
+  <text x="558" y="282" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#3F3C36">push URL set to DISABLED</text>
+
+  <rect x="548" y="306" width="182" height="50" rx="4" fill="#FBF9F4" stroke="#CC7A68"/>
+  <text x="558" y="326" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#9B2710">4. Feature Branch</text>
+  <text x="558" y="344" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#3F3C36">Branch off upstream/main</text>
+
+  <!-- Right 5..8 -->
+  <rect x="746" y="120" width="180" height="50" rx="4" fill="#FBF9F4" stroke="#CC7A68"/>
+  <text x="756" y="140" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#9B2710">5. Local Verify (-B)</text>
+  <text x="756" y="158" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#3F3C36">unittest + verify-workspace</text>
+
+  <rect x="746" y="182" width="180" height="50" rx="4" fill="#FBF9F4" stroke="#CC7A68"/>
+  <text x="756" y="202" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#9B2710">6. Push to Fork</text>
+  <text x="756" y="220" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#3F3C36">git push -u origin &lt;branch&gt;</text>
+
+  <rect x="746" y="244" width="180" height="50" rx="4" fill="#FBF9F4" stroke="#CC7A68"/>
+  <text x="756" y="264" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#9B2710">7. PR -&gt; upstream</text>
+  <text x="756" y="282" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#3F3C36">Draft if governed payload</text>
+
+  <rect x="746" y="306" width="180" height="50" rx="4" fill="#E5F0EB" stroke="#5B9481"/>
+  <text x="756" y="326" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#185643">8. CI + Review</text>
+  <text x="756" y="344" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#185643">Actions 'verify' -&gt; Merge</text>
+
+  <!-- Step connectors -->
+  <line x1="639" y1="170" x2="639" y2="179" stroke="#B33014" stroke-width="1.4" marker-end="url(#d8-arr-b)"/>
+  <line x1="639" y1="232" x2="639" y2="241" stroke="#B33014" stroke-width="1.4" marker-end="url(#d8-arr-b)"/>
+  <line x1="639" y1="294" x2="639" y2="303" stroke="#B33014" stroke-width="1.4" marker-end="url(#d8-arr-b)"/>
+  <path d="M 730 331 L 738 331 L 738 145 L 743 145" stroke="#B33014" stroke-width="1.4" marker-end="url(#d8-arr-b)"/>
+  <line x1="836" y1="170" x2="836" y2="179" stroke="#B33014" stroke-width="1.4" marker-end="url(#d8-arr-b)"/>
+  <line x1="836" y1="232" x2="836" y2="241" stroke="#B33014" stroke-width="1.4" marker-end="url(#d8-arr-b)"/>
+  <line x1="836" y1="294" x2="836" y2="303" stroke="#B33014" stroke-width="1.4" marker-end="url(#d8-arr-b)"/>
+
+  <!-- 4 Contribution Tracks Footer -->
+  <text x="548" y="384" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#9B2710">TRACKS: Engineering &amp; Security · Research &amp; Milestone 3+ · Benchmarks · Docs &amp; Critique</text>
+</svg>

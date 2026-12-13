@@ -1,0 +1,18 @@
+name: Architectural Critique, Threat-Model Review, or Docs Clarity
+description: Challenge design assumptions, review non-exploitable threat-model boundaries, or improve onboarding documentation
+labels: ["docs-critique"]
+body:
+  - type: textarea
+    id: topic
+    attributes:
+      label: Component, document, or assumption under review
+      placeholder: e.g., ARCHITECTURE.md Host Wall boundaries, SECURITY.md local_same_uid_ed25519 non-claims, Get Started Ubuntu 24.04 AppArmor setup
+    validations:
+      required: true
+  - type: textarea
+    id: critique
+    attributes:
+      label: Critique, question, or suggested improvement
+      placeholder: Concrete reasoning, edge cases, or cleaner alternatives.
+    validations:
+      required: true

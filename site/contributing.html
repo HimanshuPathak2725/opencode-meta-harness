@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contributing — OpenCode Meta-Harness (Fork-First, Zero Tracking)</title>
+  <meta name="description" content="GitHub-native Use, Follow, and 8-step Fork-First Contribution journeys, 4 contribution tracks, recommended branch rulesets, and non-vanity project health indicators.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Contributing — OpenCode Meta-Harness (Fork-First, Zero Tracking)">
+  <meta property="og:description" content="GitHub-native Use, Follow, and 8-step Fork-First Contribution journeys, 4 contribution tracks, recommended branch rulesets, and non-vanity project health indicators.">
+  <meta property="og:url" content="https://himanshupathak2725.github.io/opencode-meta-harness/contributing.html">
+  <meta property="og:image" content="https://himanshupathak2725.github.io/opencode-meta-harness/assets/brand/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Contributing — OpenCode Meta-Harness (Fork-First, Zero Tracking)">
+  <meta name="twitter:description" content="GitHub-native Use, Follow, and 8-step Fork-First Contribution journeys, 4 contribution tracks, recommended branch rulesets, and non-vanity project health indicators.">
+  <meta name="twitter:image" content="https://himanshupathak2725.github.io/opencode-meta-harness/assets/brand/social-preview.png">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preload" href="./assets/fonts/newsreader-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/newsreader-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/ibm-plex-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/jetbrains-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <script>(function(){try{var s=localStorage.getItem("omh-theme");var t=s||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t;}catch(_){document.documentElement.dataset.theme="light";}})();</script>
+  <link rel="stylesheet" href="./assets/css/tokens.css">
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav-bar" aria-label="Primary navigation">
+        <a class="brand-link" href="./index.html">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <path d="M15.5 4.5 H6.2 L3.5 7.2 V24.8 L6.2 27.5 H15.5" stroke="var(--text-primary)" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+  <path d="M8.4 10.2 H15 V21.8 H8.4 Z M10.5 12.6 V19.4 H12.9 V12.6 Z" fill="var(--m2-stroke)" fill-rule="evenodd"/>
+  <rect x="18.2" y="2.5" width="2.3" height="27" fill="var(--m1-stroke)"/>
+  <g fill="var(--m3-stroke)">
+    <rect x="23.1" y="4.5" width="5.6" height="6" rx="0.5"/>
+    <rect x="23.1" y="13" width="5.6" height="6" rx="0.5"/>
+    <rect x="23.1" y="21.5" width="5.6" height="6" rx="0.5"/>
+  </g>
+</svg>
+          <span class="brand-wordmark">OpenCode <em>Meta-Harness</em></span>
+          <span class="version-folio">v0.8.2</span>
+        </a>
+        <ul class="nav-links"><li><a href="./index.html">Home</a></li><li><a href="./architecture.html">Architecture</a></li><li><a href="./how-it-works.html">How It Works</a></li><li><a href="./get-started.html">Get Started</a></li><li><a href="./research.html">Research</a></li><li><a href="./security.html">Security</a></li><li><a href="./contributing.html" aria-current="page">Contributing</a></li><li><a href="./roadmap.html">Roadmap</a></li></ul>
+        <div class="nav-actions">
+          <button type="button" class="icon-btn" id="search-open" aria-label="Search documentation">
+            <span>Search</span><kbd class="hide-mobile">/</kbd>
+          </button>
+          <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to dark carbon proof-sheet theme">Dark</button>
+          <a class="icon-btn hide-mobile" href="https://github.com/HimanshuPathak2725/opencode-meta-harness" rel="noopener">GitHub</a>
+          <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
+        </div>
+      </nav>
+      <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+        <ul><li><a href="./index.html">Home</a></li><li><a href="./architecture.html">Architecture</a></li><li><a href="./how-it-works.html">How It Works</a></li><li><a href="./get-started.html">Get Started</a></li><li><a href="./research.html">Research</a></li><li><a href="./security.html">Security</a></li><li><a href="./contributing.html" aria-current="page">Contributing</a></li><li><a href="./roadmap.html">Roadmap</a></li><li><a href="https://github.com/HimanshuPathak2725/opencode-meta-harness" rel="noopener">GitHub Repo</a></li></ul>
+      </nav>
+    </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-banner">
+  <div class="container">
+    <div class="page-banner-grid">
+      <div>
+        <span class="folio-label">Open Collaboration · Apache-2.0 §5 · Zero Tracking</span>
+        <h1>Use Freely. Follow Optionally. <em>Contribute Fork-First.</em></h1>
+        <p class="lead">
+          Everything runs strictly on GitHub's native collaboration primitives—no visitor accounts, no star-gating, no
+          analytics, and no custom tracking backends.
+        </p>
+      </div>
+      <div class="banner-meta">
+        LICENSE: APACHE-2.0 §5<br>
+        REQUIRED CI: verify<br>
+        GOVERNED DIFFS: DRAFT PR<br>
+        TRACKING: ZERO
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="chapter-rail" aria-label="Contributing sections">
+  <div class="container chapter-rail-inner">
+    <a href="#journeys">01 · Use / Follow / Fork</a>
+    <a href="#flight-check">02 · Pre-PR Flight Check</a>
+    <a href="#fork-workflow">03 · 8-Step Commands</a>
+    <a href="#tracks">04 · Four Tracks</a>
+    <a href="#governance">05 · Branch Ruleset</a>
+  </div>
+</nav>
+
+<section class="section" id="journeys" data-reveal>
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="folio-label">Section 01 · Clear Distinctions</span>
+        <h2>Clone, Star, Fork &amp; Pull Request</h2>
+      </div>
+      <p>Three independent journeys with zero coercion between using the software and contributing upstream.</p>
+    </div>
+
+    <figure class="figure-plate">
+      <div class="figure-plate-head">
+        <span class="plate-id">Plate 08 · Zero-Tracking User &amp; 8-Step Fork-First Contributor Journey</span>
+        <span class="tag tag-verified">GITHUB NATIVE</span>
+      </div>
+      <div class="figure-plate-body">
+        <img src="./assets/diagrams/08-contributor-journey.svg" alt="Zero-tracking user and 8-step fork-first contributor journey diagram">
+      </div>
+      <figcaption>
+        <strong>Fig. 8.</strong> Independent paths: <strong>Clone / Tarball</strong> to use locally without signing in,
+        <strong>Star / Atom feed</strong> as optional interest, and <strong>Fork &rarr; Branch &rarr; Verify &rarr; PR</strong>
+        to contribute upstream.
+      </figcaption>
+    </figure>
+
+    <div class="ledger-4">
+      <article class="ledger-item">
+        <span class="index-num m2">01</span>
+        <h3>Clone (Use)</h3>
+        <p>Obtain a local copy of upstream or verify the release tarball to run or audit the harness. No GitHub login required.</p>
+      </article>
+      <article class="ledger-item">
+        <span class="index-num">02</span>
+        <h3>Star (Optional)</h3>
+        <p>Bookmark the repository on GitHub. Never required for downloads, docs, benchmarks, or features.</p>
+      </article>
+      <article class="ledger-item">
+        <span class="index-num m3">03</span>
+        <h3>Fork (Develop)</h3>
+        <p>Create your own writable GitHub copy when preparing a feature branch and pull request upstream.</p>
+      </article>
+      <article class="ledger-item">
+        <span class="index-num m2">04</span>
+        <h3>Pull Request</h3>
+        <p>Propose CI-verified changes from your fork against <code>upstream/main</code> under Apache-2.0 Section 5.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tinted" id="flight-check" data-reveal>
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="folio-label">Section 02 · Interactive Pre-PR Flight Check</span>
+        <h2>Which Surface Did You Edit?</h2>
+      </div>
+      <p>Check every surface touched in your branch to generate the exact CI-matching local verification sequence.</p>
+    </div>
+
+    <div class="workbench" id="pr-flight-check">
+      <div class="flight-checks">
+        <label class="flight-check"><input type="checkbox" data-surface="docs" checked> <span>Docs / Tests only</span></label>
+        <label class="flight-check"><input type="checkbox" data-surface="site"> <span>Website (<code>site/</code>)</span></label>
+        <label class="flight-check"><input type="checkbox" data-surface="scripts"> <span>Scripts (<code>scripts/</code>)</span></label>
+        <label class="flight-check"><input type="checkbox" data-surface="policy"> <span>Policy / <code>opencode.jsonc</code></span></label>
+        <label class="flight-check"><input type="checkbox" data-surface="benchmarks"> <span>Benchmarks</span></label>
+        <label class="flight-check"><input type="checkbox" data-surface="governed"> <span>Governed Payload</span></label>
+      </div>
+      <div style="padding:16px;">
+        <div class="flight-alert" id="flight-alert" style="display:none;">
+          <strong>Governed Payload Selected:</strong> Never edit <code>harness/baseline/HARNESS_v0.8.2/</code> in place.
+          Open a <strong>Draft PR</strong> so the maintainer coordinates the authorized successor snapshot without colliding across PRs.
+        </div>
+        <div class="code-block" style="margin:0;">
+          <div class="code-header">
+            <span>Tailored Pre-Push Verification Commands</span>
+            <button type="button" class="copy-btn">Copy</button>
+          </div>
+          <pre><code id="flight-cmd-out"></code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="fork-workflow" data-reveal>
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="folio-label">Section 02 · Copyable Commands</span>
+        <h2>8-Step Fork-First Contribution Workflow</h2>
+      </div>
+      <p>Disable direct pushes to <code>upstream</code> immediately after cloning your fork, and mirror <code>.github/workflows/ci.yml</code> locally before pushing.</p>
+    </div>
+
+    <div class="code-block"><div class="code-header"><span>Steps 1–4: Fork, clone your fork, disable upstream push, branch & bootstrap</span><button type="button" class="copy-btn">Copy</button></div><pre><code># 1. Fork HimanshuPathak2725/opencode-meta-harness via GitHub UI or:
+gh repo fork HimanshuPathak2725/opencode-meta-harness --clone=false
+
+# 2. Clone YOUR fork (replace &lt;your-handle&gt;)
+git clone https://github.com/&lt;your-handle&gt;/opencode-meta-harness.git
+cd opencode-meta-harness
+
+# 3. Add upstream remote and block accidental direct pushes to upstream
+git remote add upstream https://github.com/HimanshuPathak2725/opencode-meta-harness.git
+git remote set-url --push upstream DISABLED
+
+# 4. Sync upstream/main, create a feature branch, install cryptography &amp; bootstrap
+git fetch upstream
+git checkout -b fix/&lt;short-slug&gt; upstream/main
+python3 -m venv ~/.venvs/omh
+source ~/.venvs/omh/bin/activate
+export PYTHONDONTWRITEBYTECODE=1
+python3 -B -m pip install --no-cache-dir "cryptography&gt;=42.0.0"
+python3 -B scripts/bootstrap-workspace.py</code></pre></div>
+
+    <div class="code-block"><div class="code-header"><span>Steps 5–7: Run full CI-matching verification, push to fork, open PR</span><button type="button" class="copy-btn">Copy</button></div><pre><code># 5. Run the exact verification checklist (mirrors .github/workflows/ci.yml)
+export PYTHONDONTWRITEBYTECODE=1
+python3 -B scripts/check-workspace.py
+python3 -B scripts/sync-permissions.py --check
+python3 -B scripts/check-scripts.py
+python3 -B scripts/check-baseline.py --snapshot harness/baseline/HARNESS_v0.8.2
+python3 -B scripts/check-active-drift.py
+python3 -B scripts/validate-history.py
+python3 -B scripts/index-history.py --check
+python3 -B scripts/run-benchmark.py validate-suite
+python3 -B scripts/sandbox-run.py --self-test
+python3 -B scripts/lab.py self-test
+python3 -B -m unittest discover -s tests -t .
+node site/build.mjs --check
+git status --short   # confirm zero local *.pub, local-contributor.json, or __pycache__
+
+# 6. Push to YOUR fork (origin)
+git push -u origin fix/&lt;short-slug&gt;
+
+# 7. Open a Pull Request against upstream/main (use --draft for governed payload changes)
+gh pr create --repo HimanshuPathak2725/opencode-meta-harness --base main --head "&lt;your-handle&gt;:fix/&lt;short-slug&gt;" --draft</code></pre></div>
+
+    <div class="note-rule ochre">
+      <div class="note-rule-title">Surface-Specific Rules (Prevent Avoidable CI Failures)</div>
+      <p>
+        • Edited <code>scripts/</code> &rarr; run <code>python3 -B scripts/update-script-integrity.py</code>.<br>
+        • Edited <code>policy-source.json</code> or <code>opencode.jsonc</code> &rarr; run <code>python3 -B scripts/sync-permissions.py --apply &amp;&amp; python3 -B scripts/sync-permissions.py --check</code>.<br>
+        • Edited <strong>governed payload</strong> (<code>.opencode/**</code>, <code>AGENTS.md</code>, <code>ARCHITECTURE.md</code>, etc.) &rarr; <strong>never edit <code>harness/baseline/HARNESS_v0.8.2/</code> in place</strong>; open a Draft PR so the maintainer coordinates the authorized successor snapshot.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="tracks">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="folio-label">Section 03 · Four Tracks</span>
+        <h2>Engineering, Research, Benchmarks &amp; Critique</h2>
+      </div>
+      <p>Code is only one track. Rigorous negative results, benchmark replications, and threat-model critiques are first-class contributions.</p>
+    </div>
+
+    <div class="ledger-2">
+      <article class="ledger-item">
+        <span class="index-num">01</span>
+        <h3>Engineering &amp; Security</h3>
+        <p>Harden <code>bwrap:strict</code> / <code>lab.py git</code> / <code>safe-fetch.py</code>, close documented P2 items, improve Linux/WSL2 AppArmor ergonomics, and expand adversarial tests. <em>(Exploitable bypasses go privately via <code>SECURITY.md</code>.)</em></p>
+      </article>
+      <article class="ledger-item">
+        <span class="index-num m3">02</span>
+        <h3>Research &amp; Milestone 3+</h3>
+        <p>Design paired cross-session knowledge application experiments, counterfactual attribution ablations, anti-condition precision studies, and tool distillation proposals under <code>EVOLUTION_PROTOCOL.md</code>.</p>
+      </article>
+      <article class="ledger-item">
+        <span class="index-num m2">03</span>
+        <h3>Benchmarks &amp; Replications</h3>
+        <p>Run independent <code>k &gt;= 3</code> <code>two_membrane_v1</code> (<code>--sandbox bwrap</code>) or Harbor Docker replications across models, or propose versioned clean-room multi-session suites (never uploading raw <code>jobs/</code> or canary GUIDs).</p>
+      </article>
+      <article class="ledger-item">
+        <span class="index-num">04</span>
+        <h3>Documentation &amp; Architectural Critique</h3>
+        <p>Challenge our Three-Membrane abstractions, audit <code>local_same_uid_ed25519</code> assumptions, test clean-room onboarding on fresh machines, and flag any doc drift via GitHub Issues.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tinted" id="governance">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="folio-label">Section 04 · Governance</span>
+        <h2>Branch Rulesets &amp; Non-Vanity Health Signals</h2>
+      </div>
+      <p>GitHub Stars and Forks measure approximate passive interest—never security assurance or scientific truth.</p>
+    </div>
+
+    <div class="ledger-2">
+      <article class="ledger-item">
+        <h3>Recommended <code>Protect main</code> Ruleset</h3>
+        <ul>
+          <li>Require pull request before merging (1 approval; dismiss stale approvals on push; require conversation resolution).</li>
+          <li>Require status check <strong><code>verify</code></strong> (from <code>.github/workflows/ci.yml</code>) with <strong>strict up-to-date branches</strong>. (Do <em>not</em> require manual <code>harbor-eval</code>.)</li>
+          <li>Block force pushes and branch deletions on <code>main</code>.</li>
+          <li>Enable GitHub Private Vulnerability Reporting, Secret Scanning, Push Protection, and first-time contributor Actions approval.</li>
+        </ul>
+      </article>
+      <article class="ledger-item">
+        <h3>Meaningful Project Health Signals</h3>
+        <ul>
+          <li>Independent clean-room reproductions across Linux distros &amp; WSL2.</li>
+          <li>Merged external PRs across engineering, research, benchmarks, and docs.</li>
+          <li>Validated <code>k &gt;= 3</code> benchmark replications and falsified or confirmed Milestone 3+ hypotheses.</li>
+          <li>Security advisories closed with automated regression tests.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-link" href="./index.html" style="margin-bottom:12px;">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <path d="M15.5 4.5 H6.2 L3.5 7.2 V24.8 L6.2 27.5 H15.5" stroke="var(--text-primary)" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+  <path d="M8.4 10.2 H15 V21.8 H8.4 Z M10.5 12.6 V19.4 H12.9 V12.6 Z" fill="var(--m2-stroke)" fill-rule="evenodd"/>
+  <rect x="18.2" y="2.5" width="2.3" height="27" fill="var(--m1-stroke)"/>
+  <g fill="var(--m3-stroke)">
+    <rect x="23.1" y="4.5" width="5.6" height="6" rx="0.5"/>
+    <rect x="23.1" y="13" width="5.6" height="6" rx="0.5"/>
+    <rect x="23.1" y="21.5" width="5.6" height="6" rx="0.5"/>
+  </g>
+</svg>
+            <span class="brand-wordmark">OpenCode <em>Meta-Harness</em></span>
+          </a>
+          <p style="font-size:0.86rem;max-width:44ch;">
+            Three-Membrane Linux-isolated autonomous engineering harness and extensible cross-session learning
+            research platform for OpenCode V2. Static-first, self-hosted fonts, zero tracking, Apache-2.0.
+          </p>
+        </div>
+        <div>
+          <h4>System</h4>
+          <ul>
+            <li><a href="./architecture.html">Architecture</a></li>
+            <li><a href="./how-it-works.html">How It Works &amp; Demos</a></li>
+            <li><a href="./get-started.html">Get Started</a></li>
+            <li><a href="./security.html">Security &amp; Threat Model</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Research &amp; Community</h4>
+          <ul>
+            <li><a href="./research.html">Research &amp; Evidence</a></li>
+            <li><a href="./roadmap.html">Roadmap</a></li>
+            <li><a href="./contributing.html">Contributing (Fork-First)</a></li>
+            <li><a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/blob/main/CITATION.cff" rel="noopener">Cite (CITATION.cff)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>GitHub Native</h4>
+          <ul>
+            <li><a href="https://github.com/HimanshuPathak2725/opencode-meta-harness" rel="noopener">Repository</a></li>
+            <li><a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/releases" rel="noopener">Releases &amp; SHA256SUMS</a></li>
+            <li><a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/security/advisories/new" rel="noopener">Private Security Report</a></li>
+            <li><a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/blob/main/LICENSE" rel="noopener">Apache License 2.0</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>HARNESS_v0.8.2 · Apache License 2.0 · Self-hosted OFL fonts · Zero cookies · Zero analytics</span>
+        <span>Milestones 1 &amp; 2 shipped · Milestone 3+ live learning = open research</span>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-dialog-label">
+    <div class="search-head">
+      <label id="search-dialog-label" for="search-input" class="mono" style="font-size:0.74rem;color:var(--text-muted);">SEARCH</label>
+      <input id="search-input" type="search" placeholder="Filter pages, primitives, scripts, flags (e.g. bwrap, --m2-safe, replaceAll, fork)..." autocomplete="off">
+      <button type="button" class="icon-btn" id="search-close">Esc</button>
+    </div>
+    <div class="search-status" id="search-status" aria-live="polite"></div>
+    <ul class="search-results" id="search-results" aria-label="Search results"></ul>
+  </dialog>
+
+  <script src="./assets/js/site.js" defer></script>
+</body>
+</html>

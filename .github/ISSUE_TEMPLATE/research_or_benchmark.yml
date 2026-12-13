@@ -1,0 +1,40 @@
+name: Research (Milestone 3+) or Benchmark Replication
+description: Propose a Milestone 3+ experiment, share an independent two_membrane_v1 / Harbor replication, or suggest a new benchmark suite
+labels: ["research-milestone-3", "benchmark"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Milestone 3+ Cross-Session Learning / Counterfactual / Distillation Investigation
+        - Independent two_membrane_v1 Replication
+        - Independent Harbor (Terminal-Bench / SWE-bench Pro) Replication
+        - New Versioned Benchmark Suite / Task Proposal
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Experimental setup & disclosure
+      placeholder: |
+        - Harness snapshot / commit SHA (e.g., HARNESS_v0.8.2):
+        - Model ID(s) & arms compared:
+        - Trials (k), ordering (interleaved/sequential), sandbox mode (`bwrap` vs `verifier-only` vs Harbor Docker):
+        - Falsification condition (if proposing a Milestone 3+ hypothesis):
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Sanitized findings, tables, or proposal details
+      placeholder: Include aggregate metrics (Wilson CIs / paired bootstrap / cost / tokens). Negative results and falsifications are welcome.
+    validations:
+      required: true
+  - type: checkboxes
+    id: anti_contamination
+    attributes:
+      label: Anti-contamination & hygiene check
+      options:
+        - label: I have NOT attached raw Harbor `jobs/` directories, third-party benchmark task files, canary GUIDs, full external trajectories, or secrets.
+          required: true

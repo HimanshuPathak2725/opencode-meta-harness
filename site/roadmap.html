@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roadmap — OpenCode Meta-Harness (Shipped vs. Open Research)</title>
+  <meta name="description" content="Transparent timeline distinguishing shipped milestones (v0.8.0, v0.8.1, v0.8.2), active maintenance candidates, and future Milestone 3+ research.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Roadmap — OpenCode Meta-Harness (Shipped vs. Open Research)">
+  <meta property="og:description" content="Transparent timeline distinguishing shipped milestones (v0.8.0, v0.8.1, v0.8.2), active maintenance candidates, and future Milestone 3+ research.">
+  <meta property="og:url" content="https://himanshupathak2725.github.io/opencode-meta-harness/roadmap.html">
+  <meta property="og:image" content="https://himanshupathak2725.github.io/opencode-meta-harness/assets/brand/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Roadmap — OpenCode Meta-Harness (Shipped vs. Open Research)">
+  <meta name="twitter:description" content="Transparent timeline distinguishing shipped milestones (v0.8.0, v0.8.1, v0.8.2), active maintenance candidates, and future Milestone 3+ research.">
+  <meta name="twitter:image" content="https://himanshupathak2725.github.io/opencode-meta-harness/assets/brand/social-preview.png">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preload" href="./assets/fonts/newsreader-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/newsreader-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/ibm-plex-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/jetbrains-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <script>(function(){try{var s=localStorage.getItem("omh-theme");var t=s||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t;}catch(_){document.documentElement.dataset.theme="light";}})();</script>
+  <link rel="stylesheet" href="./assets/css/tokens.css">
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav-bar" aria-label="Primary navigation">
+        <a class="brand-link" href="./index.html">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <path d="M15.5 4.5 H6.2 L3.5 7.2 V24.8 L6.2 27.5 H15.5" stroke="var(--text-primary)" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+  <path d="M8.4 10.2 H15 V21.8 H8.4 Z M10.5 12.6 V19.4 H12.9 V12.6 Z" fill="var(--m2-stroke)" fill-rule="evenodd"/>
+  <rect x="18.2" y="2.5" width="2.3" height="27" fill="var(--m1-stroke)"/>
+  <g fill="var(--m3-stroke)">
+    <rect x="23.1" y="4.5" width="5.6" height="6" rx="0.5"/>
+    <rect x="23.1" y="13" width="5.6" height="6" rx="0.5"/>
+    <rect x="23.1" y="21.5" width="5.6" height="6" rx="0.5"/>
+  </g>
+</svg>
+          <span class="brand-wordmark">OpenCode <em>Meta-Harness</em></span>
+          <span class="version-folio">v0.8.2</span>
+        </a>
+        <ul class="nav-links"><li><a href="./index.html">Home</a></li><li><a href="./architecture.html">Architecture</a></li><li><a href="./how-it-works.html">How It Works</a></li><li><a href="./get-started.html">Get Started</a></li><li><a href="./research.html">Research</a></li><li><a href="./security.html">Security</a></li><li><a href="./contributing.html">Contributing</a></li><li><a href="./roadmap.html" aria-current="page">Roadmap</a></li></ul>
+        <div class="nav-actions">
+          <button type="button" class="icon-btn" id="search-open" aria-label="Search documentation">
+            <span>Search</span><kbd class="hide-mobile">/</kbd>
+          </button>
+          <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to dark carbon proof-sheet theme">Dark</button>
+          <a class="icon-btn hide-mobile" href="https://github.com/HimanshuPathak2725/opencode-meta-harness" rel="noopener">GitHub</a>
+          <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
+        </div>
+      </nav>
+      <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+        <ul><li><a href="./index.html">Home</a></li><li><a href="./architecture.html">Architecture</a></li><li><a href="./how-it-works.html">How It Works</a></li><li><a href="./get-started.html">Get Started</a></li><li><a href="./research.html">Research</a></li><li><a href="./security.html">Security</a></li><li><a href="./contributing.html">Contributing</a></li><li><a href="./roadmap.html" aria-current="page">Roadmap</a></li><li><a href="https://github.com/HimanshuPathak2725/opencode-meta-harness" rel="noopener">GitHub Repo</a></li></ul>
+      </nav>
+    </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-banner">
+  <div class="container">
+    <div class="page-banner-grid">
+      <div>
+        <span class="folio-label">Transparent Roadmap · No Unbuilt Promises</span>
+        <h1>Shipped Foundations, Maintenance &amp; <em>Future Research</em></h1>
+        <p class="lead">
+          Every item below is strictly classified as <strong>Shipped &amp; Verified</strong>,
+          <strong>Near-Term Engineering Maintenance</strong>, or <strong>Open Future Research (Milestone 3+)</strong>.
+        </p>
+      </div>
+      <div class="banner-meta">
+        CURRENT: HARNESS_v0.8.2<br>
+        SHIPPED: MILESTONES 1 &amp; 2<br>
+        MAINTENANCE: v0.8.3 QUEUE<br>
+        RESEARCH: MILESTONE 3+
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="chapter-rail" aria-label="Roadmap sections">
+  <div class="container chapter-rail-inner">
+    <a href="#shipped">01 · Shipped Strata</a>
+    <a href="#maintenance">02 · v0.8.3 Queue</a>
+    <a href="#milestone-3">03 · Milestone 3+ Horizon</a>
+  </div>
+</nav>
+
+<section class="section" id="shipped" data-reveal>
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="folio-label">Solid Strata · Completed &amp; Independently Verified</span>
+        <h2>Shipped Milestones</h2>
+      </div>
+      <p>Every stratum below is frozen, cryptographically hashed, and backed by <code>353</code> automated tests.</p>
+    </div>
+
+    <div class="strata-timeline">
+      <article class="strata-item">
+        <span class="strata-node m3" aria-hidden="true"></span>
+        <span class="tag tag-verified">Milestone 1 · v0.8.0</span>
+        <h3 style="margin-top:10px;">Trust &amp; Capture Perimeter</h3>
+        <ul>
+          <li>External Ed25519-pinned Trusted Learning Store (<code>~/.local/state/meta-harness/</code>, <code>mh_state.py</code>).</li>
+          <li>Crash-resilient DLP capture spool (<code>~/.local/state/opencode/harness-spool/</code>).</li>
+          <li>Idempotent <code>EpisodeRecord</code> ingestion separating env failures from agent mistakes (<code>mh_ingest.py</code>).</li>
+          <li><code>2.5 GiB</code> default <code>RLIMIT_AS</code> enforcement in <code>lab_exec</code> / <code>scripts/lab.py</code>.</li>
+        </ul>
+      </article>
+
+      <article class="strata-item">
+        <span class="strata-node" aria-hidden="true"></span>
+        <span class="tag tag-verified">Milestone 2 · v0.8.1</span>
+        <h3 style="margin-top:10px;">Diagnosis, Validation &amp; Read-Only Retrieval</h3>
+        <ul>
+          <li>Deterministic offline diagnosis &amp; anti-contaminated <code>KnowledgeUnit</code> lifecycle (<code>mh_diagnose.py</code>).</li>
+          <li>Read-only, negation-aware <code>mh_retrieve --m2-safe</code> tool.</li>
+          <li>Kernel-overlaid allowlist-only sanitized <code>lab.py git</code> &amp; zero-trust shell/git/gh guards.</li>
+          <li>9 independent adversarial audit rounds (<code>0 P0</code>, <code>0 P1</code>).</li>
+        </ul>
+      </article>
+
+      <article class="strata-item">
+        <span class="strata-node now" aria-hidden="true"></span>
+        <span class="tag tag-m1">Current Release · v0.8.2</span>
+        <h3 style="margin-top:10px;">Public Release Portability &amp; Security</h3>
+        <ul>
+          <li>Identity-agnostic <code>opencode.jsonc</code> (<code>ask</code>-default publishing) + fail-closed dynamic <code>local-contributor.json</code> guard.</li>
+          <li>Root-<code>.git</code> push confinement &amp; <code>GIT_CEILING_DIRECTORIES</code>.</li>
+          <li>One-command <code>bootstrap-workspace.py</code>, atomic key-init, Apache-2.0 license, CI, <code>353</code> tests.</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="horizon-divider">Solid Shipped v0.8.2 &nbsp;|&nbsp; Open Future Horizon Below</div>
+  </div>
+</section>
+
+<section class="section section-tinted" id="maintenance" data-reveal>
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="folio-label">Section 02 · Engineering Queue</span>
+        <h2>Near-Term Maintenance (<code>v0.8.3</code> Candidates)</h2>
+      </div>
+      <p>Concrete rough edges and inconsistencies discovered transparently during our own independent audits—queued cleanly rather than hidden.</p>
+    </div>
+
+    <div class="index-rows">
+      <div class="index-row">
+        <div class="index-row-id">FIX · 01</div>
+        <div class="index-row-title"><code>check-publish-preflight.py:280</code></div>
+        <div class="index-row-body"><p>Update <code>--live --command</code> gate from <code>pre_eff == "allow"</code> to <code>pre_eff in {"allow", "ask"}</code> matching <code>v0.8.2</code>'s safer <code>ask</code>-default publishing rules.</p></div>
+      </div>
+      <div class="index-row">
+        <div class="index-row-id">FIX · 02</div>
+        <div class="index-row-title"><code>create-snapshot.py:129</code></div>
+        <div class="index-row-body"><p>Auto-discover <code>baseline_common.latest_snapshot(root)</code> as the default <code>--from-manifest</code> instead of archived <code>HARNESS_v0.1.0</code>.</p></div>
+      </div>
+      <div class="index-row">
+        <div class="index-row-id">FIX · 03</div>
+        <div class="index-row-title"><code>harness-kernel/index.ts:119</code></div>
+        <div class="index-row-body"><p>Update <code>FRONTIER_DISTILLED_SYSTEM</code> wording from "Two-Membrane" to "Three-Membrane", list <code>mh_retrieve</code> alongside <code>lab_exec</code>/<code>ctx_lens</code>, and close the P2 <code>python3 -m</code> flag scan edge case.</p></div>
+      </div>
+      <div class="index-row">
+        <div class="index-row-id">FIX · 04</div>
+        <div class="index-row-title"><code>verify-workspace.sh</code>, <code>mh_state.py</code> &amp; <code>pyproject.toml</code></div>
+        <div class="index-row-body"><p>Separate optional <code>--require-eval-vault</code> from <code>--strict</code>, align <code>META_HARNESS_STATE_DIR</code> verifier-pin semantics, surface <code>diagnoses</code>/<code>knowledge</code> counts in human-readable <code>verify</code>, and resolve Python <code>&gt;=3.12</code> extra constraint for optional <code>[harbor]</code> in <code>uv</code> resolvers.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="milestone-3" data-reveal>
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="folio-label">Dashed Blueprint Horizon · Explicitly Unclaimed</span>
+        <h2>Milestone 3+ Research Agenda</h2>
+      </div>
+      <p>Every candidate hypothesis below must clear matched-budget, multi-trial (<code>k &gt;= 3</code>) evaluation with explicit human sign-off under <code>EVOLUTION_PROTOCOL.md</code>.</p>
+    </div>
+
+    <div class="strata-timeline future-spine">
+      <article class="strata-item">
+        <span class="strata-node future" aria-hidden="true"></span>
+        <span class="tag tag-future">Milestone 3A</span>
+        <h3 style="margin-top:10px;">Controlled Live Knowledge Application</h3>
+        <p class="measure">Evaluate explicit agent retrieval vs. bounded automatic context injection on versioned multi-session suites (e.g., <code>m3_cross_session_v1</code>) with counterfactual masking.</p>
+      </article>
+      <article class="strata-item">
+        <span class="strata-node future" aria-hidden="true"></span>
+        <span class="tag tag-future">Milestone 3B</span>
+        <h3 style="margin-top:10px;">Capability Distillation</h3>
+        <p class="measure">Investigate structured pipelines that graduate corroborated <code>KnowledgeUnit</code>s into sandbox-tested <code>lab/tools/*.py</code> instruments or deterministic middleware checks.</p>
+      </article>
+      <article class="strata-item">
+        <span class="strata-node future" aria-hidden="true"></span>
+        <span class="tag tag-future">Milestone 3C</span>
+        <h3 style="margin-top:10px;">Scaled External Benchmarking</h3>
+        <p class="measure">Multi-trial (<code>k &gt;= 3</code>) paired evaluations on Terminal-Bench 3.0 and SWE-bench Pro via Harbor, comparing ablated vs. full Three-Membrane arms across model families.</p>
+      </article>
+      <article class="strata-item">
+        <span class="strata-node future" aria-hidden="true"></span>
+        <span class="tag tag-future">Security Horizon</span>
+        <h3 style="margin-top:10px;">Beyond Same-UID Trust</h3>
+        <p class="measure">Investigate separate-UID signing daemons and remote C2SP transparency witness cosigning to close the residual <code>local_same_uid_ed25519</code> host-compromise boundary.</p>
+      </article>
+    </div>
+  </div>
+</section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-link" href="./index.html" style="margin-bottom:12px;">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <path d="M15.5 4.5 H6.2 L3.5 7.2 V24.8 L6.2 27.5 H15.5" stroke="var(--text-primary)" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+  <path d="M8.4 10.2 H15 V21.8 H8.4 Z M10.5 12.6 V19.4 H12.9 V12.6 Z" fill="var(--m2-stroke)" fill-rule="evenodd"/>
+  <rect x="18.2" y="2.5" width="2.3" height="27" fill="var(--m1-stroke)"/>
+  <g fill="var(--m3-stroke)">
+    <rect x="23.1" y="4.5" width="5.6" height="6" rx="0.5"/>
+    <rect x="23.1" y="13" width="5.6" height="6" rx="0.5"/>
+    <rect x="23.1" y="21.5" width="5.6" height="6" rx="0.5"/>
+  </g>
+</svg>
+            <span class="brand-wordmark">OpenCode <em>Meta-Harness</em></span>
+          </a>
+          <p style="font-size:0.86rem;max-width:44ch;">
+            Three-Membrane Linux-isolated autonomous engineering harness and extensible cross-session learning
+            research platform for OpenCode V2. Static-first, self-hosted fonts, zero tracking, Apache-2.0.
+          </p>
+        </div>
+        <div>
+          <h4>System</h4>
+          <ul>
+            <li><a href="./architecture.html">Architecture</a></li>
+            <li><a href="./how-it-works.html">How It Works &amp; Demos</a></li>
+            <li><a href="./get-started.html">Get Started</a></li>
+            <li><a href="./security.html">Security &amp; Threat Model</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Research &amp; Community</h4>
+          <ul>
+            <li><a href="./research.html">Research &amp; Evidence</a></li>
+            <li><a href="./roadmap.html">Roadmap</a></li>
+            <li><a href="./contributing.html">Contributing (Fork-First)</a></li>
+            <li><a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/blob/main/CITATION.cff" rel="noopener">Cite (CITATION.cff)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>GitHub Native</h4>
+          <ul>
+            <li><a href="https://github.com/HimanshuPathak2725/opencode-meta-harness" rel="noopener">Repository</a></li>
+            <li><a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/releases" rel="noopener">Releases &amp; SHA256SUMS</a></li>
+            <li><a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/security/advisories/new" rel="noopener">Private Security Report</a></li>
+            <li><a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/blob/main/LICENSE" rel="noopener">Apache License 2.0</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>HARNESS_v0.8.2 · Apache License 2.0 · Self-hosted OFL fonts · Zero cookies · Zero analytics</span>
+        <span>Milestones 1 &amp; 2 shipped · Milestone 3+ live learning = open research</span>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-dialog-label">
+    <div class="search-head">
+      <label id="search-dialog-label" for="search-input" class="mono" style="font-size:0.74rem;color:var(--text-muted);">SEARCH</label>
+      <input id="search-input" type="search" placeholder="Filter pages, primitives, scripts, flags (e.g. bwrap, --m2-safe, replaceAll, fork)..." autocomplete="off">
+      <button type="button" class="icon-btn" id="search-close">Esc</button>
+    </div>
+    <div class="search-status" id="search-status" aria-live="polite"></div>
+    <ul class="search-results" id="search-results" aria-label="Search results"></ul>
+  </dialog>
+
+  <script src="./assets/js/site.js" defer></script>
+</body>
+</html>

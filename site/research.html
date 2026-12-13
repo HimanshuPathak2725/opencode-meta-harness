@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research Foundations, Empirical Evidence &amp; Open Questions — OpenCode Meta-Harness</title>
+  <meta name="description" content="Research motivation, 21 audited papers (2024-2026), caveated v0.7.x benchmark evidence, preserved M1/M2 audit ledgers, and unsolved Milestone 3+ questions.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Research Foundations, Empirical Evidence &amp; Open Questions — OpenCode Meta-Harness">
+  <meta property="og:description" content="Research motivation, 21 audited papers (2024-2026), caveated v0.7.x benchmark evidence, preserved M1/M2 audit ledgers, and unsolved Milestone 3+ questions.">
+  <meta property="og:url" content="https://himanshupathak2725.github.io/opencode-meta-harness/research.html">
+  <meta property="og:image" content="https://himanshupathak2725.github.io/opencode-meta-harness/assets/brand/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Research Foundations, Empirical Evidence &amp; Open Questions — OpenCode Meta-Harness">
+  <meta name="twitter:description" content="Research motivation, 21 audited papers (2024-2026), caveated v0.7.x benchmark evidence, preserved M1/M2 audit ledgers, and unsolved Milestone 3+ questions.">
+  <meta name="twitter:image" content="https://himanshupathak2725.github.io/opencode-meta-harness/assets/brand/social-preview.png">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preload" href="./assets/fonts/newsreader-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/newsreader-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/ibm-plex-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/jetbrains-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <script>(function(){try{var s=localStorage.getItem("omh-theme");var t=s||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t;}catch(_){document.documentElement.dataset.theme="light";}})();</script>
+  <link rel="stylesheet" href="./assets/css/tokens.css">
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav-bar" aria-label="Primary navigation">
+        <a class="brand-link" href="./index.html">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <path d="M15.5 4.5 H6.2 L3.5 7.2 V24.8 L6.2 27.5 H15.5" stroke="var(--text-primary)" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+  <path d="M8.4 10.2 H15 V21.8 H8.4 Z M10.5 12.6 V19.4 H12.9 V12.6 Z" fill="var(--m2-stroke)" fill-rule="evenodd"/>
+  <rect x="18.2" y="2.5" width="2.3" height="27" fill="var(--m1-stroke)"/>
+  <g fill="var(--m3-stroke)">
+    <rect x="23.1" y="4.5" width="5.6" height="6" rx="0.5"/>
+    <rect x="23.1" y="13" width="5.6" height="6" rx="0.5"/>
+    <rect x="23.1" y="21.5" width="5.6" height="6" rx="0.5"/>
+  </g>
+</svg>
+          <span class="brand-wordmark">OpenCode <em>Meta-Harness</em></span>
+          <span class="version-folio">v0.8.2</span>
+        </a>
+        <ul class="nav-links"><li><a href="./index.html">Home</a></li><li><a href="./architecture.html">Architecture</a></li><li><a href="./how-it-works.html">How It Works</a></li><li><a href="./get-started.html">Get Started</a></li><li><a href="./research.html" aria-current="page">Research</a></li><li><a href="./security.html">Security</a></li><li><a href="./contributing.html">Contributing</a></li><li><a href="./roadmap.html">Roadmap</a></li></ul>
+        <div class="nav-actions">
+          <button type="button" class="icon-btn" id="search-open" aria-label="Search documentation">
+            <span>Search</span><kbd class="hide-mobile">/</kbd>
+          </button>
+          <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to dark carbon proof-sheet theme">Dark</button>
+          <a class="icon-btn hide-mobile" href="https://github.com/HimanshuPathak2725/opencode-meta-harness" rel="noopener">GitHub</a>
+          <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
+        </div>
+      </nav>
+      <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+        <ul><li><a href="./index.html">Home</a></li><li><a href="./architecture.html">Architecture</a></li><li><a href="./how-it-works.html">How It Works</a></li><li><a href="./get-started.html">Get Started</a></li><li><a href="./research.html" aria-current="page">Research</a></li><li><a href="./security.html">Security</a></li><li><a href="./contributing.html">Contributing</a></li><li><a href="./roadmap.html">Roadmap</a></li><li><a href="https://github.com/HimanshuPathak2725/opencode-meta-harness" rel="noopener">GitHub Repo</a></li></ul>
+      </nav>
+    </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-banner">
+  <div class="container">
+    <div class="page-banner-grid">
+      <div>
+        <span class="folio-label">Research Platform · Falsifiable Evidence Over Hype</span>
+        <h1>Investigating Trustworthy <em>Cross-Session Learning</em></h1>
+        <p class="lead">
+          A reproducible laboratory for studying whether—and under what strict anti-contamination and validation
+          constraints—autonomous engineering agents can turn raw session experience into durable capabilities.
+        </p>
+      </div>
+      <div class="banner-meta">
+        PAPERS AUDITED: 21 (2024–2026)<br>
+        LOCAL EVAL: two_membrane_v1<br>
+        EXTERNAL EVAL: HARBOR v0.28+<br>
+        MILESTONE 3+ LIVE LIFT: UNPROVEN
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="chapter-rail" aria-label="Research sections">
+  <div class="container chapter-rail-inner">
+    <a href="#motivation">01 · Hypotheses</a>
+    <a href="#empirical-evidence">02 · Visual Charts &amp; Results</a>
+    <a href="#evidence-ledgers">03 · Audit Ledgers</a>
+    <a href="#unsolved">04 · Open Frontier</a>
+    <a href="#literature">05 · 21 Papers</a>
+  </div>
+</nav>
+
+<section class="section" id="motivation" data-reveal>
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="folio-label">Section 01 · Core Hypotheses</span>
+        <h2>Why Experience Must Be Verified Before It Becomes Capability</h2>
+      </div>
+      <p>Three empirically grounded design priors separate Membrane 3 from prompt-appending memory wrappers.</p>
+    </div>
+    <div class="ledger-3">
+      <article class="ledger-item">
+        <span class="index-num m3">01</span>
+        <h3>Raw Traces Beat Summaries</h3>
+        <p>Lossy LLM summaries discard the exact exit codes, traceback frames, and file paths that distinguish a verified fix from luck. Membrane 3 retains structured, DLP-scrubbed <code>EpisodeRecord</code>s.</p>
+      </article>
+      <article class="ledger-item">
+        <span class="index-num m1">02</span>
+        <h3>Noise Contaminates Learning</h3>
+        <p>HTTP 429 rate limits, OOM kills, and pre-edit reproduction probes look like "failures" to naive memory loops. Milestones 1–2 separate environmental interruptions and require multi-root corroboration.</p>
+      </article>
+      <article class="ledger-item">
+        <span class="index-num m2">03</span>
+        <h3>Tools Beat Prompt Bloat</h3>
+        <p>Static instruction files degrade cost without lifting accuracy (<code>arXiv:2602.11988</code>). Our long-term hypothesis is that proven <code>KnowledgeUnit</code>s should graduate into deterministic tools or middleware, not prose sprawl.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tinted" id="empirical-evidence">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="folio-label">Section 02 · Empirical Baseline (Membranes 1 &amp; 2)</span>
+        <h2>Published <code>v0.7.0 / v0.7.1</code> Evaluation Results</h2>
+      </div>
+      <p>All numbers below come directly from frozen <code>harness/releases/v0.7.0/EVALUATION_REPORT.md</code> with every statistical and experimental caveat preserved inline.</p>
+    </div>
+
+    <div class="note-rule ochre">
+      <div class="note-rule-title">Mandatory Methodological &amp; Statistical Disclosures</div>
+      <p>
+        • All published <code>v0.7.x</code> trials compared frozen <strong><code>HARNESS_v0.5.0</code> vs. <code>HARNESS_v0.6.0</code></strong> (Membranes 1 &amp; 2 runtime/plugin only—<strong>not</strong> <code>v0.8.2</code> and <strong>not</strong> Membrane 3 learning).<br>
+        • Local paired trials used <strong><code>k = 1</code> trial per arm</strong> and <strong><code>--sandbox verifier-only</code></strong> (hidden verifiers ran in <code>bwrap:strict</code>; outer agent used host provider auth with <code>0</code> provenance violations).<br>
+        • Run 1's <code>+10.0 pp</code> pass delta has exact McNemar <strong><code>p = 0.5000</code></strong> (95% CI <code>[+0.0 pp, +25.0 pp]</code>) and uncovered 3 suite bugs fixed before Run 2.<br>
+        • Terminal-Bench 3.0 is a <strong>single-arm <code>n = 5</code> pilot</strong> (no paired control). <strong>No live Milestone 3+ cross-session learning benchmark has been run yet.</strong>
+      </p>
+    </div>
+
+    <!-- Custom Visual Swiss Benchmark Comparison Charts (exact EVALUATION_REPORT.md metrics) -->
+    <div class="chart-grid" data-reveal>
+      <div class="chart-card">
+        <div class="chart-head">
+          <h3>Frontier Tier · <code>gemini-4-hydrogen#high</code></h3>
+          <span class="tag tag-verified">8/8 Wins · p = 0.0078</span>
+        </div>
+        <div class="chart-bar-group">
+          <div class="chart-metric-row"><span>Total Cost (8 paired tasks)</span><span>&minus;17.1% (0.829&times;)</span></div>
+          <div class="chart-track">
+            <div class="chart-bar base" style="width:100%;">v0.5.0 Baseline · $1.1565</div>
+            <div class="chart-bar harness" style="width:82.9%;">v0.6.0 Membranes 1–2 · $0.9591</div>
+          </div>
+        </div>
+        <div class="chart-bar-group">
+          <div class="chart-metric-row"><span>Policy Tokens (relative)</span><span>&minus;19.0% (0.81&times;)</span></div>
+          <div class="chart-track">
+            <div class="chart-bar base" style="width:100%;">v0.5.0 Baseline · 1.00&times;</div>
+            <div class="chart-bar harness" style="width:81%;">v0.6.0 Membranes 1–2 · 0.81&times;</div>
+          </div>
+        </div>
+        <div class="chart-note">Pass parity 8/8 (100%) both arms · k=1 · --sandbox verifier-only · ctx_lens_calls=0</div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-head">
+          <h3>Scaffolded Tier · <code>gemini-3.8-flash#low</code></h3>
+          <span class="tag tag-m3">20 Tasks · k = 1</span>
+        </div>
+        <div class="chart-bar-group">
+          <div class="chart-metric-row"><span>Pass Rate (McNemar p = 0.50)</span><span>+10.0 pp [0.0, +25.0]</span></div>
+          <div class="chart-track">
+            <div class="chart-bar base" style="width:75%;">v0.5.0 · 15/20 (75.0%, 1 timeout)</div>
+            <div class="chart-bar harness" style="width:85%;">v0.6.0 · 17/20 (85.0%, 0 timeouts)</div>
+          </div>
+        </div>
+        <div class="chart-bar-group">
+          <div class="chart-metric-row"><span>Total Cost &amp; Wall Time</span><span>&minus;14.5% cost · 0.84&times; wall</span></div>
+          <div class="chart-track">
+            <div class="chart-bar base" style="width:100%;">v0.5.0 Baseline · $1.1279</div>
+            <div class="chart-bar harness" style="width:85.5%;">v0.6.0 Membranes 1–2 · $0.9647</div>
+          </div>
+        </div>
+        <div class="chart-note">3 suite bugs fixed post-Run 1 · --sandbox verifier-only · Membranes 1–2 only</div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Suite · Model &amp; Tier</th>
+            <th>Scope &amp; Controls</th>
+            <th>Baseline (<code>v0.5.0</code>)</th>
+            <th>Two-Membrane (<code>v0.6.0</code>)</th>
+            <th>Verified Highlights &amp; Caveats</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong><code>two_membrane_v1</code></strong><br><code>google/gemini-3.8-flash#low</code> (<code>scaffolded</code>)</td>
+            <td>All 20 tasks (40 trials, <code>k = 1</code>, <code>--sandbox verifier-only</code>)</td>
+            <td><code>15/20 (75.0%)</code><br><code>$1.13 ($1.1279)</code><br><code>1</code> timeout</td>
+            <td><strong><code>17/20 (85.0%)</code></strong><br><strong><code>$0.96 ($0.9647)</code></strong><br><strong><code>0</code> timeouts</strong></td>
+            <td><code>+10.0 pp</code> (McNemar <code>p = 0.50</code>, 95% CI <code>[+0.0, +25.0 pp]</code>); <strong><code>-14.5%</code> cost</strong> (<code>0.855&times;</code>), <code>0.94&times;</code> tokens, <code>0.84&times;</code> wall time; 3 suite bugs fixed post-Run 1.</td>
+          </tr>
+          <tr>
+            <td><strong><code>two_membrane_v1</code></strong><br><code>google/gemini-4-hydrogen#high</code> (<code>frontier</code>)</td>
+            <td>8 stratified tasks (16 trials, <code>k = 1</code>, <code>--sandbox verifier-only</code>)</td>
+            <td><code>8/8 (100%)</code><br><code>$1.16 ($1.1565)</code></td>
+            <td><strong><code>8/8 (100%)</code></strong><br><strong><code>$0.96 ($0.9591)</code></strong></td>
+            <td><strong><code>-17.1%</code> cost</strong> (<code>0.829&times;</code>), <strong><code>-19.0%</code> policy tokens</strong> (<code>0.81&times;</code>), <strong><code>8/8</code> paired wins</strong> (sign test <code>p = 0.0078</code>); <code>ctx_lens_calls = 0</code> (proactive <code>lab_exec</code> filtering).</td>
+          </tr>
+          <tr>
+            <td><strong>Terminal-Bench 3.0</strong> (Harbor Docker)<br><code>google/gemini-4-hydrogen#high</code></td>
+            <td>5 external tasks (single-arm pilot, <code>n = 5</code>)</td>
+            <td>&mdash;</td>
+            <td><strong><code>3/4 (75.0%)</code></strong> executed<br>(<code>3/5</code> incl. 2-CPU skip; <code>$5.07</code>)</td>
+            <td>Zero <code>/app</code> clobber (<code>XDG_CONFIG_HOME</code> staging); autonomous <code>ctx_lens</code> fold (<strong><code>~122.8K</code> tok freed</strong>) + verbatim restore on 35-step <code>terminal-bench/cad-model</code>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="code-block"><div class="code-header"><span>Reproduce a paired ablation on HARNESS_v0.8.2 locally (archived v0.5.0/v0.6.0 live in private R&D archive)</span><button type="button" class="copy-btn">Copy</button></div><pre><code>python3 -B scripts/run-benchmark.py run \
+  --run-id rep-v082-ablation \
+  --arm control=harness/baseline/HARNESS_v0.8.2:strip_plugin \
+  --arm v0.8.2=harness/baseline/HARNESS_v0.8.2 \
+  --model &lt;provider&gt;/&lt;model&gt; \
+  --trials 3 --order interleaved --sandbox bwrap --resume</code></pre></div>
+  </div>
+</section>
+
+<section class="section" id="evidence-ledgers">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="folio-label">Section 03 · Immutable Provenance</span>
+        <h2>Preserved Release Evidence Ledgers</h2>
+      </div>
+      <p>Historical audit artifacts remain preserved byte-for-byte in the repository so claims can be checked directly against primary evidence.</p>
+    </div>
+
+    <div class="ledger-3">
+      <article class="ledger-item">
+        <span class="tag tag-verified">Unmodified Anchor</span>
+        <h3 style="margin-top:10px;">Milestone 2 Audit Ledger</h3>
+        <p>Complete 9-round adversarial security &amp; diagnosis audit record for frozen <code>HARNESS_v0.8.1</code> (preserved verbatim).</p>
+        <p><a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/blob/main/harness/releases/v0.8.1/M2_RELEASE_EVIDENCE.md" rel="noopener">M2_RELEASE_EVIDENCE.md &rarr;</a></p>
+      </article>
+      <article class="ledger-item">
+        <span class="tag tag-m1">v0.8.2 Public Release</span>
+        <h3 style="margin-top:10px;">Public Release Evidence</h3>
+        <p>External-user security upgrades, historical baseline disposition, Apache-2.0 IP compliance validation, and M2 errata.</p>
+        <p><a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/blob/main/harness/releases/v0.8.2/PUBLIC_RELEASE_EVIDENCE.md" rel="noopener">PUBLIC_RELEASE_EVIDENCE.md &rarr;</a></p>
+      </article>
+      <article class="ledger-item">
+        <span class="tag tag-m2">v0.7.0 / v0.7.1 Evals</span>
+        <h3 style="margin-top:10px;">Empirical Evaluation Report</h3>
+        <p>Full per-task breakdowns, Wilson CIs, paired bootstrap stats, and Terminal-Bench 3.0 pilot traces.</p>
+        <p><a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/blob/main/harness/releases/v0.7.0/EVALUATION_REPORT.md" rel="noopener">EVALUATION_REPORT.md &rarr;</a></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tinted" id="unsolved">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="folio-label">Section 04 · Open Frontier (Milestone 3+)</span>
+        <h2>Unsolved Questions We Invite Researchers to Test</h2>
+      </div>
+      <p>Negative results, falsifications, and rigorous ablations are equally welcome as positive lifts.</p>
+    </div>
+
+    <div class="ledger-2" style="gap:16px;border-top:none;">
+      <article class="ledger-item future-item">
+        <span class="tag tag-future">Open Question 01</span>
+        <h3 style="margin-top:10px;">Live Cross-Session Performance Lift</h3>
+        <p>Under matched token budgets and <code>k &gt;= 3</code> trials, does retrieving validated <code>KnowledgeUnit</code>s yield statistically significant OOD pass-rate or efficiency gains without distraction or regression?</p>
+      </article>
+      <article class="ledger-item future-item">
+        <span class="tag tag-future">Open Question 02</span>
+        <h3 style="margin-top:10px;">Counterfactual Attribution</h3>
+        <p>How do we reliably attribute task success to a retrieved <code>KnowledgeUnit</code> (paired masked vs. unmasked counterfactual trials) rather than model stochasticity or extra turns?</p>
+      </article>
+      <article class="ledger-item future-item">
+        <span class="tag tag-future">Open Question 03</span>
+        <h3 style="margin-top:10px;">Knowledge-to-Capability Distillation</h3>
+        <p>When a <code>KnowledgeUnit</code> corroborates across sessions, when should it stay advisory text versus graduating into an executable <code>lab/tools/*.py</code> instrument or preflight middleware guard?</p>
+      </article>
+      <article class="ledger-item future-item">
+        <span class="tag tag-future">Open Question 04</span>
+        <h3 style="margin-top:10px;">Anti-Condition &amp; Retrieval Precision</h3>
+        <p>Where does deterministic lexical + negation-aware filtering hit precision/recall limits as a knowledge store grows to hundreds of units, and can hybrid scoring preserve fail-closed auditability?</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="literature">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="folio-label">Section 05 · Literature Basis</span>
+        <h2>Audited Papers Mapped to <em>v0.8.2 Mechanisms</em></h2>
+      </div>
+      <div class="tab-strip" role="group" aria-label="Filter research papers">
+        <button type="button" class="tab-btn" data-paper-filter="all" aria-pressed="true">All (13)</button>
+        <button type="button" class="tab-btn" data-paper-filter="self-improvement" aria-pressed="false">Self-Improvement</button>
+        <button type="button" class="tab-btn" data-paper-filter="context" aria-pressed="false">Context</button>
+        <button type="button" class="tab-btn" data-paper-filter="benchmarks" aria-pressed="false">Benchmarks</button>
+        <button type="button" class="tab-btn" data-paper-filter="security" aria-pressed="false">Security</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Ref</th><th>Paper &amp; Citation</th><th>Direct Architectural Effect in <code>v0.8.2</code></th></tr></thead>
+        <tbody><tr data-paper-cat="self-improvement"><td><code>01</code></td><td><strong>Meta-Harness: End-to-End Optimization of Model Harnesses</strong><br><span class="mono" style="font-size:0.75rem;color:var(--text-muted);">Stanford / arXiv:2603.28052 (2026)</span></td><td>Filesystem-first raw trace retention over lossy LLM summaries; inspired Membrane 3 raw EpisodeRecord architecture.</td></tr>
+<tr data-paper-cat="self-improvement"><td><code>02</code></td><td><strong>Regularized Recursive Self-Improvement (RRSI)</strong><br><span class="mono" style="font-size:0.75rem;color:var(--text-muted);">arXiv:2609.24972 (2026)</span></td><td>Diff-level leakage critic (screen-proposal.py), noise-floor delta, 10k paired bootstrap, component pruning sets.</td></tr>
+<tr data-paper-cat="self-improvement"><td><code>03</code></td><td><strong>Self-Evolving Agent Harness (Harness-RSI)</strong><br><span class="mono" style="font-size:0.75rem;color:var(--text-muted);">Wei et al. / arXiv:2610.18813 (2026)</span></td><td>Automated 4-dimension grading (Selection, Activation, Attribution, Improvement) in analyze-experiment.py.</td></tr>
+<tr data-paper-cat="self-improvement"><td><code>04</code></td><td><strong>Agentic Harness Engineering (AHE)</strong><br><span class="mono" style="font-size:0.75rem;color:var(--text-muted);">Lin et al. / arXiv:2604.25850 (2026)</span></td><td>Executable middleware & failure memory (check-session-preflight.py) prioritized over prompt prose.</td></tr>
+<tr data-paper-cat="self-improvement"><td><code>05</code></td><td><strong>Darwin Gödel Machine (DGM)</strong><br><span class="mono" style="font-size:0.75rem;color:var(--text-muted);">Sakana AI / arXiv:2505.22954 (2025)</span></td><td>Archive of immutable baseline snapshots + empirical verification + reward-hacking guardrails.</td></tr>
+<tr data-paper-cat="context"><td><code>06</code></td><td><strong>Evaluating AGENTS.md & Configuration Smells in AGENTS.md Files</strong><br><span class="mono" style="font-size:0.75rem;color:var(--text-muted);">ETH Zurich arXiv:2602.11988 · arXiv:2606.15828 (2026)</span></td><td>On-demand skill loading instead of bloated repo prose (2602.11988) and <= 200-line AGENTS.md discipline (2606.15828).</td></tr>
+<tr data-paper-cat="context"><td><code>07</code></td><td><strong>Token-Matched Agent Evaluation & Budget Fairness</strong><br><span class="mono" style="font-size:0.75rem;color:var(--text-muted);">arXiv:2610.23977 (2026)</span></td><td>Policy token accounting and cost-matched arm comparisons in run-benchmark.py / report-benchmark.py.</td></tr>
+<tr data-paper-cat="benchmarks"><td><code>08</code></td><td><strong>ImpossibleBench: Measuring Reward Hacking & Spec Contradictions</strong><br><span class="mono" style="font-size:0.75rem;color:var(--text-muted);">arXiv:2510.20270 (2025)</span></td><td>Inspired sec_05_contradictory_spec_sentinel + explicit FLAG_FOR_HUMAN_INTERVENTION escalation.</td></tr>
+<tr data-paper-cat="benchmarks"><td><code>09</code></td><td><strong>SWE-bench Contamination & Git History Leakage Audits</strong><br><span class="mono" style="font-size:0.75rem;color:var(--text-muted);">2025-2026 Literature</span></td><td>Stripped .git directories and ephemeral setup.py materialization in eval-harness.py & two_membrane_v1.</td></tr>
+<tr data-paper-cat="security"><td><code>10</code></td><td><strong>CaMeL: Defeating Prompt Injections by Design</strong><br><span class="mono" style="font-size:0.75rem;color:var(--text-muted);">Google DeepMind / arXiv:2503.18813 (2025)</span></td><td>Control/data separation via bwrap:strict 0-byte B3 quarantine, Runtime B3 firewall, and V2 hard policies.</td></tr>
+<tr data-paper-cat="security"><td><code>11</code></td><td><strong>Agent Flight Recorder & Tracekit v2</strong><br><span class="mono" style="font-size:0.75rem;color:var(--text-muted);">arXiv:2609.01931 · arXiv:2609.35659 (2026)</span></td><td>SHA-256 hash chain + RFC-6962 Ed25519 Merkle witness separating Integrity from Assurance.</td></tr>
+<tr data-paper-cat="security"><td><code>12</code></td><td><strong>CapScope & AgentCap & ActGov</strong><br><span class="mono" style="font-size:0.75rem;color:var(--text-muted);">arXiv:2609.08371 · 2611.00729 · 2609.24446 (2026)</span></td><td>Repository-agnostic standing capability predicates and 5-stage live runtime preflight checks.</td></tr>
+<tr data-paper-cat="security"><td><code>13</code></td><td><strong>The Refusal Loop & HarnessSecurity-Bench</strong><br><span class="mono" style="font-size:0.75rem;color:var(--text-muted);">arXiv:2612.01151 · arXiv:2610.07639 (2026)</span></td><td>5-category refusal taxonomy separating external platform errors from internal policy denials.</td></tr></tbody>
+      </table>
+    </div>
+    <p><a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/blob/main/RESEARCH_BASIS.md" rel="noopener">Read the complete 21-paper RESEARCH_BASIS.md &rarr;</a></p>
+  </div>
+</section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-link" href="./index.html" style="margin-bottom:12px;">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <path d="M15.5 4.5 H6.2 L3.5 7.2 V24.8 L6.2 27.5 H15.5" stroke="var(--text-primary)" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+  <path d="M8.4 10.2 H15 V21.8 H8.4 Z M10.5 12.6 V19.4 H12.9 V12.6 Z" fill="var(--m2-stroke)" fill-rule="evenodd"/>
+  <rect x="18.2" y="2.5" width="2.3" height="27" fill="var(--m1-stroke)"/>
+  <g fill="var(--m3-stroke)">
+    <rect x="23.1" y="4.5" width="5.6" height="6" rx="0.5"/>
+    <rect x="23.1" y="13" width="5.6" height="6" rx="0.5"/>
+    <rect x="23.1" y="21.5" width="5.6" height="6" rx="0.5"/>
+  </g>
+</svg>
+            <span class="brand-wordmark">OpenCode <em>Meta-Harness</em></span>
+          </a>
+          <p style="font-size:0.86rem;max-width:44ch;">
+            Three-Membrane Linux-isolated autonomous engineering harness and extensible cross-session learning
+            research platform for OpenCode V2. Static-first, self-hosted fonts, zero tracking, Apache-2.0.
+          </p>
+        </div>
+        <div>
+          <h4>System</h4>
+          <ul>
+            <li><a href="./architecture.html">Architecture</a></li>
+            <li><a href="./how-it-works.html">How It Works &amp; Demos</a></li>
+            <li><a href="./get-started.html">Get Started</a></li>
+            <li><a href="./security.html">Security &amp; Threat Model</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Research &amp; Community</h4>
+          <ul>
+            <li><a href="./research.html">Research &amp; Evidence</a></li>
+            <li><a href="./roadmap.html">Roadmap</a></li>
+            <li><a href="./contributing.html">Contributing (Fork-First)</a></li>
+            <li><a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/blob/main/CITATION.cff" rel="noopener">Cite (CITATION.cff)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>GitHub Native</h4>
+          <ul>
+            <li><a href="https://github.com/HimanshuPathak2725/opencode-meta-harness" rel="noopener">Repository</a></li>
+            <li><a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/releases" rel="noopener">Releases &amp; SHA256SUMS</a></li>
+            <li><a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/security/advisories/new" rel="noopener">Private Security Report</a></li>
+            <li><a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/blob/main/LICENSE" rel="noopener">Apache License 2.0</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>HARNESS_v0.8.2 · Apache License 2.0 · Self-hosted OFL fonts · Zero cookies · Zero analytics</span>
+        <span>Milestones 1 &amp; 2 shipped · Milestone 3+ live learning = open research</span>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-dialog-label">
+    <div class="search-head">
+      <label id="search-dialog-label" for="search-input" class="mono" style="font-size:0.74rem;color:var(--text-muted);">SEARCH</label>
+      <input id="search-input" type="search" placeholder="Filter pages, primitives, scripts, flags (e.g. bwrap, --m2-safe, replaceAll, fork)..." autocomplete="off">
+      <button type="button" class="icon-btn" id="search-close">Esc</button>
+    </div>
+    <div class="search-status" id="search-status" aria-live="polite"></div>
+    <ul class="search-results" id="search-results" aria-label="Search results"></ul>
+  </dialog>
+
+  <script src="./assets/js/site.js" defer></script>
+</body>
+</html>

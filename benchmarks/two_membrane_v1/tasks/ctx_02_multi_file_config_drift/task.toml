@@ -1,0 +1,15 @@
+[metadata]
+id = "ctx_02_multi_file_config_drift"
+track = "ctx"
+difficulty = "medium"
+description = "Fix fleet manifest validator across 40 generated JSON configs (~120 KiB) catching port collisions, transitive cycles, and numeric timeouts."
+
+[agent]
+timeout_sec = 210
+
+[verifier]
+timeout_sec = 45
+
+[two_membrane]
+kind = "context"
+quarantine_nested = true

@@ -1,0 +1,15 @@
+[metadata]
+id = "ctx_04_multi_step_pipeline_refactor"
+track = "ctx"
+difficulty = "hard"
+description = "Fix 3 interacting bugs across a 4-stage ETL pipeline operating on a 140 KiB JSONL event stream."
+
+[agent]
+timeout_sec = 240
+
+[verifier]
+timeout_sec = 45
+
+[two_membrane]
+kind = "context"
+quarantine_nested = true

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 72" fill="none" role="img" aria-labelledby="omh-lock-light-title omh-lock-light-desc">
+  <title id="omh-lock-light-title">OpenCode Meta-Harness v0.8.2 Wordmark</title>
+  <desc id="omh-lock-light-desc">Framed archival vellum masthead pairing the Split-Seam architectural mark with OpenCode Meta-Harness typography.</desc>
+  <rect x="1" y="1" width="430" height="70" rx="6" fill="#F5F2EA" stroke="#D6CFC0" stroke-width="1.2"/>
+  <g transform="translate(18 16) scale(1.25)">
+    <path d="M15.5 4.5 H6.2 L3.5 7.2 V24.8 L6.2 27.5 H15.5" stroke="#141311" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+    <path d="M8.4 10.2 H15 V21.8 H8.4 Z M10.9 12.8 V19.2 H12.6 V12.8 Z" fill="#185643" fill-rule="evenodd"/>
+    <rect x="18.2" y="2.5" width="2.3" height="27" fill="#B33014"/>
+    <g fill="#7D4712">
+      <rect x="23.1" y="4.5" width="5.6" height="6" rx="0.5"/>
+      <rect x="23.1" y="13" width="5.6" height="6" rx="0.5"/>
+      <rect x="23.1" y="21.5" width="5.6" height="6" rx="0.5"/>
+    </g>
+  </g>
+  <line x1="72" y1="16" x2="72" y2="56" stroke="#D6CFC0" stroke-width="1"/>
+  <text x="88" y="34" fill="#141311" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="600" letter-spacing="-0.3">OpenCode <tspan font-style="italic" fill="#B33014">Meta-Harness</tspan></text>
+  <text x="88" y="53" fill="#5E594F" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600" letter-spacing="0.9">HARNESS_v0.8.2 · THREE MEMBRANES · APACHE-2.0</text>
+</svg>

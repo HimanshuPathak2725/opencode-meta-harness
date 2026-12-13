@@ -1,0 +1,66 @@
+$ python3 -B scripts/bootstrap-workspace.py
+OK   witness_init_key: OK: generated Ed25519 witness keypair (key_id=ed25519:5fb50736f9e7cb47, priv=$HOME/.local/state/oss-contribution-harness/keys/witness.key, pub=<workspace>/harness/integrity/witness.pub)
+OK   witness_checkpoint: OK: recorded witness checkpoint #1 (0 event(s), signed=True, merkle=e3b0c44298fc1c14...)
+OK   approval_init_key: OK: generated human-approval Ed25519 keypair (key_id=ed25519:c98a40e6ba7dcd96)
+OK   m3_state_init: OK: initialized M3 state at $HOME/.local/state/meta-harness (key_id=ed25519:5be11989f6c98862, assurance=local_same_uid_ed25519)
+OK   m3_state_verify: OK: integrity=VERIFIED assurance=local_same_uid_ed25519 episodes=0 chain=1 checkpoints=1
+OK   history_index: OK: index is current (0 event(s))
+OK   local_contributor: unconfigured (OSS publishing stays fail-closed until --github-user <handle> is set)
+Bootstrap complete. Run `bash scripts/verify-workspace.sh` to verify.
+
+$ python3 -B scripts/mh_ingest.py --no-opencode-export ingest --export-json ses_demo_shadow_01.json
+OK: ingested ep-ses_demo_shadow_01 (lifecycle=completed_unverified, rev=1, redactions=1)
+
+$ python3 -B scripts/mh_ingest.py --no-opencode-export ingest --export-json ses_demo_shadow_01_sub.json
+OK: ingested ep-ses_demo_shadow_01_sub (lifecycle=completed_unverified, rev=1, redactions=0)
+
+$ python3 -B scripts/mh_ingest.py --no-opencode-export ingest --export-json ses_demo_shadow_01.json  # idempotency
+OK: unchanged ep-ses_demo_shadow_01 (lifecycle=completed_unverified, rev=2, redactions=1)
+
+$ python3 -B -c "# inspect EpisodeRecord (DLP redaction, child link, env vs. agent split)"
+{
+  "episode_id": "ep-ses_demo_shadow_01",
+  "source_trust": "opencode_export_only",
+  "child_episode_ids": [
+    "ep-ses_demo_shadow_01_sub"
+  ],
+  "sanitization": {
+    "redactions_total": 1,
+    "by_pattern": {
+      "secret_env_assignment": 1
+    }
+  },
+  "failure_events": [
+    {
+      "event_idx": 1,
+      "category": "agent_action_mistake",
+      "origin": "agent",
+      "eligible_for_agent_mistake_learning": true,
+      "summary": "Tool shell failed (exit=1): AssertionError: site-packages/numba shadowed worktrees/numba__numba/issue-9812-ufunc (API_KEY=[REDACTED:secret_env_assignment]) Exit code: 1"
+    },
+    {
+      "event_idx": 2,
+      "category": "agent_action_mistake",
+      "origin": "agent",
+      "eligible_for_agent_mistake_learning": true,
+      "summary": "Tool edit failed (exit=None): Found 3 matches for oldString, but expected exactly one."
+    },
+    {
+      "event_idx": 3,
+      "category": "agent_action_mistake",
+      "origin": "agent",
+      "eligible_for_agent_mistake_learning": true,
+      "summary": "Tool edit failed (exit=None): oldString and newString are identical"
+    },
+    {
+      "event_idx": 4,
+      "category": "environmental_failure",
+      "origin": "environment",
+      "eligible_for_agent_mistake_learning": false,
+      "summary": "Environmental tool interruption on shell (exit=124): [TIMEOUT] timed out after 60s Exit code: 124"
+    }
+  ]
+}
+
+$ python3 -B scripts/mh_state.py verify
+OK: integrity=VERIFIED assurance=local_same_uid_ed25519 episodes=2 chain=4 checkpoints=4

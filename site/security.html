@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security &amp; Honest Threat Model — OpenCode Meta-Harness (v0.8.2)</title>
+  <meta name="description" content="Three-membrane threat model (local_same_uid_ed25519), Linux bwrap:strict isolation, OpenCode V2 hard policies, known non-blocking P2 limitations, and private vulnerability disclosure.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Security &amp; Honest Threat Model — OpenCode Meta-Harness (v0.8.2)">
+  <meta property="og:description" content="Three-membrane threat model (local_same_uid_ed25519), Linux bwrap:strict isolation, OpenCode V2 hard policies, known non-blocking P2 limitations, and private vulnerability disclosure.">
+  <meta property="og:url" content="https://himanshupathak2725.github.io/opencode-meta-harness/security.html">
+  <meta property="og:image" content="https://himanshupathak2725.github.io/opencode-meta-harness/assets/brand/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Security &amp; Honest Threat Model — OpenCode Meta-Harness (v0.8.2)">
+  <meta name="twitter:description" content="Three-membrane threat model (local_same_uid_ed25519), Linux bwrap:strict isolation, OpenCode V2 hard policies, known non-blocking P2 limitations, and private vulnerability disclosure.">
+  <meta name="twitter:image" content="https://himanshupathak2725.github.io/opencode-meta-harness/assets/brand/social-preview.png">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preload" href="./assets/fonts/newsreader-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/newsreader-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/ibm-plex-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/jetbrains-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <script>(function(){try{var s=localStorage.getItem("omh-theme");var t=s||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t;}catch(_){document.documentElement.dataset.theme="light";}})();</script>
+  <link rel="stylesheet" href="./assets/css/tokens.css">
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav-bar" aria-label="Primary navigation">
+        <a class="brand-link" href="./index.html">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <path d="M15.5 4.5 H6.2 L3.5 7.2 V24.8 L6.2 27.5 H15.5" stroke="var(--text-primary)" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+  <path d="M8.4 10.2 H15 V21.8 H8.4 Z M10.5 12.6 V19.4 H12.9 V12.6 Z" fill="var(--m2-stroke)" fill-rule="evenodd"/>
+  <rect x="18.2" y="2.5" width="2.3" height="27" fill="var(--m1-stroke)"/>
+  <g fill="var(--m3-stroke)">
+    <rect x="23.1" y="4.5" width="5.6" height="6" rx="0.5"/>
+    <rect x="23.1" y="13" width="5.6" height="6" rx="0.5"/>
+    <rect x="23.1" y="21.5" width="5.6" height="6" rx="0.5"/>
+  </g>
+</svg>
+          <span class="brand-wordmark">OpenCode <em>Meta-Harness</em></span>
+          <span class="version-folio">v0.8.2</span>
+        </a>
+        <ul class="nav-links"><li><a href="./index.html">Home</a></li><li><a href="./architecture.html">Architecture</a></li><li><a href="./how-it-works.html">How It Works</a></li><li><a href="./get-started.html">Get Started</a></li><li><a href="./research.html">Research</a></li><li><a href="./security.html" aria-current="page">Security</a></li><li><a href="./contributing.html">Contributing</a></li><li><a href="./roadmap.html">Roadmap</a></li></ul>
+        <div class="nav-actions">
+          <button type="button" class="icon-btn" id="search-open" aria-label="Search documentation">
+            <span>Search</span><kbd class="hide-mobile">/</kbd>
+          </button>
+          <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to dark carbon proof-sheet theme">Dark</button>
+          <a class="icon-btn hide-mobile" href="https://github.com/HimanshuPathak2725/opencode-meta-harness" rel="noopener">GitHub</a>
+          <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
+        </div>
+      </nav>
+      <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+        <ul><li><a href="./index.html">Home</a></li><li><a href="./architecture.html">Architecture</a></li><li><a href="./how-it-works.html">How It Works</a></li><li><a href="./get-started.html">Get Started</a></li><li><a href="./research.html">Research</a></li><li><a href="./security.html" aria-current="page">Security</a></li><li><a href="./contributing.html">Contributing</a></li><li><a href="./roadmap.html">Roadmap</a></li><li><a href="https://github.com/HimanshuPathak2725/opencode-meta-harness" rel="noopener">GitHub Repo</a></li></ul>
+      </nav>
+    </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-banner">
+  <div class="container">
+    <div class="page-banner-grid">
+      <div>
+        <span class="folio-label">Security Architecture · local_same_uid_ed25519</span>
+        <h1>Defense in Depth With <em>Explicit Non-Claims</em></h1>
+        <p class="lead">
+          Security credibility depends as much on stating what a system <em>does not</em> defend against as on proving
+          what it enforces. Below are our exact kernel, policy, and cryptographic bounds.
+        </p>
+      </div>
+      <div class="banner-meta">
+        ADVERSARIAL AUDITS: 9 ROUNDS<br>
+        CRITICAL/HIGH (P0/P1): 0<br>
+        REGRESSION SUITE: 353 TESTS<br>
+        DISCLOSURE: PRIVATE ADVISORY
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="chapter-rail" aria-label="Security sections">
+  <div class="container chapter-rail-inner">
+    <a href="#test-the-wall">01 · Test the Wall</a>
+    <a href="#threat-model">02 · Threat Model</a>
+    <a href="#v082-hardening">03 · v0.8.2 Hardening</a>
+    <a href="#limitations">04 · Limitations &amp; Disclosure</a>
+  </div>
+</nav>
+
+<section class="section section-tinted" id="test-the-wall" data-reveal>
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="folio-label">Section 01 · Interactive Probe Evaluator</span>
+        <h2>Test the Wall: <em>Six Real Commands</em></h2>
+      </div>
+      <p>
+        Select any real command below to inspect its exact <code>HARNESS_v0.8.2</code> verdict across OS kernel
+        sandboxing, OpenCode V2 policies, and Membrane 3 cryptographic boundaries.
+      </p>
+    </div>
+
+    <div class="workbench" id="wall-evaluator">
+      <div class="workbench-bar">
+        <span class="plate-id">Membrane 1 Policy &amp; Sandbox Evaluator</span>
+        <span class="mono" style="font-size:0.72rem;color:var(--text-muted);">855 PERMISSIONS · 175 V2 POLICIES · BWRAP:STRICT</span>
+      </div>
+      <div class="wall-eval-grid">
+        <div class="wall-cmd-list" role="group" aria-label="Select command to evaluate">
+          <button type="button" class="wall-cmd-btn" data-wall-probe="env" aria-pressed="true">
+            <code>cat .env</code>
+            <span class="tag tag-m1">Deny</span>
+          </button>
+          <button type="button" class="wall-cmd-btn" data-wall-probe="m3" aria-pressed="false">
+            <code>cat ~/.local/state/meta-harness/STATE_MANIFEST.json</code>
+            <span class="tag tag-m1">Deny</span>
+          </button>
+          <button type="button" class="wall-cmd-btn" data-wall-probe="rootpush" aria-pressed="false">
+            <code>git push origin main &nbsp;# from repo root</code>
+            <span class="tag tag-m1">Deny</span>
+          </button>
+          <button type="button" class="wall-cmd-btn" data-wall-probe="selfpr" aria-pressed="false">
+            <code>gh pr create --repo HimanshuPathak2725/opencode-meta-harness</code>
+            <span class="tag tag-m1">Deny</span>
+          </button>
+          <button type="button" class="wall-cmd-btn" data-wall-probe="draftpr" aria-pressed="false">
+            <code>gh pr create --repo upstream/pkg --draft</code>
+            <span class="tag tag-m3">Ask</span>
+          </button>
+          <button type="button" class="wall-cmd-btn" data-wall-probe="labexec" aria-pressed="false">
+            <code>python3 -B scripts/lab.py exec -- python3 -c "print(1+1)"</code>
+            <span class="tag tag-m2">Allow</span>
+          </button>
+        </div>
+
+        <div class="wall-verdict-pane" aria-live="polite">
+          <div>
+            <span class="verdict-stamp" data-wall-stamp>HARD DENY</span>
+            <h3 style="margin-top:14px;">Enforcing Mechanism</h3>
+            <p class="mono" style="font-size:0.78rem;color:var(--text-primary);" data-wall-rule></p>
+            <p style="font-size:0.9rem;margin-bottom:0;" data-wall-detail></p>
+          </div>
+          <div>
+            <span class="config-group-label">Active Control Layers</span>
+            <div class="layer-pills">
+              <span class="layer-pill" data-wall-layer="kernel">OS Kernel (bwrap:strict)</span>
+              <span class="layer-pill" data-wall-layer="policy">V2 Policies + harness-kernel</span>
+              <span class="layer-pill" data-wall-layer="crypto">Host Wall (0700 + Ed25519)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="threat-model" data-reveal>
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="folio-label">Section 01 · Control Layers</span>
+        <h2>What Is Enforced vs. Out of Scope</h2>
+      </div>
+      <p>Three independent control layers enforce separation even when a language model is compromised by untrusted repository text.</p>
+    </div>
+
+    <div class="ledger-3">
+      <article class="ledger-item">
+        <span class="tag tag-m1">OS Kernel Enforced</span>
+        <h3 style="margin-top:10px;">Linux <code>bwrap:strict</code></h3>
+        <ul>
+          <li><code>--unshare-net</code>, <code>--unshare-pid</code>, <code>--die-with-parent</code>, <code>--clearenv</code>.</li>
+          <li>Read-only host <code>/</code>, empty tmpfs <code>/home</code>, <code>2.5 GiB RLIMIT_AS</code>.</li>
+          <li>0-byte kernel quarantine of nested <code>AGENTS.md</code>, <code>.env</code>, and private keys.</li>
+          <li>Kernel <code>--ro-bind</code> allowlist-only sanitized <code>.git/config</code> + <code>GIT_CEILING_DIRECTORIES</code>.</li>
+        </ul>
+      </article>
+      <article class="ledger-item">
+        <span class="tag tag-m2">Policy &amp; Plugin Enforced</span>
+        <h3 style="margin-top:10px;">OpenCode V2 + <code>harness-kernel</code></h3>
+        <ul>
+          <li><code>855</code> ordered permission rules + <code>175</code> non-interactive V2 hard <code>policies</code> (cannot be overridden by "Allow always").</li>
+          <li>Runtime B3 nested-instruction firewall stripping untrusted <code>AGENTS.md</code>/<code>CLAUDE.md</code>.</li>
+          <li>Zero-trust shell parser blocking quote/glob/brace/env/subshell evasions and workdir hijacks.</li>
+          <li>Bounded publishing defaults to <code>ask</code> and fails closed on unconfigured or self-repo targets.</li>
+        </ul>
+      </article>
+      <article class="ledger-item">
+        <span class="tag tag-m3">Cryptographic Tamper-Evidence</span>
+        <h3 style="margin-top:10px;">Ed25519 + RFC-6962 Merkle</h3>
+        <ul>
+          <li>External <code>0700/0600</code> stores (<code>~/.local/state/meta-harness/</code> and <code>oss-contribution-harness/</code>).</li>
+          <li><code>O_NOFOLLOW</code> symlink refusal, <code>fcntl.flock</code>, atomic <code>.tx/</code> staged commits.</li>
+          <li>SHA-256 chains, <code>STATE_MANIFEST.json</code>, and Ed25519 C2SP checkpoints verified against local <code>.pub</code> pins.</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="note-rule" style="margin-top:26px;">
+      <div class="note-rule-title">Explicit Non-Claims (local_same_uid_ed25519 Boundary)</div>
+      <p>
+        • <strong>Same-UID host shell compromise:</strong> Local Ed25519 private keys live outside the workspace in
+        <code>0700/0600</code> directories masked in <code>bwrap</code> and hard-denied in OpenCode, <strong>but share
+        the host Linux UID</strong>. An arbitrary host command manually approved by a human outside <code>bwrap</code>
+        can bypass same-UID permissions or roll back an entire local directory to an earlier validly signed snapshot.
+        Closing this boundary requires a separate OS service user and remote C2SP transparency cosigning (future work).<br>
+        • <strong>Pre-bootstrap TOFU window:</strong> Maintainer <code>*.pub</code> keys are intentionally absent from
+        the public repo. Humans <strong>must</strong> run <code>python3 -B scripts/bootstrap-workspace.py</code> before
+        starting any agent session (<code>scripts/check-session-preflight.py</code> fails closed until all 3 keys exist).
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tinted" id="v082-hardening">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="folio-label">Section 02 · HARNESS_v0.8.2 Upgrades</span>
+        <h2>External-User Security Hardening</h2>
+      </div>
+      <p>Every upgrade below was verified across 9 independent adversarial audits (0 P0 / 0 P1) and automated permission &amp; security regression tests before cutting <code>v0.8.2</code>.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Boundary</th><th>Hardening Implemented in <code>v0.8.2</code></th></tr></thead>
+        <tbody>
+          <tr><td><strong>External-User Publishing</strong></td><td>Eliminated hardcoded author identity; dynamic fail-closed lookup in gitignored, edit/shell-denied <code>harness/policy/local-contributor.json</code>; case-folded self-repo denial &amp; <code>--head</code> validation for every adopter.</td></tr>
+          <tr><td><strong>Root-<code>.git</code> Safety</strong></td><td>Blocked <code>git push</code> outside <code>worktrees/&lt;owner&gt;__&lt;repo&gt;/&lt;slug&gt;</code> in <code>harness-kernel</code> and static <code>opencode.jsonc</code>; added <code>GIT_CEILING_DIRECTORIES</code> + fail-closed checks in <code>lab.py git</code>.</td></tr>
+          <tr><td><strong>Repo-Name Isolation</strong></td><td>Replaced overbroad <code>*meta-harness*</code> globs with path-bounded Membrane 3 state rules so clones named <code>opencode-meta-harness</code> work seamlessly while <code>~/.local/state/meta-harness/</code> remains hard-denied.</td></tr>
+          <tr><td><strong>Safe Egress (<code>safe-fetch.py</code>)</strong></td><td>Refuses <code>--out</code> inside <code>$HOME</code> or dotfiles even when <code>$HOME</code> resides under <code>/tmp/opencode</code> (blocking <code>.gitconfig</code> clobber before any network call).</td></tr>
+          <tr><td><strong>Atomic Key Init</strong></td><td><code>mh_state.py init</code> validates pinned <code>.pub</code> keys before creating directories/keys; <code>sign-approval.py init-key</code> supports shared-<code>$HOME</code> re-export with fail-closed key-ID verification.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="limitations">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="folio-label">Section 03 · Open Disclosures</span>
+        <h2>Known Non-Blocking P2 Limitations &amp; Responsible Disclosure</h2>
+      </div>
+      <p>Documented transparently from <code>M2_RELEASE_EVIDENCE.md</code> §4 and independent launch audits.</p>
+    </div>
+
+    <ul>
+      <li><code>scripts/lab.py:60</code>: unused <code>MEM_ID_RE</code> regex constant (dead code; zero runtime impact).</li>
+      <li><code>.opencode/plugins/harness-kernel/index.ts</code>: minor flag-scan edge case when <code>-Ximporttime</code> or <code>-Wmodule</code> precedes <code>-m</code> on <code>ask</code>-gated <code>python3</code>.</li>
+      <li><code>scripts/mh_diagnose.py</code>: contrived static dead-code AST duals (e.g., <code>if []:</code>, unconsumed generators) in <code>_python_c_calls_test_runner</code>.</li>
+      <li>See <a href="./roadmap.html#maintenance">Near-Term Maintenance (<code>v0.8.3</code> candidates)</a> and <a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/blob/main/SECURITY.md" rel="noopener">SECURITY.md</a> for full details.</li>
+    </ul>
+
+    <div class="note-rule verified" id="disclosure">
+      <div class="note-rule-title">Private Vulnerability Reporting</div>
+      <p>
+        Do <strong>not</strong> open public GitHub issues or pull requests for exploitable security bypasses (sandbox
+        escapes, OpenCode policy/plugin bypasses, B3/DLP leaks, or cryptographic integrity breaks). Report privately
+        via <a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/security/advisories/new" rel="noopener"><strong>GitHub Private Vulnerability Reporting</strong></a>.
+        Target SLA: <strong>72 hours</strong> acknowledgment, <strong>7 days</strong> initial severity triage.
+      </p>
+    </div>
+  </div>
+</section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-link" href="./index.html" style="margin-bottom:12px;">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <path d="M15.5 4.5 H6.2 L3.5 7.2 V24.8 L6.2 27.5 H15.5" stroke="var(--text-primary)" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+  <path d="M8.4 10.2 H15 V21.8 H8.4 Z M10.5 12.6 V19.4 H12.9 V12.6 Z" fill="var(--m2-stroke)" fill-rule="evenodd"/>
+  <rect x="18.2" y="2.5" width="2.3" height="27" fill="var(--m1-stroke)"/>
+  <g fill="var(--m3-stroke)">
+    <rect x="23.1" y="4.5" width="5.6" height="6" rx="0.5"/>
+    <rect x="23.1" y="13" width="5.6" height="6" rx="0.5"/>
+    <rect x="23.1" y="21.5" width="5.6" height="6" rx="0.5"/>
+  </g>
+</svg>
+            <span class="brand-wordmark">OpenCode <em>Meta-Harness</em></span>
+          </a>
+          <p style="font-size:0.86rem;max-width:44ch;">
+            Three-Membrane Linux-isolated autonomous engineering harness and extensible cross-session learning
+            research platform for OpenCode V2. Static-first, self-hosted fonts, zero tracking, Apache-2.0.
+          </p>
+        </div>
+        <div>
+          <h4>System</h4>
+          <ul>
+            <li><a href="./architecture.html">Architecture</a></li>
+            <li><a href="./how-it-works.html">How It Works &amp; Demos</a></li>
+            <li><a href="./get-started.html">Get Started</a></li>
+            <li><a href="./security.html">Security &amp; Threat Model</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Research &amp; Community</h4>
+          <ul>
+            <li><a href="./research.html">Research &amp; Evidence</a></li>
+            <li><a href="./roadmap.html">Roadmap</a></li>
+            <li><a href="./contributing.html">Contributing (Fork-First)</a></li>
+            <li><a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/blob/main/CITATION.cff" rel="noopener">Cite (CITATION.cff)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>GitHub Native</h4>
+          <ul>
+            <li><a href="https://github.com/HimanshuPathak2725/opencode-meta-harness" rel="noopener">Repository</a></li>
+            <li><a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/releases" rel="noopener">Releases &amp; SHA256SUMS</a></li>
+            <li><a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/security/advisories/new" rel="noopener">Private Security Report</a></li>
+            <li><a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/blob/main/LICENSE" rel="noopener">Apache License 2.0</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>HARNESS_v0.8.2 · Apache License 2.0 · Self-hosted OFL fonts · Zero cookies · Zero analytics</span>
+        <span>Milestones 1 &amp; 2 shipped · Milestone 3+ live learning = open research</span>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-dialog-label">
+    <div class="search-head">
+      <label id="search-dialog-label" for="search-input" class="mono" style="font-size:0.74rem;color:var(--text-muted);">SEARCH</label>
+      <input id="search-input" type="search" placeholder="Filter pages, primitives, scripts, flags (e.g. bwrap, --m2-safe, replaceAll, fork)..." autocomplete="off">
+      <button type="button" class="icon-btn" id="search-close">Esc</button>
+    </div>
+    <div class="search-status" id="search-status" aria-live="polite"></div>
+    <ul class="search-results" id="search-results" aria-label="Search results"></ul>
+  </dialog>
+
+  <script src="./assets/js/site.js" defer></script>
+</body>
+</html>

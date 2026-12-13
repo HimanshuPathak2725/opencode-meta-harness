@@ -1,0 +1,27 @@
+%% OpenCode Meta-Harness — Future Milestone 3+ Experience-to-Capability Loop
+%% IMPORTANT: Solid nodes = implemented in HARNESS_v0.8.2 (Milestones 1 & 2).
+%% Dashed nodes & arrows = PROPOSED FUTURE RESEARCH (Milestone 3+, NOT YET BUILT OR PROVEN).
+
+flowchart TB
+    subgraph DONE["IMPLEMENTED FOUNDATIONS (HARNESS_v0.8.2 — Milestones 1 & 2)"]
+        direction LR
+        E1["Isolated Execution\nMembranes 1 & 2"]
+        E2["Capture & EpisodeRecord\nmh_ingest.py"]
+        E3["Offline Diagnosis &\nValidated KnowledgeUnit\nmh_diagnose.py"]
+        E4["On-Demand Read-Only\nmh_retrieve --m2-safe"]
+        E1 --> E2 --> E3 --> E4
+    end
+
+    subgraph FUTURE["PROPOSED MILESTONE 3+ RESEARCH LOOP (NOT YET IMPLEMENTED)"]
+        direction TB
+        F1["Live Policy-Bounded\nContext Injection\n(automatic, budgeted)"]
+        F2["Counterfactual Attribution\n(paired masked vs. unmasked\nunder matched token budgets)"]
+        F3["Capability Distillation\nPromote proven units ->\nlab/tools/ or middleware\n(not prompt bloat)"]
+        F4["Multi-Trial (k >= 3) OOD\nCross-Session Benchmarks\n(two_membrane & Harbor)"]
+        GATE{"Human-Gated Activation\nEVOLUTION_PROTOCOL.md\nImmutable Snapshot + Rollback"}
+
+        F1 -.-> F2 -.-> F3 -.-> F4 -.-> GATE
+    end
+
+    E4 -.->|"Future Milestone 3+ proposal"| F1
+    GATE -.->|"Human-authorized HARNESS_v0.9+"| E1

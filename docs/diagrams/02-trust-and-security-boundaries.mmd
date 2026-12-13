@@ -1,0 +1,28 @@
+%% OpenCode Meta-Harness (v0.8.2) — Trust & Security Boundaries (5-Surface Host Wall)
+%% Honest Threat Model: local_same_uid_ed25519
+
+flowchart LR
+    subgraph WS["WORKSPACE ZONE (Inside Cloned / Exported Repository)"]
+        direction TB
+        LAB["1. Working Scratchpad\nlab/memory/entries.jsonl + lab/tools/\nWriter: Build & investigator\nAccess: Agent R/W (DLP-scrubbed)"]
+        LEDGER["2. Governance Audit Ledger\nharness/history/events.jsonl\nWriter: Human / append-event.py\nAccess: Edit HARD-DENIED"]
+        ACTIVE["Governed Payload (HARNESS_v0.8.2)\n.opencode/opencode.jsonc · harness-kernel\n46 SHA-256-pinned files"]
+        LOCALID["Local Contributor Config (Gitignored)\nharness/policy/local-contributor.json\nEdit & Shell HARD-DENIED to agents"]
+    end
+
+    WALL{{"HOST WALL\nOpenCode V2 Hard Policies +\nbwrap:strict tmpfs /home mask +\n0700/0600 OS permissions"}}
+
+    subgraph HOST["HOST STATE ZONE (~/.local/state/ — Strictly Outside Workspace)"]
+        direction TB
+        SPOOL["3. Raw Capture Drop-Box\n~/.local/state/opencode/harness-spool/\nWriter: harness-kernel plugin\nAgent read/shell: HARD-DENIED"]
+        TRUST["4. Trusted Learning Store (Membrane 3)\n~/.local/state/meta-harness/\nWriter: Offline mh_ingest / mh_diagnose\nAgent access: ONLY via mh_retrieve --m2-safe"]
+        ANCHOR["5. Host Trust Anchor\n~/.local/state/oss-contribution-harness/\nPrivate Ed25519 keys · Merkle witness · Holdout vault\nAgent access: COMPLETELY INVISIBLE"]
+    end
+
+    LIMIT["Honest Residual Boundary (local_same_uid_ed25519)\nOS-enforced inside bwrap:strict; policy-enforced in OpenCode V2.\nDoes NOT defend against manually approved arbitrary host shell\ncommands under the same Linux UID or local full-dir rollback\nwithout separate-UID daemon / remote C2SP cosigning (Future)."]
+
+    WS --- WALL --- HOST
+    ACTIVE -->|"write-only spool"| SPOOL
+    TRUST -->|"read-only --m2-safe"| ACTIVE
+    ANCHOR -.->|"verifies signatures"| LEDGER
+    HOST -.-> LIMIT

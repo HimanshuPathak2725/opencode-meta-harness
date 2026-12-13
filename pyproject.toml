@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "opencode-meta-harness"
+version = "0.8.2"
+description = "Kernel-isolated autonomous engineering harness and self-improving meta-harness research platform for OpenCode V2."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+authors = [
+  { name = "Himanshu Pathak" },
+]
+keywords = [
+  "opencode",
+  "ai-agents",
+  "meta-harness",
+  "bubblewrap",
+  "sandbox",
+  "agent-evaluation",
+  "benchmark",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: Apache Software License",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Quality Assurance",
+  "Topic :: Security",
+]
+dependencies = [
+  "cryptography>=42.0.0",
+]
+
+[project.optional-dependencies]
+harbor = [
+  "harbor>=0.28.0",
+]
+dev = [
+  "ruff>=0.8.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/HimanshuPathak2725/opencode-meta-harness"
+Repository = "https://github.com/HimanshuPathak2725/opencode-meta-harness"
+Issues = "https://github.com/HimanshuPathak2725/opencode-meta-harness/issues"
+
+[tool.setuptools]
+packages = []

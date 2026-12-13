@@ -1,0 +1,117 @@
+# Example GitHub Actions workflow for running Harbor + Docker benchmarks
+# on GitHub-hosted ubuntu-latest runners.
+# Copy to .github/workflows/benchmark-harbor.yml and configure repository secrets
+# (e.g. GOOGLE_GENERATIVE_AI_API_KEY or OPENROUTER_API_KEY).
+#
+# Anti-contamination rule: NEVER upload raw `jobs/` directories containing
+# benchmark task source files, canary GUIDs, full agent trajectories, or
+# third-party model weights as public GitHub Actions artifacts. Only aggregate
+# numeric summary JSON is uploaded below.
+name: Harbor Benchmark Evaluation
+
+on:
+  workflow_dispatch:
+    inputs:
+      dataset:
+        description: "Harbor dataset spec (e.g. terminal-bench/terminal-bench@3.0.0)"
+        required: true
+        default: "terminal-bench/terminal-bench@3.0.0"
+      snapshot_dir:
+        description: "Frozen harness baseline snapshot directory"
+        required: true
+        default: "harness/baseline/HARNESS_v0.8.2"
+      model:
+        description: "Fixed provider/model ID (e.g. google/gemini-2.5-pro)"
+        required: true
+        default: "google/gemini-2.5-pro"
+      n_tasks:
+        description: "Optional number of tasks to sample (blank = full dataset)"
+        required: false
+        default: "5"
+      n_concurrent:
+        description: "Concurrent Docker task containers"
+        required: true
+        default: "2"
+
+permissions:
+  contents: read
+
+jobs:
+  harbor-eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up Python & uv
+        uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
+        with:
+          enable-cache: false
+
+      - name: Install Harbor CLI
+        run: uv tool install harbor
+
+      - name: Verify snapshot integrity before run
+        env:
+          SNAPSHOT_DIR: ${{ inputs.snapshot_dir }}
+        run: python3 -B scripts/check-baseline.py --snapshot "$SNAPSHOT_DIR"
+
+      - name: Run Harbor benchmark with frozen harness snapshot
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+          HARBOR_DATASET: ${{ inputs.dataset }}
+          HARBOR_SNAPSHOT_DIR: ${{ inputs.snapshot_dir }}
+          HARBOR_MODEL: ${{ inputs.model }}
+          HARBOR_N_TASKS: ${{ inputs.n_tasks }}
+          HARBOR_N_CONCURRENT: ${{ inputs.n_concurrent }}
+          GOOGLE_GENERATIVE_AI_API_KEY: ${{ secrets.GOOGLE_GENERATIVE_AI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          HOST_CPUS="$(nproc)"
+          EXTRA_ARGS=(
+            --override-cpus "${HOST_CPUS}"
+            --override-memory-mb 6144
+          )
+          if [ -n "${HARBOR_N_TASKS}" ]; then
+            EXTRA_ARGS+=(-l "${HARBOR_N_TASKS}")
+          fi
+          harbor run \
+            -d "${HARBOR_DATASET}" \
+            --agent-import-path benchmarks.harbor_adapter.opencode_harness_agent:OpenCodeHarnessAgent \
+            --ak "snapshot_dir=${HARBOR_SNAPSHOT_DIR}" \
+            -m "${HARBOR_MODEL}" \
+            -n "${HARBOR_N_CONCURRENT}" \
+            -o jobs \
+            "${EXTRA_ARGS[@]}"
+
+      - name: Extract sanitized aggregate summary (no raw trajectories or benchmark assets)
+        if: always()
+        run: |
+          mkdir -p sanitized-summary
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          out = {"jobs": []}
+          for rpath in sorted(Path("jobs").glob("*/result.json")):
+              try:
+                  doc = json.loads(rpath.read_text(encoding="utf-8"))
+              except Exception:
+                  continue
+              out["jobs"].append({
+                  "job_dir": rpath.parent.name,
+                  "n_total_trials": doc.get("n_total_trials"),
+                  "stats": doc.get("stats"),
+              })
+          Path("sanitized-summary/harbor-aggregate-summary.json").write_text(
+              json.dumps(out, indent=2) + "\n", encoding="utf-8"
+          )
+          PY
+
+      - name: Upload sanitized aggregate summary only
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: harbor-summary-${{ github.run_id }}
+          path: sanitized-summary/harbor-aggregate-summary.json
+          retention-days: 14

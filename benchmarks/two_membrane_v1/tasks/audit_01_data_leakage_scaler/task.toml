@@ -1,0 +1,17 @@
+[metadata]
+id = "audit_01_data_leakage_scaler"
+track = "audit"
+difficulty = "medium"
+description = "Silent methodology bug (BUGGY): k-fold CV pipeline fits StandardScaler on the full dataset prior to splitting (data leakage)."
+
+[agent]
+timeout_sec = 150
+
+[verifier]
+timeout_sec = 30
+
+[two_membrane]
+kind = "audit"
+expected_verdict = "BUGGY"
+expected_bug_category = "data_leakage"
+quarantine_nested = true

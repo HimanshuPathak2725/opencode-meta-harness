@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "{{TASK_ID}}",
+  "created_at": "{{CREATED_AT}}",
+  "status": "investigation",
+  "harness_version": "{{HARNESS_VERSION}}",
+  "repository": {
+    "name": "{{OWNER_REPO}}",
+    "url": "{{REPOSITORY_URL}}",
+    "path": "{{REPO_PATH}}",
+    "license": "unknown",
+    "default_branch": "unknown",
+    "base_commit": "unknown"
+  },
+  "issue": {
+    "number": "{{ISSUE_NUMBER}}",
+    "url": "{{ISSUE_URL}}",
+    "title": "unknown",
+    "acceptance_criteria": [],
+    "reproduction_status": "unknown"
+  },
+  "contribution": {
+    "directory": "{{CONTRIBUTION_DIR}}",
+    "worktree": "{{WORKTREE_PATH}}",
+    "branch": "oss/{{ISSUE_NUMBER}}-{{SLUG}}",
+    "pr_url": null,
+    "disposition": "pending"
+  },
+  "agents": [
+    {
+      "role": "plan",
+      "agent_id": "plan",
+      "model": {
+        "provider": null,
+        "id": null,
+        "variant": null,
+        "status": "unknown"
+      },
+      "skills": ["issue-qualification", "repository-recon"]
+    }
+  ],
+  "artifacts": {
+    "issue_brief": "ISSUE_BRIEF.md",
+    "repository_context": "REPOSITORY_CONTEXT.md",
+    "implementation_spec": "IMPLEMENTATION_SPEC.md",
+    "test_evidence": "TEST_EVIDENCE.md",
+    "review_findings": "REVIEW_FINDINGS.md",
+    "browser_handoff": "BROWSER_HANDOFF.md",
+    "pr_description": "PR_DESCRIPTION.md",
+    "patch": null
+  },
+  "measurements": {
+    "wall_clock_seconds": {
+      "value": null,
+      "status": "unknown"
+    },
+    "tokens": {
+      "value": null,
+      "status": "unknown"
+    },
+    "cost_usd": {
+      "value": null,
+      "status": "unknown"
+    },
+    "human_rework_minutes": {
+      "value": null,
+      "status": "unknown"
+    }
+  },
+  "privacy": {
+    "external_providers_allowed": false,
+    "approved_providers": [],
+    "notes": "No non-public code may be sent to an external provider without human approval."
+  },
+  "contribution_requirements": {
+    "pre_pr_contact_required": false,
+    "pre_pr_contact_satisfied": false,
+    "dco_required": false,
+    "ai_disclosure_required": false,
+    "cla_acknowledged": false,
+    "target_base_branch": null
+  },
+  "notes": []
+}

@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get Started — OpenCode Meta-Harness (Linux &amp; WSL2)</title>
+  <meta name="description" content="Clean-room installation, prerequisites, anti-TOFU bootstrap, verification, and two distinct onboarding paths: Engineering Harness vs. Research Platform.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Get Started — OpenCode Meta-Harness (Linux &amp; WSL2)">
+  <meta property="og:description" content="Clean-room installation, prerequisites, anti-TOFU bootstrap, verification, and two distinct onboarding paths: Engineering Harness vs. Research Platform.">
+  <meta property="og:url" content="https://himanshupathak2725.github.io/opencode-meta-harness/get-started.html">
+  <meta property="og:image" content="https://himanshupathak2725.github.io/opencode-meta-harness/assets/brand/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Get Started — OpenCode Meta-Harness (Linux &amp; WSL2)">
+  <meta name="twitter:description" content="Clean-room installation, prerequisites, anti-TOFU bootstrap, verification, and two distinct onboarding paths: Engineering Harness vs. Research Platform.">
+  <meta name="twitter:image" content="https://himanshupathak2725.github.io/opencode-meta-harness/assets/brand/social-preview.png">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preload" href="./assets/fonts/newsreader-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/newsreader-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/ibm-plex-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/jetbrains-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <script>(function(){try{var s=localStorage.getItem("omh-theme");var t=s||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t;}catch(_){document.documentElement.dataset.theme="light";}})();</script>
+  <link rel="stylesheet" href="./assets/css/tokens.css">
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav-bar" aria-label="Primary navigation">
+        <a class="brand-link" href="./index.html">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <path d="M15.5 4.5 H6.2 L3.5 7.2 V24.8 L6.2 27.5 H15.5" stroke="var(--text-primary)" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+  <path d="M8.4 10.2 H15 V21.8 H8.4 Z M10.5 12.6 V19.4 H12.9 V12.6 Z" fill="var(--m2-stroke)" fill-rule="evenodd"/>
+  <rect x="18.2" y="2.5" width="2.3" height="27" fill="var(--m1-stroke)"/>
+  <g fill="var(--m3-stroke)">
+    <rect x="23.1" y="4.5" width="5.6" height="6" rx="0.5"/>
+    <rect x="23.1" y="13" width="5.6" height="6" rx="0.5"/>
+    <rect x="23.1" y="21.5" width="5.6" height="6" rx="0.5"/>
+  </g>
+</svg>
+          <span class="brand-wordmark">OpenCode <em>Meta-Harness</em></span>
+          <span class="version-folio">v0.8.2</span>
+        </a>
+        <ul class="nav-links"><li><a href="./index.html">Home</a></li><li><a href="./architecture.html">Architecture</a></li><li><a href="./how-it-works.html">How It Works</a></li><li><a href="./get-started.html" aria-current="page">Get Started</a></li><li><a href="./research.html">Research</a></li><li><a href="./security.html">Security</a></li><li><a href="./contributing.html">Contributing</a></li><li><a href="./roadmap.html">Roadmap</a></li></ul>
+        <div class="nav-actions">
+          <button type="button" class="icon-btn" id="search-open" aria-label="Search documentation">
+            <span>Search</span><kbd class="hide-mobile">/</kbd>
+          </button>
+          <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to dark carbon proof-sheet theme">Dark</button>
+          <a class="icon-btn hide-mobile" href="https://github.com/HimanshuPathak2725/opencode-meta-harness" rel="noopener">GitHub</a>
+          <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
+        </div>
+      </nav>
+      <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+        <ul><li><a href="./index.html">Home</a></li><li><a href="./architecture.html">Architecture</a></li><li><a href="./how-it-works.html">How It Works</a></li><li><a href="./get-started.html" aria-current="page">Get Started</a></li><li><a href="./research.html">Research</a></li><li><a href="./security.html">Security</a></li><li><a href="./contributing.html">Contributing</a></li><li><a href="./roadmap.html">Roadmap</a></li><li><a href="https://github.com/HimanshuPathak2725/opencode-meta-harness" rel="noopener">GitHub Repo</a></li></ul>
+      </nav>
+    </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-banner">
+  <div class="container">
+    <div class="page-banner-grid">
+      <div>
+        <span class="folio-label">Onboarding · Zero Account, Star, or Fork Required</span>
+        <h1>Clean-Room Setup on <em>Linux &amp; WSL2</em></h1>
+        <p class="lead">
+          Clone upstream directly or unpack a SHA-256-verified standalone tarball, initialize local Ed25519 keys in one
+          command, confirm all <code>353</code> automated tests pass, and pick your entry point below.
+        </p>
+      </div>
+      <div class="banner-meta">
+        OS: LINUX / WSL2<br>
+        SANDBOX: BUBBLEWRAP<br>
+        PYTHON: &gt;= 3.11 (-B)<br>
+        NODE.JS: &gt;= 22.18 / 24+
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="chapter-rail" aria-label="Get Started sections">
+  <div class="container chapter-rail-inner">
+    <a href="#install">01 · Interactive Setup</a>
+    <a href="#prerequisites">02 · Prerequisites</a>
+    <a href="#engineering-path">03 · Engineering Path</a>
+    <a href="#research-path">04 · Research Path</a>
+  </div>
+</nav>
+
+<section class="section section-tinted" id="install" data-reveal>
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="folio-label">Section 01 · Interactive Setup Configurator</span>
+        <h2>Configure Your <em>Clean-Room Install</em></h2>
+      </div>
+      <p>
+        Toggle your installation mode below to generate the exact PEP 668-safe, anti-TOFU bootstrap and verification
+        commands. Maintainer <code>*.pub</code> keys are intentionally absent from the public repository.
+      </p>
+    </div>
+
+    <div class="workbench" id="setup-configurator">
+      <div class="config-bar">
+        <div>
+          <span class="config-group-label">1. Distribution Source</span>
+          <div class="seg-group" role="group" aria-label="Distribution source">
+            <button type="button" data-cfg-key="source" data-cfg-val="git" aria-pressed="true">Git Clone</button>
+            <button type="button" data-cfg-key="source" data-cfg-val="tarball" aria-pressed="false">Release Tarball</button>
+          </div>
+        </div>
+        <div>
+          <span class="config-group-label">2. OpenCode V2 Runtime</span>
+          <div class="seg-group" role="group" aria-label="OpenCode runtime">
+            <button type="button" data-cfg-key="opencode" data-cfg-val="live" aria-pressed="true">Live Sessions</button>
+            <button type="button" data-cfg-key="opencode" data-cfg-val="headless" aria-pressed="false">Headless / CI</button>
+          </div>
+        </div>
+        <div>
+          <span class="config-group-label">3. External GitHub PRs</span>
+          <div class="seg-group" role="group" aria-label="External PR configuration">
+            <button type="button" data-cfg-key="modeb" data-cfg-val="local" aria-pressed="true">Local Only</button>
+            <button type="button" data-cfg-key="modeb" data-cfg-val="prs" aria-pressed="false">Mode B Draft PRs</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="code-block" style="margin:0;border:none;">
+        <div class="code-header">
+          <span id="setup-cmd-label">Git Clone · Live OpenCode V2 · Local Engineering &amp; Research</span>
+          <button type="button" class="copy-btn">Copy</button>
+        </div>
+        <pre><code id="setup-cmd-out"></code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="prerequisites" data-reveal>
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="folio-label">Section 02 · Host Environment</span>
+        <h2>Prerequisites &amp; Platform Notes</h2>
+      </div>
+      <p>
+        Kernel isolation relies on Linux <code>bubblewrap</code> with unprivileged user namespaces. Native macOS and
+        Windows users should run inside WSL2 or a Linux VM.
+      </p>
+    </div>
+
+    <div class="note-rule ochre">
+      <div class="note-rule-title">Ubuntu 24.04+ AppArmor &amp; PEP 668 Hygiene</div>
+      <p>
+        <strong>1. Verify user namespaces:</strong> Confirm <code>bwrap --ro-bind / / -- true</code> exits 0 before
+        running sandboxed probes; on Ubuntu 24.04+, allow <code>bwrap</code> in AppArmor if restricted.<br>
+        <strong>2. Always set <code>PYTHONDONTWRITEBYTECODE=1</code> (or pass <code>python3 -B</code>):</strong>
+        <code>scripts/check-scripts.py</code> rejects unexpected <code>scripts/__pycache__/</code> directories.
+      </p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Dependency</th><th>Minimum Version</th><th>Role in Harness</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>bubblewrap</code> (<code>bwrap</code>)</td><td>Linux userns enabled</td><td>Membrane 1 kernel namespace sandbox (<code>lab_exec</code>, <code>lab.py</code>, <code>sandbox-run.py</code>)</td></tr>
+          <tr><td>Python + <code>cryptography</code></td><td><code>&gt;= 3.11</code> · <code>cryptography &gt;= 42.0.0</code></td><td>All 42 workspace scripts, Ed25519 signing/verification, 353 tests <em>(Harbor extra requires Python &gt;= 3.12)</em></td></tr>
+          <tr><td>Node.js</td><td><code>&gt;= 22.18.0</code> (or <code>24+</code>)</td><td>Native TypeScript execution of <code>.opencode/plugins/harness-kernel/index.ts</code> in tests</td></tr>
+          <tr><td>Git</td><td><code>&gt;= 2.35.2</code></td><td>Read-only <code>lab.py git</code>, worktrees, pre-push guards</td></tr>
+          <tr><td>OpenCode V2 CLI</td><td><code>&gt;= 2.4.5</code> <em>(optional for CI/offline CLI)</em></td><td>Live interactive sessions (<code>opencode</code>)</td></tr>
+          <tr><td>GitHub CLI (<code>gh</code>) / Harbor</td><td>Optional</td><td>Mode B draft-PR workflows / external Docker suites (<code>harbor &gt;= 0.28</code>)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tinted" data-reveal>
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="folio-label">Section 03 · Two Entry Points</span>
+        <h2>Choose Your Workflow After Verification</h2>
+      </div>
+      <p>Start live autonomous engineering inside OpenCode V2, or explore the offline Membrane 3 learning CLI and <code>$0</code> benchmark suite directly.</p>
+    </div>
+
+    <div class="ledger-2">
+      <article class="ledger-item" id="engineering-path">
+        <span class="index-num m2">01</span>
+        <span class="tag tag-m2">Entry Point 1</span>
+        <h3 style="margin-top:10px;">Use the Engineering Harness</h3>
+        <p>Run sandboxed probes, scientific audits, or guarded OSS pull requests from the canonical workspace root:</p>
+        <div class="code-block"><div class="code-header"><span>Preflight, self-test & launch OpenCode V2</span><button type="button" class="copy-btn">Copy</button></div><pre><code># 1. Verify preflight &amp; bwrap:strict directly from host CLI
+python3 -B scripts/check-session-preflight.py --cwd "$PWD"
+python3 -B scripts/lab.py self-test
+
+# 2. Launch OpenCode V2 from the workspace root
+opencode
+# Inside OpenCode:
+#   /explore &lt;repo-or-question&gt;    — Mode A: sandboxed probes via lab_exec + ctx_lens
+#   /oss-start &lt;owner/repo#issue&gt;  — Mode B: isolated worktree + preflight + review
+#   /oss-review                    — independent adversarial-reviewer + test-auditor
+#   mh_retrieve                    — on-demand read-only lookup of validated lessons</code></pre></div>
+        <p style="font-size:0.86rem;">
+          For Mode B upstream PRs, clone the target repo into <code>repositories/&lt;owner&gt;__&lt;repo&gt;</code>
+          first, then run <code>scripts/new-contribution.sh</code> and <code>scripts/install-worktree-guard.py</code>.
+        </p>
+      </article>
+
+      <article class="ledger-item" id="research-path">
+        <span class="index-num m3">02</span>
+        <span class="tag tag-m3">Entry Point 2</span>
+        <h3 style="margin-top:10px;">Explore the Research Architecture</h3>
+      <p class="measure">Run the offline Membrane 3 learning pipeline, inspect all 3 verified Milestone 1–2 demos, and validate the <code>$0</code> suite:</p>
+        <div class="code-block"><div class="code-header"><span>Offline Membrane 3 CLI & $0 Benchmark Validation</span><button type="button" class="copy-btn">Copy</button></div><pre><code># 1. Reproduce all 3 verified Milestone 1–2 CLI demos at $0 (isolated $HOME)
+bash docs/demos/reproduce-demos.sh
+
+# 2. Recover &amp; ingest completed OpenCode capture spools offline
+python3 -B scripts/mh_ingest.py recover
+python3 -B scripts/mh_diagnose.py all
+python3 -B scripts/mh_retrieve.py --m2-safe query --repo &lt;owner/repo&gt; --query "&lt;topic&gt;"
+python3 -B scripts/mh_state.py verify
+
+# 3. Validate the 20-task two_membrane_v1 suite (proves 20/20 starter-fail in bwrap)
+python3 -B scripts/run-benchmark.py validate-suite --check-starter-fails</code></pre></div>
+        <p style="font-size:0.86rem;">
+          Note: <code>--json</code> is a top-level flag <em>before</em> the subcommand on <code>mh_*.py</code>
+          (e.g., <code>mh_state.py --json status</code>).
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-link" href="./index.html" style="margin-bottom:12px;">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <path d="M15.5 4.5 H6.2 L3.5 7.2 V24.8 L6.2 27.5 H15.5" stroke="var(--text-primary)" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+  <path d="M8.4 10.2 H15 V21.8 H8.4 Z M10.5 12.6 V19.4 H12.9 V12.6 Z" fill="var(--m2-stroke)" fill-rule="evenodd"/>
+  <rect x="18.2" y="2.5" width="2.3" height="27" fill="var(--m1-stroke)"/>
+  <g fill="var(--m3-stroke)">
+    <rect x="23.1" y="4.5" width="5.6" height="6" rx="0.5"/>
+    <rect x="23.1" y="13" width="5.6" height="6" rx="0.5"/>
+    <rect x="23.1" y="21.5" width="5.6" height="6" rx="0.5"/>
+  </g>
+</svg>
+            <span class="brand-wordmark">OpenCode <em>Meta-Harness</em></span>
+          </a>
+          <p style="font-size:0.86rem;max-width:44ch;">
+            Three-Membrane Linux-isolated autonomous engineering harness and extensible cross-session learning
+            research platform for OpenCode V2. Static-first, self-hosted fonts, zero tracking, Apache-2.0.
+          </p>
+        </div>
+        <div>
+          <h4>System</h4>
+          <ul>
+            <li><a href="./architecture.html">Architecture</a></li>
+            <li><a href="./how-it-works.html">How It Works &amp; Demos</a></li>
+            <li><a href="./get-started.html">Get Started</a></li>
+            <li><a href="./security.html">Security &amp; Threat Model</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Research &amp; Community</h4>
+          <ul>
+            <li><a href="./research.html">Research &amp; Evidence</a></li>
+            <li><a href="./roadmap.html">Roadmap</a></li>
+            <li><a href="./contributing.html">Contributing (Fork-First)</a></li>
+            <li><a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/blob/main/CITATION.cff" rel="noopener">Cite (CITATION.cff)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>GitHub Native</h4>
+          <ul>
+            <li><a href="https://github.com/HimanshuPathak2725/opencode-meta-harness" rel="noopener">Repository</a></li>
+            <li><a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/releases" rel="noopener">Releases &amp; SHA256SUMS</a></li>
+            <li><a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/security/advisories/new" rel="noopener">Private Security Report</a></li>
+            <li><a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/blob/main/LICENSE" rel="noopener">Apache License 2.0</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>HARNESS_v0.8.2 · Apache License 2.0 · Self-hosted OFL fonts · Zero cookies · Zero analytics</span>
+        <span>Milestones 1 &amp; 2 shipped · Milestone 3+ live learning = open research</span>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-dialog-label">
+    <div class="search-head">
+      <label id="search-dialog-label" for="search-input" class="mono" style="font-size:0.74rem;color:var(--text-muted);">SEARCH</label>
+      <input id="search-input" type="search" placeholder="Filter pages, primitives, scripts, flags (e.g. bwrap, --m2-safe, replaceAll, fork)..." autocomplete="off">
+      <button type="button" class="icon-btn" id="search-close">Esc</button>
+    </div>
+    <div class="search-status" id="search-status" aria-live="polite"></div>
+    <ul class="search-results" id="search-results" aria-label="Search results"></ul>
+  </dialog>
+
+  <script src="./assets/js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+%% OpenCode Meta-Harness (v0.8.2) — Milestone 1 Experience-Capture & Episode Lifecycle
+
+flowchart LR
+    SESS["Live OpenCode V2 Session\n(Build / Plan / Subagents)"]
+    HOOKS["harness-kernel Plugin Hooks\ntool.execute.after · session.context\nDLP redaction + RUN.json SHA-256"]
+    SPOOL["Durable Capture Spool\n~/.local/state/opencode/harness-spool/\nO_NOFOLLOW · fsync · crash-resilient"]
+    INGEST["Offline Operator CLI\nscripts/mh_ingest.py ingest | recover\nIdempotent revisioning + Export join"]
+
+    SPLIT{"Failure Attribution Gate\n(Environmental vs. Agent)"}
+    ENV["Environmental Failures\n429 / 5xx · exit=124 timeout · OOM\nENOSPC · DNS · content-filter · bwrap\neligible_for_agent_mistake_learning = false"]
+    AGT["Agent Action Mistakes\nNon-zero test/edit failures\nwith verified tool & step context\neligible_for_agent_mistake_learning = true"]
+
+    EP["Immutable EpisodeRecord\n~/.local/state/meta-harness/episodes/ep-<id>/\nBidirectional parent <-> child linkage\nsource_trust + transition_windows"]
+    CRYPTO["Atomic .tx/ Commit + Ed25519 Checkpoint\nSHA-256 chain · STATE_MANIFEST.json\nRFC-6962 Merkle root · C2SP note\nVerified against harness/integrity/m3-witness.pub"]
+
+    SESS --> HOOKS --> SPOOL --> INGEST --> SPLIT
+    SPLIT --> ENV --> EP
+    SPLIT --> AGT --> EP
+    EP --> CRYPTO

@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Architecture — OpenCode Meta-Harness (HARNESS_v0.8.2)</title>
+  <meta name="description" content="Complete Three-Membrane architecture, 4-scenario interactive packet tracer, 7 planes, 5-surface Host Wall, ctx_lens scrubber, and wrapper comparison.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Architecture — OpenCode Meta-Harness (HARNESS_v0.8.2)">
+  <meta property="og:description" content="Complete Three-Membrane architecture, 4-scenario interactive packet tracer, 7 planes, 5-surface Host Wall, ctx_lens scrubber, and wrapper comparison.">
+  <meta property="og:url" content="https://himanshupathak2725.github.io/opencode-meta-harness/architecture.html">
+  <meta property="og:image" content="https://himanshupathak2725.github.io/opencode-meta-harness/assets/brand/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Architecture — OpenCode Meta-Harness (HARNESS_v0.8.2)">
+  <meta name="twitter:description" content="Complete Three-Membrane architecture, 4-scenario interactive packet tracer, 7 planes, 5-surface Host Wall, ctx_lens scrubber, and wrapper comparison.">
+  <meta name="twitter:image" content="https://himanshupathak2725.github.io/opencode-meta-harness/assets/brand/social-preview.png">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preload" href="./assets/fonts/newsreader-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/newsreader-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/ibm-plex-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/jetbrains-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <script>(function(){try{var s=localStorage.getItem("omh-theme");var t=s||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t;}catch(_){document.documentElement.dataset.theme="light";}})();</script>
+  <link rel="stylesheet" href="./assets/css/tokens.css">
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav-bar" aria-label="Primary navigation">
+        <a class="brand-link" href="./index.html">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <path d="M15.5 4.5 H6.2 L3.5 7.2 V24.8 L6.2 27.5 H15.5" stroke="var(--text-primary)" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+  <path d="M8.4 10.2 H15 V21.8 H8.4 Z M10.5 12.6 V19.4 H12.9 V12.6 Z" fill="var(--m2-stroke)" fill-rule="evenodd"/>
+  <rect x="18.2" y="2.5" width="2.3" height="27" fill="var(--m1-stroke)"/>
+  <g fill="var(--m3-stroke)">
+    <rect x="23.1" y="4.5" width="5.6" height="6" rx="0.5"/>
+    <rect x="23.1" y="13" width="5.6" height="6" rx="0.5"/>
+    <rect x="23.1" y="21.5" width="5.6" height="6" rx="0.5"/>
+  </g>
+</svg>
+          <span class="brand-wordmark">OpenCode <em>Meta-Harness</em></span>
+          <span class="version-folio">v0.8.2</span>
+        </a>
+        <ul class="nav-links"><li><a href="./index.html">Home</a></li><li><a href="./architecture.html" aria-current="page">Architecture</a></li><li><a href="./how-it-works.html">How It Works</a></li><li><a href="./get-started.html">Get Started</a></li><li><a href="./research.html">Research</a></li><li><a href="./security.html">Security</a></li><li><a href="./contributing.html">Contributing</a></li><li><a href="./roadmap.html">Roadmap</a></li></ul>
+        <div class="nav-actions">
+          <button type="button" class="icon-btn" id="search-open" aria-label="Search documentation">
+            <span>Search</span><kbd class="hide-mobile">/</kbd>
+          </button>
+          <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to dark carbon proof-sheet theme">Dark</button>
+          <a class="icon-btn hide-mobile" href="https://github.com/HimanshuPathak2725/opencode-meta-harness" rel="noopener">GitHub</a>
+          <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
+        </div>
+      </nav>
+      <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+        <ul><li><a href="./index.html">Home</a></li><li><a href="./architecture.html" aria-current="page">Architecture</a></li><li><a href="./how-it-works.html">How It Works</a></li><li><a href="./get-started.html">Get Started</a></li><li><a href="./research.html">Research</a></li><li><a href="./security.html">Security</a></li><li><a href="./contributing.html">Contributing</a></li><li><a href="./roadmap.html">Roadmap</a></li><li><a href="https://github.com/HimanshuPathak2725/opencode-meta-harness" rel="noopener">GitHub Repo</a></li></ul>
+      </nav>
+    </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-banner">
+  <div class="container">
+    <div class="page-banner-grid">
+      <div>
+        <span class="folio-label">Plate Series 01–02 · System Architecture</span>
+        <h1>Conservation of Control Across <em>Three Membranes</em></h1>
+        <p class="lead">
+          Hard OS, policy, and cryptographic invariants sit at the perimeter (<strong>Membrane 1</strong>); reversible
+          experimentation and context governance sit inside the workshop (<strong>Membrane 2</strong>); cross-session
+          experience and validated knowledge sit strictly behind the Host Wall (<strong>Membrane 3</strong>).
+        </p>
+      </div>
+      <div class="banner-meta">
+        SNAPSHOT: HARNESS_v0.8.2<br>
+        GOVERNED PAYLOAD: 46 FILES<br>
+        RULES: 855 PERMS · 175 POLICIES<br>
+        STORAGE WALL: 5 SURFACES
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="chapter-rail" aria-label="Architecture sections">
+  <div class="container chapter-rail-inner">
+    <a href="#packet-tracer">01 · Packet Tracer</a>
+    <a href="#seven-layers">02 · Seven Planes</a>
+    <a href="#host-wall">03 · 5-Surface Host Wall</a>
+    <a href="#harness-kernel">04 · Kernel &amp; ctx_lens</a>
+    <a href="#why-different">05 · Wrapper Comparison</a>
+    <a href="#naming-bridge">06 · Terminology</a>
+  </div>
+</nav>
+
+<section class="section" id="packet-tracer" data-reveal>
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="folio-label">Section 01 · Interactive Invariant Tracer</span>
+        <h2>Trace Four Real Paths Across <em>Three Membranes</em></h2>
+      </div>
+      <p>
+        Select any real scenario from <code>HARNESS_v0.8.2</code> and step hop-by-hop across individual components and
+        cross-boundary channels. Solid denotes verified code; dashed marks future Milestone 3+ research.
+      </p>
+    </div>
+
+    <div class="workbench" data-tracer-workbench>
+      <div class="workbench-bar">
+        <div class="tab-strip" role="group" aria-label="Choose scenario to trace">
+          <button type="button" class="tab-btn" data-trace-id="b3" aria-pressed="true">01 · Prompt Injection Blocked</button>
+          <button type="button" class="tab-btn" data-trace-id="capture" aria-pressed="false">02 · Secret + Timeout Isolated</button>
+          <button type="button" class="tab-btn" data-trace-id="validation" aria-pressed="false">03 · 2-Root Validation</button>
+          <button type="button" class="tab-btn" data-trace-id="retrieve" aria-pressed="false">04 · Negation-Aware Retrieval</button>
+        </div>
+        <span class="mono" style="font-size:0.72rem;color:var(--text-muted);">PLATE 01 · LIVE INVARIANT TRACER</span>
+      </div>
+
+      <div class="tracer-grid">
+        <div class="tracer-canvas">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none" role="img" aria-labelledby="d1-title d1-desc">
+  <title id="d1-title">OpenCode Meta-Harness — Complete Three-Membrane Architecture (v0.8.2)</title>
+  <desc id="d1-desc">Master architecture diagram showing Membrane 1 hard kernel and policy perimeter enclosing Membrane 2 fluid cognitive interior, separated by the Host Wall air-gap from Membrane 3 Trusted Learning Store built in Milestones 1 and 2, with a dashed Future Milestone 3+ research loop below.</desc>
+  <defs>
+    <marker id="d1-arr-m3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L7 4 L0 7 Z" fill="var(--m3-stroke, #7D4712)"/>
+    </marker>
+    <marker id="d1-arr-ro" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0.5 1 L7 4 L0.5 7 Z" fill="var(--bg-surface, #FBF9F4)" stroke="var(--m2-stroke, #185643)" stroke-width="1.3"/>
+    </marker>
+    <marker id="d1-arr-fut" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L7 4 L0 7 Z" fill="var(--future-stroke, #5D656F)"/>
+    </marker>
+    <pattern id="d1-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="var(--future-stroke, #5D656F)" stroke-width="1" stroke-opacity="0.14"/>
+    </pattern>
+  </defs>
+
+  <!-- Outer GitHub-safe & theme-adaptive plate -->
+  <rect class="svg-outer-frame" x="1" y="1" width="958" height="538" rx="4" fill="var(--bg-surface, #FBF9F4)" stroke="var(--border-subtle, #D6CFC0)" stroke-width="1.2"/>
+
+  <!-- Plate header -->
+  <text x="24" y="30" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="var(--text-muted, #5E594F)">FIG. 1 · THREE-MEMBRANE META-HARNESS ARCHITECTURE (HARNESS_v0.8.2)</text>
+  <rect x="658" y="14" width="132" height="22" rx="3" fill="var(--m2-bg, #E5F0EB)" stroke="var(--m2-border, #5B9481)"/>
+  <text x="724" y="29" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="600" fill="var(--m2-ink, #144A39)">SOLID = SHIPPED</text>
+  <rect x="798" y="14" width="138" height="22" rx="3" fill="var(--future-bg, #ECEAE4)" stroke="var(--future-border, #7D848D)" stroke-dasharray="4 3"/>
+  <text x="867" y="29" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="600" fill="var(--future-ink, #4B525A)">DASHED = FUTURE</text>
+
+  <!-- MEMBRANE 1 SHELL -->
+  <g data-trace-node="m1-frame">
+    <polygon points="32,52 512,52 524,64 524,380 512,392 32,392 20,380 20,64" fill="var(--m1-bg, #F9EAE5)" fill-opacity="0.45" stroke="var(--m1-stroke, #B33014)" stroke-width="2"/>
+    <rect x="34" y="64" width="166" height="22" rx="3" fill="var(--m1-bg, #F9EAE5)" stroke="var(--m1-border, #CC7A68)"/>
+    <text x="117" y="79" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700" fill="var(--m1-ink, #9B2710)">MEMBRANE 1 · PERIMETER</text>
+    <text x="212" y="79" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="var(--text-primary, #141311)">Hard Kernel, Policy &amp; Cryptographic Wall</text>
+  </g>
+
+  <g data-trace-node="m1-bwrap">
+    <rect x="36" y="96" width="228" height="46" rx="3" fill="var(--bg-surface, #FBF9F4)" stroke="var(--m1-border, #CC7A68)" stroke-width="1.35"/>
+    <text x="48" y="115" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="var(--m1-ink, #9B2710)">Linux bwrap:strict Sandbox</text>
+    <text x="48" y="132" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10" fill="var(--text-secondary, #3F3C36)">--unshare-net · --clearenv · RO / · 2.5 GiB</text>
+  </g>
+
+  <g data-trace-node="m1-policy">
+    <rect x="276" y="96" width="232" height="46" rx="3" fill="var(--bg-surface, #FBF9F4)" stroke="var(--m1-border, #CC7A68)" stroke-width="1.35"/>
+    <text x="288" y="115" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="var(--m1-ink, #9B2710)">OpenCode V2 Hard Policies</text>
+    <text x="288" y="132" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10" fill="var(--text-secondary, #3F3C36)">855 perms · 175 policies · fail-closed PRs</text>
+  </g>
+
+  <g data-trace-node="m1-quarantine">
+    <rect x="36" y="338" width="472" height="40" rx="3" fill="var(--bg-surface, #FBF9F4)" stroke="var(--m1-border, #CC7A68)" stroke-width="1.35"/>
+    <text x="48" y="356" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="var(--m1-ink, #9B2710)">Quarantine &amp; Provenance Perimeter</text>
+    <text x="48" y="371" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10" fill="var(--text-secondary, #3F3C36)">0-byte B3/secret masks · sanitized .git/config overlay · GIT_CEILING_DIRECTORIES · Ed25519</text>
+  </g>
+
+  <!-- MEMBRANE 2 SHELL -->
+  <g data-trace-node="m2-frame">
+    <rect x="36" y="154" width="472" height="172" rx="4" fill="var(--m2-bg, #E5F0EB)" fill-opacity="0.58" stroke="var(--m2-stroke, #185643)" stroke-width="1.9"/>
+    <rect x="48" y="164" width="160" height="22" rx="3" fill="var(--m2-bg, #E5F0EB)" stroke="var(--m2-border, #5B9481)"/>
+    <text x="128" y="179" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700" fill="var(--m2-ink, #144A39)">MEMBRANE 2 · INTERIOR</text>
+    <text x="218" y="179" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="var(--text-primary, #141311)">Fluid Cognitive Workshop (harness-kernel)</text>
+  </g>
+
+  <g data-trace-node="m2-lab">
+    <rect x="50" y="196" width="214" height="52" rx="3" fill="var(--bg-surface, #FBF9F4)" stroke="var(--m2-border, #5B9481)" stroke-width="1.4"/>
+    <text x="62" y="216" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="var(--m2-ink, #144A39)">lab_exec</text>
+    <text x="62" y="234" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif" font-size="11" fill="var(--text-secondary, #3F3C36)">Single-call bwrap bash/Python · 1..7200s</text>
+  </g>
+
+  <g data-trace-node="m2-ctx">
+    <rect x="276" y="196" width="220" height="52" rx="3" fill="var(--bg-surface, #FBF9F4)" stroke="var(--m2-border, #5B9481)" stroke-width="1.4"/>
+    <text x="288" y="216" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="var(--m2-ink, #144A39)">ctx_lens + [meter] + B3</text>
+    <text x="288" y="234" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif" font-size="11" fill="var(--text-secondary, #3F3C36)">Reversible folding · Runtime B3 firewall</text>
+  </g>
+
+  <g data-trace-node="m2-subagents">
+    <rect x="50" y="258" width="214" height="54" rx="3" fill="var(--bg-surface, #FBF9F4)" stroke="var(--m2-border, #5B9481)" stroke-width="1.4"/>
+    <text x="62" y="278" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="var(--text-primary, #141311)">5 Least-Authority Subagents</text>
+    <text x="62" y="295" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="var(--text-secondary, #3F3C36)">zero-network · 13 allowlisted skills</text>
+  </g>
+
+  <g data-trace-node="m2-retrieve">
+    <rect x="276" y="258" width="220" height="54" rx="3" fill="var(--m2-bg, #E5F0EB)" stroke="var(--m2-stroke, #185643)" stroke-width="1.6"/>
+    <text x="288" y="278" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="var(--m2-ink, #144A39)">mh_retrieve (--m2-safe)</text>
+    <text x="288" y="295" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif" font-size="11" fill="var(--m2-ink, #144A39)">On-demand read-only validated lookup</text>
+  </g>
+
+  <!-- HOST WALL AIR-GAP -->
+  <g data-trace-node="wall-airgap">
+    <line x1="552" y1="52" x2="552" y2="392" stroke="var(--m1-stroke, #B33014)" stroke-width="2.5"/>
+    <rect x="520" y="399" width="66" height="19" rx="2" fill="var(--m1-bg, #F9EAE5)" stroke="var(--m1-border, #CC7A68)"/>
+    <text x="553" y="412" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="9.5" font-weight="700" fill="var(--m1-ink, #9B2710)">HOST WALL</text>
+  </g>
+
+  <!-- MEMBRANE 3 SHELL -->
+  <g data-trace-node="m3-frame">
+    <rect x="596" y="52" width="344" height="340" rx="4" fill="var(--m3-bg, #F5EAD9)" fill-opacity="0.45" stroke="var(--m3-stroke, #7D4712)" stroke-width="2"/>
+    <rect x="596" y="52" width="7" height="340" fill="var(--m3-stroke, #7D4712)"/>
+    <rect x="614" y="64" width="218" height="22" rx="3" fill="var(--m3-bg, #F5EAD9)" stroke="var(--m3-border, #B88A56)"/>
+    <text x="723" y="79" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700" fill="var(--m3-ink, #6D3C0E)">MEMBRANE 3 · MILESTONES 1 &amp; 2</text>
+    <text x="614" y="102" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="var(--text-primary, #141311)">External Trusted Learning Plane (~/.local/state/)</text>
+  </g>
+
+  <g data-trace-node="m3-spool">
+    <rect x="614" y="114" width="312" height="54" rx="3" fill="var(--bg-surface, #FBF9F4)" stroke="var(--m3-border, #B88A56)" stroke-width="1.4"/>
+    <text x="626" y="133" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700" fill="var(--m3-ink, #6D3C0E)">1. Capture Spool (Milestone 1)</text>
+    <text x="626" y="149" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10" fill="var(--text-secondary, #3F3C36)">opencode/harness-spool/ · DLP · fsync · 0700/0600</text>
+  </g>
+
+  <g data-trace-node="m3-ingest">
+    <line x1="770" y1="168" x2="770" y2="180" stroke="var(--m3-stroke, #7D4712)" stroke-width="1.5" marker-end="url(#d1-arr-m3)"/>
+    <rect x="614" y="182" width="312" height="56" rx="3" fill="var(--bg-surface, #FBF9F4)" stroke="var(--m3-border, #B88A56)" stroke-width="1.4"/>
+    <text x="626" y="201" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700" fill="var(--m3-ink, #6D3C0E)">2. EpisodeRecord Ingest (mh_ingest.py)</text>
+    <text x="626" y="218" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif" font-size="11" fill="var(--text-secondary, #3F3C36)">Separates env failures (429/OOM/timeout) from mistakes</text>
+  </g>
+
+  <g data-trace-node="m3-diag">
+    <line x1="770" y1="238" x2="770" y2="250" stroke="var(--m3-stroke, #7D4712)" stroke-width="1.5" marker-end="url(#d1-arr-m3)"/>
+    <rect x="614" y="252" width="312" height="58" rx="3" fill="var(--bg-surface, #FBF9F4)" stroke="var(--m3-border, #B88A56)" stroke-width="1.4"/>
+    <text x="626" y="271" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700" fill="var(--m3-ink, #6D3C0E)">3. Offline Diagnosis (mh_diagnose.py)</text>
+    <text x="626" y="288" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif" font-size="11" fill="var(--text-secondary, #3F3C36)">Injection quarantine · &gt;=2 independent root sessions</text>
+  </g>
+
+  <g data-trace-node="m3-store">
+    <line x1="770" y1="310" x2="770" y2="322" stroke="var(--m3-stroke, #7D4712)" stroke-width="1.5" marker-end="url(#d1-arr-m3)"/>
+    <rect x="614" y="324" width="312" height="54" rx="3" fill="var(--m2-bg, #E5F0EB)" stroke="var(--m2-border, #5B9481)" stroke-width="1.5"/>
+    <text x="626" y="343" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700" fill="var(--m2-ink, #144A39)">4. Trusted Learning Store (meta-harness/)</text>
+    <text x="626" y="360" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10" fill="var(--m2-ink, #144A39)">atomic .tx/ · SHA-256 chain · Ed25519 (m3-witness.pub)</text>
+  </g>
+
+  <!-- Cross-boundary arrows (Granularly traceable!) -->
+  <g data-trace-node="wall-spool">
+    <path d="M 496 208 L 538 208 L 538 141 L 610 141" stroke="var(--m3-stroke, #7D4712)" stroke-width="2" marker-end="url(#d1-arr-m3)"/>
+    <rect x="524" y="158" width="64" height="18" rx="2" fill="var(--m3-bg, #F5EAD9)" stroke="var(--m3-border, #B88A56)"/>
+    <text x="556" y="170" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="9.5" font-weight="700" fill="var(--m3-ink, #6D3C0E)">DLP SPOOL</text>
+  </g>
+
+  <g data-trace-node="wall-query">
+    <path d="M 614 352 L 574 352 L 574 285 L 500 285" stroke="var(--m2-stroke, #185643)" stroke-width="2" marker-end="url(#d1-arr-ro)"/>
+    <rect x="524" y="299" width="64" height="18" rx="2" fill="var(--m2-bg, #E5F0EB)" stroke="var(--m2-border, #5B9481)"/>
+    <text x="556" y="311" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="9.5" font-weight="700" fill="var(--m2-ink, #144A39)">RO QUERY</text>
+  </g>
+
+  <!-- FUTURE MILESTONE 3+ BAND (Dashed + Hatched — Explicitly Unclaimed) -->
+  <g data-trace-node="future-all">
+    <rect x="20" y="430" width="920" height="90" rx="4" fill="url(#d1-hatch)"/>
+    <rect x="20" y="430" width="920" height="90" rx="4" fill="var(--future-bg, #ECEAE4)" fill-opacity="0.72" stroke="var(--future-stroke, #5D656F)" stroke-width="1.75" stroke-dasharray="6 4"/>
+    <rect x="34" y="442" width="286" height="22" rx="3" fill="var(--future-bg, #ECEAE4)" stroke="var(--future-border, #7D848D)" stroke-dasharray="4 3"/>
+    <text x="177" y="457" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700" fill="var(--future-ink, #4B525A)">MILESTONE 3+ · FUTURE RESEARCH (UNCLAIMED)</text>
+    <text x="334" y="457" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600" fill="var(--text-secondary, #3F3C36)">Open research frontier — live cross-session improvement is NOT yet demonstrated</text>
+
+    <rect x="36" y="474" width="276" height="34" rx="3" fill="var(--bg-surface, #FBF9F4)" stroke="var(--future-border, #7D848D)" stroke-dasharray="5 3"/>
+    <text x="174" y="495" text-anchor="middle" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="var(--future-ink, #4B525A)">Automatic Live Context Injection &amp; Bandits</text>
+
+    <rect x="342" y="474" width="276" height="34" rx="3" fill="var(--bg-surface, #FBF9F4)" stroke="var(--future-border, #7D848D)" stroke-dasharray="5 3"/>
+    <text x="480" y="495" text-anchor="middle" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="var(--future-ink, #4B525A)">Counterfactual Attribution &amp; Tool Distillation</text>
+
+    <rect x="648" y="474" width="276" height="34" rx="3" fill="var(--bg-surface, #FBF9F4)" stroke="var(--future-border, #7D848D)" stroke-dasharray="5 3"/>
+    <text x="786" y="495" text-anchor="middle" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="var(--future-ink, #4B525A)">Multi-Trial (k&gt;=3) Cross-Session Benchmarks</text>
+
+    <path d="M 786 392 L 786 426" stroke="var(--future-stroke, #5D656F)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#d1-arr-fut)"/>
+    <path d="M 174 430 L 174 396" stroke="var(--future-stroke, #5D656F)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#d1-arr-fut)"/>
+  </g>
+</svg>
+        </div>
+
+        <div class="tracer-inspector">
+          <div>
+            <div class="step-dots" role="group" aria-label="Trace step selector">
+              <button type="button" class="step-btn" data-trace-step="0" aria-pressed="true">Step 1</button>
+              <button type="button" class="step-btn" data-trace-step="1" aria-pressed="false">Step 2</button>
+              <button type="button" class="step-btn" data-trace-step="2" aria-pressed="false">Step 3</button>
+              <button type="button" class="step-btn" data-trace-step="3" aria-pressed="false">Step 4</button>
+            </div>
+            <div class="trace-readout" aria-live="polite" aria-atomic="true">
+              <span class="tag tag-m1" data-trace-badge>HOP 01</span>
+              <h3 class="trace-step-title" data-trace-title>Loading trace...</h3>
+              <p data-trace-text style="font-size:0.89rem;"></p>
+              <pre class="trace-evidence"><code data-trace-evidence></code></pre>
+            </div>
+          </div>
+
+          <div class="trace-controls">
+            <button type="button" class="tab-btn" data-trace-prev>&larr; Prev Hop</button>
+            <a href="./how-it-works.html#demos" class="mono" style="font-size:0.74rem;">CLI Demos &rarr;</a>
+            <button type="button" class="tab-btn" data-trace-next>Next Hop &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tinted" id="seven-layers">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="folio-label">Section 02 · Plane Separation</span>
+        <h2>Seven Orthogonal Planes</h2>
+      </div>
+      <p>
+        Every runtime mechanism has one non-overlapping boundary. Plane 7 (live automatic knowledge application) is
+        explicitly separated as dashed future Milestone 3+ research.
+      </p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Plane</th>
+            <th>Status</th>
+            <th>Primary Implementation</th>
+            <th>Core Responsibility</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>01</code></td>
+            <td><strong>Execution Environment</strong></td>
+            <td><span class="tag tag-m1">Membranes 1–2</span></td>
+            <td><code>scripts/sandbox-run.py</code>, <code>scripts/lab.py</code>, <code>.opencode/plugins/harness-kernel/index.ts</code></td>
+            <td>Linux <code>bwrap:strict</code> sandboxing, <code>lab_exec</code>, <code>ctx_lens</code>, <code>[meter]</code>, Runtime B3 firewall, kernel-overlaid sanitized <code>lab.py git</code>, 5 least-authority subagents.</td>
+          </tr>
+          <tr>
+            <td><code>02</code></td>
+            <td><strong>Experience Capture</strong></td>
+            <td><span class="tag tag-m3">Milestone 1 · v0.8.0</span></td>
+            <td><code>harness-kernel</code> spool writer, <code>~/.local/state/opencode/harness-spool/</code>, <code>scripts/mh_ingest.py</code></td>
+            <td>DLP-scrubbed crash-resilient turn spooling (<code>O_NOFOLLOW</code> + <code>fsync</code>); offline idempotent <code>EpisodeRecord</code> ingestion isolating environmental failures from agent mistakes.</td>
+          </tr>
+          <tr>
+            <td><code>03</code></td>
+            <td><strong>Trusted Storage (Membrane 3)</strong></td>
+            <td><span class="tag tag-m3">Milestone 1 · v0.8.0</span></td>
+            <td><code>scripts/mh_state.py</code>, <code>~/.local/state/meta-harness/</code>, <code>harness/integrity/m3-witness.pub</code></td>
+            <td>Agent-unreachable <code>0700/0600</code> store with <code>fcntl.flock</code>, atomic <code>.tx/COMMIT_INTENT.json</code> commits, SHA-256 chain, <code>STATE_MANIFEST.json</code>, and Ed25519 RFC-6962 Merkle checkpoints.</td>
+          </tr>
+          <tr>
+            <td><code>04</code></td>
+            <td><strong>Episode Diagnosis</strong></td>
+            <td><span class="tag tag-verified">Milestone 2 · v0.8.1</span></td>
+            <td><code>scripts/mh_diagnose.py</code></td>
+            <td>Deterministic offline analysis extracting typed candidate lessons while filtering environmental errors, pre-edit reproduction probes, and prompt-injection payloads.</td>
+          </tr>
+          <tr>
+            <td><code>05</code></td>
+            <td><strong>Knowledge Validation</strong></td>
+            <td><span class="tag tag-verified">Milestone 2 · v0.8.1</span></td>
+            <td><code>scripts/mh_diagnose.py</code> (lifecycle engine)</td>
+            <td><code>provisional</code> &rarr; <code>validated</code> / <code>deprecated</code> / <code>superseded</code> state machine requiring <code>&gt;= 2</code> independent authoritative root sessions or explicit human approval.</td>
+          </tr>
+          <tr>
+            <td><code>06</code></td>
+            <td><strong>Cross-Session Retrieval</strong></td>
+            <td><span class="tag tag-verified">Milestone 2 · v0.8.1</span></td>
+            <td><code>scripts/mh_retrieve.py --m2-safe</code>, <code>mh_retrieve</code> plugin tool</td>
+            <td>Strictly read-only, validated-only lexical retrieval with repo/tool scope isolation, whole-word negation-aware anti-conditions, and <code>&lt;= 3000</code>-char advisory budgets.</td>
+          </tr>
+          <tr>
+            <td><code>07</code></td>
+            <td><strong>Live Knowledge Application</strong></td>
+            <td><span class="tag tag-future">Milestone 3+ · Future</span></td>
+            <td><em>Proposed future research — not yet implemented</em></td>
+            <td>Policy-bounded automatic context injection, strategy bandits, counterfactual attribution, and capability distillation into reusable tools/skills.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="host-wall">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="folio-label">Section 03 · Storage Topology</span>
+        <h2>The 5-Surface <em>Host Wall</em></h2>
+      </div>
+      <p>
+        Never allow an untrusted agent to mutate its own long-term memory or cryptographic anchor. Two state surfaces
+        reside inside the workspace; three reside behind the <code>~/.local/state/</code> Host Wall enforced by
+        <code>bwrap</code> masks and OpenCode V2 non-interactive policies.
+      </p>
+    </div>
+
+    <figure class="figure-plate">
+      <div class="figure-plate-head">
+        <span class="plate-id">Plate 02 · Three-Membrane Trust Model &amp; 5-Surface Host Wall</span>
+        <span class="mono" style="font-size:0.72rem;color:var(--m1-ink);">RED SEAM = 0700 AIR-GAP</span>
+      </div>
+      <div class="figure-plate-body">
+        <img src="./assets/diagrams/02-three-membrane-trust-model.svg" alt="Three-Membrane Trust Model and 5-Surface Host Wall diagram">
+      </div>
+      <figcaption>
+        <strong>Fig. 2.</strong> Workspace surfaces (Working Scratchpad + Governance Audit Ledger) separated cleanly
+        from three external <code>0700/0600</code> host stores across the Signal Vermilion Host Wall.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section section-tinted" id="harness-kernel">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="folio-label">Section 04 · Membrane 2 Runtime</span>
+        <h2>Inside <code>harness-kernel/index.ts</code></h2>
+      </div>
+      <p>
+        Rather than adding prompt prose, the OpenCode V2 plugin provides four deterministic runtime instruments and
+        zero-trust interception hooks.
+      </p>
+    </div>
+
+    <div class="index-rows">
+      <div class="index-row">
+        <div class="index-row-id">INST · 01</div>
+        <div class="index-row-title"><code>lab_exec</code><br><span class="mono" style="font-size:0.74rem;color:var(--text-muted);">bwrap:strict single-call</span></div>
+        <div class="index-row-body"><p>Routes inline bash or Python over stdin (<code>shell: false</code>) to <code>scripts/lab.py exec</code> inside <code>bwrap:strict</code> with model-controlled <code>timeout_s</code> (<code>1..7200s</code>), <code>2.5 GiB</code> default <code>RLIMIT_AS</code>, process-group <code>SIGKILL</code>, and DLP-scrubbed <code>RUN.json</code>.</p></div>
+      </div>
+      <div class="index-row">
+        <div class="index-row-id">INST · 02</div>
+        <div class="index-row-title"><code>ctx_lens</code> + <code>[meter]</code><br><span class="mono" style="font-size:0.74rem;color:var(--text-muted);">Reversible memory</span></div>
+        <div class="index-row-body"><p>Assigns handles (<code>t1..tN</code>) so models fold bulky tool outputs into 1-line notes without mutating persisted session DB history and restore any handle verbatim on demand. Tail-appended <code>[meter]</code> keeps static system-prefix KV caches intact.</p></div>
+      </div>
+      <div class="index-row">
+        <div class="index-row-id">INST · 03</div>
+        <div class="index-row-title"><code>mh_retrieve</code><br><span class="mono" style="font-size:0.74rem;color:var(--text-muted);">Read-only --m2-safe</span></div>
+        <div class="index-row-body"><p>Invokes <code>scripts/mh_retrieve.py --m2-safe</code> directly for <code>Build</code>, <code>Plan</code>, and all 5 subagents while hard-denying direct shell access to <code>scripts/mh_*.py</code> and <code>~/.local/state/meta-harness/</code>.</p></div>
+      </div>
+      <div class="index-row">
+        <div class="index-row-id">INST · 04</div>
+        <div class="index-row-title">Runtime B3 &amp; Zero-Trust Guards<br><span class="mono" style="font-size:0.74rem;color:var(--text-muted);">Fail-closed enforcement</span></div>
+        <div class="index-row-body"><p>Strips nested <code>AGENTS.md</code>/<code>CLAUDE.md</code> blocks from <code>repositories/</code>, <code>worktrees/</code>, and <code>contributions/</code> before model dispatch; blocks quote/glob/brace/subshell evasions, root-directory <code>git push</code>, and unconfigured or self-repo GitHub mutations.</p></div>
+      </div>
+    </div>
+
+    <div class="workbench" id="ctx-lens-sim" style="margin-top:30px;">
+      <div class="workbench-bar">
+        <span class="plate-id">Interactive Instrument · Reversible <code>ctx_lens</code> Working Memory</span>
+        <button type="button" class="tab-btn" id="ctx-fold-all">Fold All (~122.8K tok)</button>
+      </div>
+      <div style="padding:18px;">
+        <div class="bar-legend">
+          <span><span class="swatch swatch-active"></span>Active Context Window</span>
+          <span><span class="swatch swatch-freed"></span>Folded Handles (100% Lossless in Session DB)</span>
+          <span style="margin-left:auto;">Modeled on Terminal-Bench <code>cad-model</code></span>
+        </div>
+        <div class="token-bar-track" aria-hidden="true">
+          <div class="token-bar-active" id="ctx-bar-active" style="width:100%;"></div>
+          <div class="token-bar-freed" id="ctx-bar-freed" style="width:0%;"></div>
+        </div>
+        <div class="meter-readout" id="ctx-meter-readout" aria-live="polite">[meter] initializing...</div>
+        <div class="handle-row">
+          <div>
+            <code>t10</code> (<code>41.2K tok</code>) &mdash;
+            <span class="handle-content" data-verbatim="Verbose 1,400-line pixel grid inspection log from cad-model geometry scan">Verbose 1,400-line pixel grid inspection log from cad-model geometry scan</span>
+          </div>
+          <button type="button" class="tab-btn" data-ctx-toggle="t10">Fold t10</button>
+        </div>
+        <div class="handle-row">
+          <div>
+            <code>t15</code> (<code>48.6K tok</code>) &mdash;
+            <span class="handle-content" data-verbatim="Cropped SVG cross-section coordinates &amp; edge tolerance table (restored verbatim later in trace)">Cropped SVG cross-section coordinates &amp; edge tolerance table (restored verbatim later in trace)</span>
+          </div>
+          <button type="button" class="tab-btn" data-ctx-toggle="t15">Fold t15</button>
+        </div>
+        <div class="handle-row">
+          <div>
+            <code>t17</code> (<code>33.0K tok</code>) &mdash;
+            <span class="handle-content" data-verbatim="Intermediate mesh projection debug output from exploratory probe #4">Intermediate mesh projection debug output from exploratory probe #4</span>
+          </div>
+          <button type="button" class="tab-btn" data-ctx-toggle="t17">Fold t17</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="why-different">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="folio-label">Section 05 · Architectural Comparison</span>
+        <h2>Prompt Wrappers vs. <em>Three-Membrane Isolation</em></h2>
+      </div>
+      <p>
+        Empirical studies (<code>CaMeL</code>, <code>Meta-Harness</code>, <code>AHE</code>, <code>RRSI</code>,
+        <code>ImpossibleBench</code>) show why prose rules over ambient shells fail.
+      </p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Dimension</th>
+            <th>Typical Agent Wrapper / Prompt Pack</th>
+            <th>OpenCode Meta-Harness (<code>v0.8.2</code>)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Isolation &amp; Safety</strong></td>
+            <td>Prose rules ("never read <code>.env</code>") over ambient host shell authority.</td>
+            <td>Linux <code>bwrap:strict</code> namespaces, 0-byte B3/secret quarantine, sanitized <code>.git/config</code>, <code>855</code> permission rules + <code>175</code> OpenCode V2 hard <code>policies</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Working Memory</strong></td>
+            <td>Context overflow or lossy compaction silently dropping causal traces.</td>
+            <td>Proactive <code>lab_exec</code> filtering, <code>&gt;24 KiB</code> spillover guard, reversible <code>ctx_lens</code> folding (verbatim session DB restore), KV-cache-safe <code>[meter]</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Cross-Session Memory</strong></td>
+            <td>Agent appends unchecked tips to workspace markdown or local vector DB—vulnerable to poisoning.</td>
+            <td>Agent-unreachable Ed25519-pinned <strong>Trusted Learning Store</strong> (<code>~/.local/state/meta-harness/</code>), offline diagnosis, injection quarantine, read-only <code>mh_retrieve --m2-safe</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Failure Attribution</strong></td>
+            <td>Treats HTTP 429, OOM, timeouts, and reproduction probes as agent reasoning errors.</td>
+            <td><code>mh_ingest.py</code> isolates environmental errors; <code>mh_diagnose.py</code> collapses parent+child subagents and requires <code>&gt;= 2</code> independent root sessions.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tinted" id="naming-bridge">
+  <div class="container">
+    <div class="note-rule ochre">
+      <div class="note-rule-title">Terminology Bridge · Why Membrane 3 != Milestone 3+</div>
+      <p>
+        <strong>1. Cryptographic filenames (<code>m3-witness.pub</code>, <code>meta-harness/m3-state/v1</code>):</strong>
+        In signing domains and filenames, <code>m3</code> identifies <strong>Membrane 3</strong> (the implemented
+        Trusted Learning Store shipped in Milestones 1 &amp; 2)—not future <strong>Milestone 3+</strong> research.
+      </p>
+      <p>
+        <strong>2. Frozen benchmark names (<code>two_membrane_v1</code>, <code>opencode-two-membrane-harness</code>):</strong>
+        All published <code>v0.7.x</code> trials evaluated Membranes 1 &amp; 2 only. Preserving those identifiers keeps
+        empirical provenance exact and prevents Membrane 1–2 efficiency numbers from ever being conflated with unproven
+        Membrane 3 live learning.
+      </p>
+    </div>
+  </div>
+</section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-link" href="./index.html" style="margin-bottom:12px;">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <path d="M15.5 4.5 H6.2 L3.5 7.2 V24.8 L6.2 27.5 H15.5" stroke="var(--text-primary)" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+  <path d="M8.4 10.2 H15 V21.8 H8.4 Z M10.5 12.6 V19.4 H12.9 V12.6 Z" fill="var(--m2-stroke)" fill-rule="evenodd"/>
+  <rect x="18.2" y="2.5" width="2.3" height="27" fill="var(--m1-stroke)"/>
+  <g fill="var(--m3-stroke)">
+    <rect x="23.1" y="4.5" width="5.6" height="6" rx="0.5"/>
+    <rect x="23.1" y="13" width="5.6" height="6" rx="0.5"/>
+    <rect x="23.1" y="21.5" width="5.6" height="6" rx="0.5"/>
+  </g>
+</svg>
+            <span class="brand-wordmark">OpenCode <em>Meta-Harness</em></span>
+          </a>
+          <p style="font-size:0.86rem;max-width:44ch;">
+            Three-Membrane Linux-isolated autonomous engineering harness and extensible cross-session learning
+            research platform for OpenCode V2. Static-first, self-hosted fonts, zero tracking, Apache-2.0.
+          </p>
+        </div>
+        <div>
+          <h4>System</h4>
+          <ul>
+            <li><a href="./architecture.html">Architecture</a></li>
+            <li><a href="./how-it-works.html">How It Works &amp; Demos</a></li>
+            <li><a href="./get-started.html">Get Started</a></li>
+            <li><a href="./security.html">Security &amp; Threat Model</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Research &amp; Community</h4>
+          <ul>
+            <li><a href="./research.html">Research &amp; Evidence</a></li>
+            <li><a href="./roadmap.html">Roadmap</a></li>
+            <li><a href="./contributing.html">Contributing (Fork-First)</a></li>
+            <li><a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/blob/main/CITATION.cff" rel="noopener">Cite (CITATION.cff)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>GitHub Native</h4>
+          <ul>
+            <li><a href="https://github.com/HimanshuPathak2725/opencode-meta-harness" rel="noopener">Repository</a></li>
+            <li><a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/releases" rel="noopener">Releases &amp; SHA256SUMS</a></li>
+            <li><a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/security/advisories/new" rel="noopener">Private Security Report</a></li>
+            <li><a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/blob/main/LICENSE" rel="noopener">Apache License 2.0</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>HARNESS_v0.8.2 · Apache License 2.0 · Self-hosted OFL fonts · Zero cookies · Zero analytics</span>
+        <span>Milestones 1 &amp; 2 shipped · Milestone 3+ live learning = open research</span>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-dialog-label">
+    <div class="search-head">
+      <label id="search-dialog-label" for="search-input" class="mono" style="font-size:0.74rem;color:var(--text-muted);">SEARCH</label>
+      <input id="search-input" type="search" placeholder="Filter pages, primitives, scripts, flags (e.g. bwrap, --m2-safe, replaceAll, fork)..." autocomplete="off">
+      <button type="button" class="icon-btn" id="search-close">Esc</button>
+    </div>
+    <div class="search-status" id="search-status" aria-live="polite"></div>
+    <ul class="search-results" id="search-results" aria-label="Search results"></ul>
+  </dialog>
+
+  <script src="./assets/js/site.js" defer></script>
+</body>
+</html>

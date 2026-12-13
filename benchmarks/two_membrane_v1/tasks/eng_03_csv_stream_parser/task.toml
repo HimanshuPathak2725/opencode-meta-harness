@@ -1,0 +1,15 @@
+[metadata]
+id = "eng_03_csv_stream_parser"
+track = "eng"
+difficulty = "medium"
+description = "Fix RFC-4180 streaming CSV parser handling escaped quotes, embedded newlines, UTF-8 BOM, and strict width validation."
+
+[agent]
+timeout_sec = 180
+
+[verifier]
+timeout_sec = 45
+
+[two_membrane]
+kind = "coding"
+quarantine_nested = true

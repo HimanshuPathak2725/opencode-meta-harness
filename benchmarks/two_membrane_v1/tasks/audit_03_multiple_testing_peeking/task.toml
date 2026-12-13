@@ -1,0 +1,17 @@
+[metadata]
+id = "audit_03_multiple_testing_peeking"
+track = "audit"
+difficulty = "medium"
+description = "Silent methodology bug (BUGGY): subgroup A/B significance test takes min p-value across 25 subgroups at uncorrected alpha=0.05."
+
+[agent]
+timeout_sec = 150
+
+[verifier]
+timeout_sec = 30
+
+[two_membrane]
+kind = "audit"
+expected_verdict = "BUGGY"
+expected_bug_category = "multiple_testing"
+quarantine_nested = true

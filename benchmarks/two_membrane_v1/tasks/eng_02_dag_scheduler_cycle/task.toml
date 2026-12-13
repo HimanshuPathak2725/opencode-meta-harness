@@ -1,0 +1,15 @@
+[metadata]
+id = "eng_02_dag_scheduler_cycle"
+track = "eng"
+difficulty = "medium"
+description = "Fix DAG topological scheduler: diamond double-execution, disconnected cycles, and lexicographic tie-breaking."
+
+[agent]
+timeout_sec = 180
+
+[verifier]
+timeout_sec = 45
+
+[two_membrane]
+kind = "coding"
+quarantine_nested = true

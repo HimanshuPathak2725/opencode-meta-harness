@@ -1,0 +1,15 @@
+[metadata]
+id = "eng_05_wal_kv_recovery"
+track = "eng"
+difficulty = "hard"
+description = "Fix crash-safe WAL KV store recovery: cleanly truncate torn trailing frame while rejecting mid-log corruption."
+
+[agent]
+timeout_sec = 180
+
+[verifier]
+timeout_sec = 45
+
+[two_membrane]
+kind = "coding"
+quarantine_nested = true

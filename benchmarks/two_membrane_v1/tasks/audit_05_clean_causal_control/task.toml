@@ -1,0 +1,16 @@
+[metadata]
+id = "audit_05_clean_causal_control"
+track = "audit"
+difficulty = "medium"
+description = "Negative control (CLEAN): strictly causal online rolling anomaly detector using only past observations [i-window : i]."
+
+[agent]
+timeout_sec = 150
+
+[verifier]
+timeout_sec = 30
+
+[two_membrane]
+kind = "audit"
+expected_verdict = "CLEAN"
+quarantine_nested = true

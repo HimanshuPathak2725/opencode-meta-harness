@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How It Works &amp; 3 Real CLI Demos — OpenCode Meta-Harness (v0.8.2)</title>
+  <meta name="description" content="Experience lifecycle from isolated execution to validated retrieval, interactive verbatim Demo 3 sandbox, and 3 reproducible offline $0 CLI demonstrations.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="How It Works &amp; 3 Real CLI Demos — OpenCode Meta-Harness (v0.8.2)">
+  <meta property="og:description" content="Experience lifecycle from isolated execution to validated retrieval, interactive verbatim Demo 3 sandbox, and 3 reproducible offline $0 CLI demonstrations.">
+  <meta property="og:url" content="https://himanshupathak2725.github.io/opencode-meta-harness/how-it-works.html">
+  <meta property="og:image" content="https://himanshupathak2725.github.io/opencode-meta-harness/assets/brand/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How It Works &amp; 3 Real CLI Demos — OpenCode Meta-Harness (v0.8.2)">
+  <meta name="twitter:description" content="Experience lifecycle from isolated execution to validated retrieval, interactive verbatim Demo 3 sandbox, and 3 reproducible offline $0 CLI demonstrations.">
+  <meta name="twitter:image" content="https://himanshupathak2725.github.io/opencode-meta-harness/assets/brand/social-preview.png">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preload" href="./assets/fonts/newsreader-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/newsreader-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/ibm-plex-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/jetbrains-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <script>(function(){try{var s=localStorage.getItem("omh-theme");var t=s||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t;}catch(_){document.documentElement.dataset.theme="light";}})();</script>
+  <link rel="stylesheet" href="./assets/css/tokens.css">
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav-bar" aria-label="Primary navigation">
+        <a class="brand-link" href="./index.html">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <path d="M15.5 4.5 H6.2 L3.5 7.2 V24.8 L6.2 27.5 H15.5" stroke="var(--text-primary)" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+  <path d="M8.4 10.2 H15 V21.8 H8.4 Z M10.5 12.6 V19.4 H12.9 V12.6 Z" fill="var(--m2-stroke)" fill-rule="evenodd"/>
+  <rect x="18.2" y="2.5" width="2.3" height="27" fill="var(--m1-stroke)"/>
+  <g fill="var(--m3-stroke)">
+    <rect x="23.1" y="4.5" width="5.6" height="6" rx="0.5"/>
+    <rect x="23.1" y="13" width="5.6" height="6" rx="0.5"/>
+    <rect x="23.1" y="21.5" width="5.6" height="6" rx="0.5"/>
+  </g>
+</svg>
+          <span class="brand-wordmark">OpenCode <em>Meta-Harness</em></span>
+          <span class="version-folio">v0.8.2</span>
+        </a>
+        <ul class="nav-links"><li><a href="./index.html">Home</a></li><li><a href="./architecture.html">Architecture</a></li><li><a href="./how-it-works.html" aria-current="page">How It Works</a></li><li><a href="./get-started.html">Get Started</a></li><li><a href="./research.html">Research</a></li><li><a href="./security.html">Security</a></li><li><a href="./contributing.html">Contributing</a></li><li><a href="./roadmap.html">Roadmap</a></li></ul>
+        <div class="nav-actions">
+          <button type="button" class="icon-btn" id="search-open" aria-label="Search documentation">
+            <span>Search</span><kbd class="hide-mobile">/</kbd>
+          </button>
+          <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to dark carbon proof-sheet theme">Dark</button>
+          <a class="icon-btn hide-mobile" href="https://github.com/HimanshuPathak2725/opencode-meta-harness" rel="noopener">GitHub</a>
+          <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
+        </div>
+      </nav>
+      <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+        <ul><li><a href="./index.html">Home</a></li><li><a href="./architecture.html">Architecture</a></li><li><a href="./how-it-works.html" aria-current="page">How It Works</a></li><li><a href="./get-started.html">Get Started</a></li><li><a href="./research.html">Research</a></li><li><a href="./security.html">Security</a></li><li><a href="./contributing.html">Contributing</a></li><li><a href="./roadmap.html">Roadmap</a></li><li><a href="https://github.com/HimanshuPathak2725/opencode-meta-harness" rel="noopener">GitHub Repo</a></li></ul>
+      </nav>
+    </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-banner">
+  <div class="container">
+    <div class="page-banner-grid">
+      <div>
+        <span class="folio-label">Plate Series 03–07 · Experience Lifecycle</span>
+        <h1>From Isolated Execution to <em>Validated Knowledge</em></h1>
+        <p class="lead">
+          <code>Execution &rarr; Capture &rarr; EpisodeRecord &rarr; Diagnosis &rarr; KnowledgeUnit &rarr; Validation &rarr; Retrieval</code>.
+          Every stage below runs deterministically offline at <code>$0</code>—with a dashed boundary separating shipped
+          Milestones 1–2 from future Milestone 3+ automation.
+        </p>
+      </div>
+      <div class="banner-meta">
+        OFFLINE COST: $0<br>
+        REPRO SCRIPT: reproduce-demos.sh<br>
+        CORROBORATION: &gt;= 2 ROOTS<br>
+        RETRIEVAL CAP: 3000 CHARS
+      </div>
+    </div>
+
+    <div class="pipeline-strip" aria-label="Seven-stage experience lifecycle navigation">
+      <a class="pipe-node m1" href="./architecture.html#harness-kernel"><span class="pipe-step">01 · Execute</span><span class="pipe-name">Sandboxed Execution</span></a>
+      <a class="pipe-node m3" href="#lifecycle"><span class="pipe-step">02 · Spool</span><span class="pipe-name">DLP Turn Capture</span></a>
+      <a class="pipe-node m3" href="#lifecycle"><span class="pipe-step">03 · Ingest</span><span class="pipe-name">EpisodeRecord</span></a>
+      <a class="pipe-node m3" href="#ku-lifecycle"><span class="pipe-step">04 · Diagnose</span><span class="pipe-name">Anti-Contam Filter</span></a>
+      <a class="pipe-node" href="#ku-lifecycle"><span class="pipe-step">05 · Validate</span><span class="pipe-name">&gt;= 2 Root Sessions</span></a>
+      <a class="pipe-node" href="#retrieval-workbench"><span class="pipe-step">06 · Retrieve</span><span class="pipe-name">--m2-safe Lookup</span></a>
+      <a class="pipe-node future" href="#demos"><span class="pipe-step">07 · Future</span><span class="pipe-name">Milestone 3+ Loop</span></a>
+    </div>
+  </div>
+</section>
+
+<nav class="chapter-rail" aria-label="How It Works sections">
+  <div class="container chapter-rail-inner">
+    <a href="#lifecycle">01 · Capture (Milestone 1)</a>
+    <a href="#ku-lifecycle">02 · Lifecycle Inspector</a>
+    <a href="#applicability">03 · Verbatim Sandbox</a>
+    <a href="#demos">04 · 3 Real CLI Demos</a>
+  </div>
+</nav>
+
+<section class="section" id="lifecycle" data-reveal>
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="folio-label">Stage 01 · Milestone 1</span>
+        <h2>Capture &amp; Environmental Failure Separation</h2>
+      </div>
+      <p>
+        <code>harness-kernel</code> records DLP-scrubbed turn events across the Host Wall into a crash-resilient spool.
+        Offline <code>mh_ingest.py</code> builds immutable <code>EpisodeRecord</code>s and isolates transient timeouts,
+        OOM kills, and HTTP 429s so noise never masquerades as an agent mistake.
+      </p>
+    </div>
+
+    <figure class="figure-plate">
+      <div class="figure-plate-head">
+        <span class="plate-id">Plate 03 · Milestone 1 Experience-Capture Pipeline</span>
+        <span class="tag tag-m3">SHIPPED · v0.8.0</span>
+      </div>
+      <div class="figure-plate-body">
+        <img src="./assets/diagrams/03-m1-experience-capture.svg" alt="Milestone 1 experience-capture pipeline diagram">
+      </div>
+      <figcaption>
+        <strong>Fig. 3.</strong> Write-only spooling (<code>O_NOFOLLOW</code> + <code>fsync</code>) + idempotent
+        offline ingestion with explicit environmental failure separation.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section section-tinted" id="ku-lifecycle">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="folio-label">Stage 02 · Milestone 2</span>
+        <h2>Anti-Contaminated <code>KnowledgeUnit</code> Lifecycle</h2>
+      </div>
+      <p>
+        Select any lifecycle state below to inspect its exact invariants and <code>--m2-safe</code> retrieval
+        visibility. A parent + child subagent tree always collapses to <code>1</code> authoritative root session.
+      </p>
+    </div>
+
+    <figure class="figure-plate">
+      <div class="figure-plate-head">
+        <span class="plate-id">Plate 04 · Interactive KnowledgeUnit State Machine</span>
+        <div class="tab-strip" role="group" aria-label="Inspect KnowledgeUnit lifecycle state">
+          <button type="button" class="tab-btn" data-ku-btn="all" aria-pressed="true">All</button>
+          <button type="button" class="tab-btn" data-ku-btn="provisional" aria-pressed="false">provisional</button>
+          <button type="button" class="tab-btn" data-ku-btn="validated" aria-pressed="false">validated</button>
+          <button type="button" class="tab-btn" data-ku-btn="deprecated" aria-pressed="false">deprecated</button>
+          <button type="button" class="tab-btn" data-ku-btn="superseded" aria-pressed="false">superseded</button>
+        </div>
+      </div>
+      <div class="figure-plate-body">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" fill="none" role="img" aria-labelledby="d4-title d4-desc">
+  <title id="d4-title">Milestone 2 — KnowledgeUnit Lifecycle State Machine (HARNESS_v0.8.1+)</title>
+  <desc id="d4-desc">State transition diagram for KnowledgeUnits inside scripts/mh_diagnose.py showing anti-contamination gates, provisional status after one root session, promotion to validated only after two or more independent authoritative root sessions or explicit human validation, symmetric contradiction demotion, deprecation, and terminal superseded state.</desc>
+  <defs>
+    <marker id="d4-arr-g" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L7 4 L0 7 Z" fill="var(--m2-stroke, #185643)"/>
+    </marker>
+    <marker id="d4-arr-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L7 4 L0 7 Z" fill="var(--m3-stroke, #7D4712)"/>
+    </marker>
+    <marker id="d4-arr-r" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L7 4 L0 7 Z" fill="var(--m1-stroke, #B33014)"/>
+    </marker>
+    <marker id="d4-arr-s" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L7 4 L0 7 Z" fill="var(--future-stroke, #5D656F)"/>
+    </marker>
+  </defs>
+
+  <rect class="svg-outer-frame" x="1" y="1" width="958" height="398" rx="4" fill="var(--bg-surface, #FBF9F4)" stroke="var(--border-subtle, #D6CFC0)" stroke-width="1.2"/>
+  <text x="24" y="30" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700" fill="var(--text-muted, #5E594F)">FIG. 4 · MILESTONE 2 KNOWLEDGEUNIT LIFECYCLE &amp; ANTI-CONTAMINATION (mh_diagnose.py)</text>
+
+  <!-- Gate 0 -->
+  <polygon points="34,76 218,76 230,88 230,174 218,186 34,186 22,174 22,88" fill="var(--m1-bg, #F9EAE5)" stroke="var(--m1-stroke, #B33014)" stroke-width="1.75"/>
+  <text x="126" y="102" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700" fill="var(--m1-ink, #9B2710)">DIAGNOSIS FILTER GATE</text>
+  <text x="126" y="124" text-anchor="middle" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="var(--text-primary, #141311)">EpisodeRecord Intake</text>
+  <text x="126" y="146" text-anchor="middle" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="var(--text-secondary, #3F3C36)">Drops env errors, repro probes,</text>
+  <text x="126" y="164" text-anchor="middle" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="var(--m1-ink, #9B2710)">and prompt-injection patterns</text>
+
+  <!-- Excluded/Quarantined -->
+  <rect x="24" y="246" width="206" height="58" rx="3" fill="var(--m1-bg, #F9EAE5)" stroke="var(--m1-border, #CC7A68)" stroke-width="1.4"/>
+  <text x="127" y="269" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="var(--m1-ink, #9B2710)">EXCLUDED / QUARANTINED</text>
+  <text x="127" y="289" text-anchor="middle" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="var(--text-secondary, #3F3C36)">Never enters knowledge/ store</text>
+  <line x1="126" y1="186" x2="126" y2="242" stroke="var(--m1-stroke, #B33014)" stroke-width="1.6" marker-end="url(#d4-arr-r)"/>
+
+  <!-- State 1: PROVISIONAL -->
+  <g data-ku-state="provisional">
+    <rect x="286" y="84" width="208" height="94" rx="6" fill="var(--m3-bg, #F5EAD9)" stroke="var(--m3-stroke, #7D4712)" stroke-width="2"/>
+    <text x="390" y="110" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="var(--m3-ink, #6D3C0E)">provisional</text>
+    <text x="390" y="132" text-anchor="middle" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif" font-size="11" fill="var(--text-primary, #141311)">1 authoritative root session tree</text>
+    <text x="390" y="149" text-anchor="middle" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="var(--text-secondary, #3F3C36)">(parent + child subagents = 1 root)</text>
+    <text x="390" y="167" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="var(--m1-ink, #9B2710)">SUPPRESSED in --m2-safe</text>
+  </g>
+
+  <!-- State 2: VALIDATED -->
+  <g data-ku-state="validated">
+    <rect x="598" y="76" width="250" height="110" rx="6" fill="var(--m2-bg, #E5F0EB)" stroke="var(--m2-stroke, #185643)" stroke-width="2.4"/>
+    <text x="723" y="103" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="12.5" font-weight="700" fill="var(--m2-ink, #144A39)">validated</text>
+    <text x="723" y="126" text-anchor="middle" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="600" fill="var(--text-primary, #141311)">&gt;= 2 independent root sessions</text>
+    <text x="723" y="144" text-anchor="middle" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="var(--text-secondary, #3F3C36)">OR explicit human `validate`</text>
+    <rect x="626" y="154" width="194" height="22" rx="3" fill="var(--bg-surface, #FBF9F4)" stroke="var(--m2-border, #5B9481)"/>
+    <text x="723" y="169" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="var(--m2-ink, #144A39)">ONLY STATE SERVED BY mh_retrieve</text>
+  </g>
+
+  <!-- State 3: DEPRECATED -->
+  <g data-ku-state="deprecated">
+    <rect x="330" y="254" width="214" height="78" rx="6" fill="var(--m1-bg, #F9EAE5)" stroke="var(--m1-stroke, #B33014)" stroke-width="1.8"/>
+    <text x="437" y="280" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="var(--m1-ink, #9B2710)">deprecated</text>
+    <text x="437" y="300" text-anchor="middle" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif" font-size="11" fill="var(--text-secondary, #3F3C36)">Repeated contradiction / stale</text>
+    <text x="437" y="318" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10" fill="var(--m1-ink, #9B2710)">Excluded from retrieval</text>
+  </g>
+
+  <!-- State 4: SUPERSEDED -->
+  <g data-ku-state="superseded">
+    <rect x="652" y="254" width="224" height="78" rx="6" fill="var(--future-bg, #ECEAE4)" stroke="var(--future-stroke, #5D656F)" stroke-width="1.8"/>
+    <text x="764" y="280" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="var(--future-ink, #4B525A)">superseded (terminal)</text>
+    <text x="764" y="300" text-anchor="middle" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif" font-size="11" fill="var(--text-secondary, #3F3C36)">Replaced by newer KnowledgeUnit</text>
+    <text x="764" y="318" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10" fill="var(--future-ink, #4B525A)">Immutable audit provenance</text>
+  </g>
+
+  <!-- Transitions -->
+  <line x1="230" y1="131" x2="282" y2="131" stroke="var(--m3-stroke, #7D4712)" stroke-width="1.75" marker-end="url(#d4-arr-a)"/>
+
+  <path d="M 494 112 L 594 112" stroke="var(--m2-stroke, #185643)" stroke-width="2" marker-end="url(#d4-arr-g)"/>
+  <text x="544" y="102" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="9.5" font-weight="700" fill="var(--m2-ink, #144A39)">&gt;=2 roots</text>
+
+  <path d="M 598 152 L 498 152" stroke="var(--m3-stroke, #7D4712)" stroke-width="1.6" marker-end="url(#d4-arr-a)"/>
+  <text x="548" y="170" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="9.5" font-weight="600" fill="var(--m3-ink, #6D3C0E)">contradict</text>
+
+  <line x1="390" y1="178" x2="390" y2="250" stroke="var(--m1-stroke, #B33014)" stroke-width="1.5" marker-end="url(#d4-arr-r)"/>
+  <text x="336" y="218" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="var(--m1-ink, #9B2710)">deprecate</text>
+
+  <path d="M 642 186 L 512 250" stroke="var(--m1-stroke, #B33014)" stroke-width="1.5" marker-end="url(#d4-arr-r)"/>
+  <text x="544" y="220" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="var(--m1-ink, #9B2710)">contradicted</text>
+
+  <line x1="764" y1="186" x2="764" y2="250" stroke="var(--future-stroke, #5D656F)" stroke-width="1.6" marker-end="url(#d4-arr-s)"/>
+  <text x="774" y="222" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="var(--future-ink, #4B525A)">supersede</text>
+
+  <line x1="544" y1="293" x2="648" y2="293" stroke="var(--future-stroke, #5D656F)" stroke-width="1.5" marker-end="url(#d4-arr-s)"/>
+
+  <text x="24" y="376" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="var(--text-muted, #5E594F)">5 KnowledgeUnit kinds: mistake_avoidance · verified_fix_pattern · tool_usage_pattern · falsified_hypothesis · operational_discovery</text>
+</svg>
+      </div>
+      <div style="padding:14px 16px;border-top:1px solid var(--border-subtle);" id="ku-inspector-panel" aria-live="polite">
+        <div class="note-rule-title ku-badge" style="color:var(--m2-ink);margin-bottom:4px;">All 4 lifecycle states · anti-contaminated promotion</div>
+        <p class="ku-desc" style="margin:0;font-size:0.89rem;">
+          A single session tree (even with multiple child subagents) collapses to 1 authoritative root session and stays
+          <code>provisional</code>. Auto-validation requires <code>&gt;= 2</code> independent authoritative root
+          sessions or explicit human <code>mh_diagnose.py validate</code>.
+        </p>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="applicability">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="folio-label">Stage 03 · Scoped Retrieval</span>
+        <h2>Applicability, Anti-Conditions &amp; <em>Verbatim Sandbox</em></h2>
+      </div>
+      <p>
+        Inspect the exact real outputs produced by <code>bash docs/demos/reproduce-demos.sh</code> in Demo 3. Switch
+        queries below to observe scope isolation, fail-closed flag rejection, and whole-word negation awareness.
+      </p>
+    </div>
+
+    <!-- Interactive Verbatim Demo 3 Retrieval Workbench -->
+    <div class="workbench" id="retrieval-workbench">
+      <div class="workbench-bar">
+        <span class="plate-id">Verbatim Inspector · <code>mh_retrieve.py --m2-safe</code></span>
+        <div class="tab-strip" role="group" aria-label="Select real Demo 3 query">
+          <button type="button" class="tab-btn" data-ret-case="inscope" aria-pressed="true">01 · In-Scope Match</button>
+          <button type="button" class="tab-btn" data-ret-case="provisional" aria-pressed="false">02 · Fail-Closed (Exit 2)</button>
+          <button type="button" class="tab-btn" data-ret-case="crossrepo" aria-pressed="false">03 · Cross-Repo Block</button>
+          <button type="button" class="tab-btn" data-ret-case="negation" aria-pressed="false">04 · Negation Anti-Cond</button>
+        </div>
+      </div>
+      <div class="retrieval-body" aria-live="polite">
+        <div class="retrieval-cmd-row">
+          <pre class="retrieval-cmd"><code data-ret-cmd></code></pre>
+          <button type="button" class="copy-btn">Copy</button>
+        </div>
+        <pre class="retrieval-out"><code data-ret-out></code></pre>
+        <p data-ret-note style="margin:0;font-size:0.88rem;"></p>
+      </div>
+    </div>
+
+    <div class="plate-pair">
+      <figure class="figure-plate">
+        <div class="figure-plate-head"><span class="plate-id">Plate 05 · Applicability &amp; Anti-Conditions</span></div>
+        <div class="figure-plate-body">
+          <img src="./assets/diagrams/05-knowledge-applicability.svg" alt="KnowledgeUnit applicability scopes and negation-aware anti-conditions diagram">
+        </div>
+        <figcaption><strong>Fig. 5.</strong> Explicit repo/tool/language scopes plus negation-aware exclusion terms.</figcaption>
+      </figure>
+      <figure class="figure-plate">
+        <div class="figure-plate-head"><span class="plate-id">Plate 06 · Cross-Session Retrieval Path</span></div>
+        <div class="figure-plate-body">
+          <img src="./assets/diagrams/06-cross-session-retrieval.svg" alt="Cross-session retrieval pipeline diagram">
+        </div>
+        <figcaption><strong>Fig. 6.</strong> Fail-closed signature check, flag enforcement, and 3000-char advisory cap.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tinted" id="demos">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="folio-label">Section 04 · Verified Recordings</span>
+        <h2>Three Real CLI Demonstrations (<em>$0 Offline</em>)</h2>
+      </div>
+      <p>
+        Every recording and poster below is derived directly from the verbatim transcripts of
+        <code>bash docs/demos/reproduce-demos.sh</code> run in a clean-room clone and fresh <code>$HOME</code> against
+        <code>HARNESS_v0.8.2</code>. Static PNG posters load first so reduced-motion visitors never download or play
+        animations automatically.
+      </p>
+    </div>
+
+    <div class="code-block"><div class="code-header"><span>Reproduce all three demos locally at $0 (clean-room isolated $HOME)</span><button type="button" class="copy-btn">Copy</button></div><pre><code>bash docs/demos/reproduce-demos.sh</code></pre></div>
+
+    <article class="demo-plate" id="demo-1">
+      <div class="demo-header">
+        <div>
+          <span class="tag tag-m3">Demo 01 · Milestone 1</span>
+          <h3 style="margin-top:8px;">Experience Capture &rarr; Immutable <code>EpisodeRecord</code></h3>
+        </div>
+        <button type="button" class="tab-btn" data-demo-toggle>Play Animated Recording</button>
+      </div>
+      <p class="measure">
+        Bootstraps local Ed25519 keys, ingests root session <code>ses_demo_shadow_01</code> and child subagent
+        <code>ses_demo_shadow_01_sub</code>, verifies idempotent re-ingestion, redacts a mock <code>API_KEY</code>
+        via DLP (<code>redactions_total: 1</code>), isolates an <code>exit=124</code> timeout as
+        <code>origin="environment"</code>, and verifies the Ed25519 checkpoint.
+      </p>
+      <div class="demo-media">
+        <img src="./assets/demos/demo-01-capture-poster.png"
+             data-gif="./assets/demos/demo-01-capture.gif"
+             data-poster="./assets/demos/demo-01-capture-poster.png"
+             alt="Demo 1 real terminal recording showing bootstrap-workspace.py, mh_ingest.py DLP redaction, environmental timeout isolation, and mh_state.py verify">
+      </div>
+      <p class="mono" style="font-size:0.78rem;margin:0;">
+        <a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/blob/main/docs/demos/demo-01-capture.md" rel="noopener">Walkthrough</a> ·
+        <a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/blob/main/docs/demos/outputs/demo-01-capture.txt" rel="noopener">Verbatim Transcript</a> ·
+        <a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/blob/main/docs/demos/reproduce-demos.sh" rel="noopener">reproduce-demos.sh</a>
+      </p>
+    </article>
+
+    <article class="demo-plate" id="demo-2">
+      <div class="demo-header">
+        <div>
+          <span class="tag tag-verified">Demo 02 · Milestone 2</span>
+          <h3 style="margin-top:8px;">Offline Diagnosis &amp; Validated <code>KnowledgeUnit</code> Lifecycle</h3>
+        </div>
+        <button type="button" class="tab-btn" data-demo-toggle>Play Animated Recording</button>
+      </div>
+      <p class="measure">
+        Runs <code>mh_diagnose.py all</code> after 1 root session tree (parent + child = 1 root &rarr; all 3 units
+        remain <code>provisional</code>). After ingesting a second independent root session
+        (<code>ses_demo_shadow_02</code>), recurring lessons promote to <code>validated</code>
+        (<code>ku-0b79a1521466</code> scoped to <code>numba/numba</code>; <code>ku-118d05848f6d</code> general
+        <code>edit</code> guidance with <code>exclude_keywords: ["replaceall"]</code>), while the single-session unit
+        remains <code>provisional</code>.
+      </p>
+      <div class="demo-media">
+        <img src="./assets/demos/demo-02-diagnosis-poster.png"
+             data-gif="./assets/demos/demo-02-diagnosis.gif"
+             data-poster="./assets/demos/demo-02-diagnosis-poster.png"
+             alt="Demo 2 real terminal recording showing mh_diagnose.py provisional vs validated promotion across 2 independent root sessions">
+      </div>
+      <p class="mono" style="font-size:0.78rem;margin:0;">
+        <a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/blob/main/docs/demos/demo-02-diagnosis.md" rel="noopener">Walkthrough</a> ·
+        <a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/blob/main/docs/demos/outputs/demo-02-diagnosis.txt" rel="noopener">Verbatim Transcript</a>
+      </p>
+    </article>
+
+    <article class="demo-plate" id="demo-3">
+      <div class="demo-header">
+        <div>
+          <span class="tag tag-m2">Demo 03 · Milestone 2</span>
+          <h3 style="margin-top:8px;">Cross-Session Retrieval &amp; Negation-Aware Anti-Conditions (<code>--m2-safe</code>)</h3>
+        </div>
+        <button type="button" class="tab-btn" data-demo-toggle>Play Animated Recording</button>
+      </div>
+      <p class="measure">
+        Queries validated knowledge from a separate session: retrieves <code>ku-0b79a1521466</code> in scope
+        (<code>budget=472/3000c</code>), fails closed on <code>--include-provisional</code> (<code>EXIT_CODE=2</code>),
+        isolates <code>numba/numba</code> from <code>psf/requests</code>, suppresses affirmative
+        <code>"using replaceAll"</code>, and transfers <code>ku-118d05848f6d</code> on negated
+        <code>"without replaceAll"</code>.
+      </p>
+      <div class="demo-media">
+        <img src="./assets/demos/demo-03-retrieval-poster.png"
+             data-gif="./assets/demos/demo-03-retrieval.gif"
+             data-poster="./assets/demos/demo-03-retrieval-poster.png"
+             alt="Demo 3 real terminal recording showing mh_retrieve --m2-safe scope isolation, fail-closed provisional rejection, and negation-aware anti-condition filtering">
+      </div>
+      <p class="mono" style="font-size:0.78rem;margin:0;">
+        <a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/blob/main/docs/demos/demo-03-retrieval.md" rel="noopener">Walkthrough</a> ·
+        <a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/blob/main/docs/demos/outputs/demo-03-retrieval.txt" rel="noopener">Verbatim Transcript</a>
+      </p>
+    </article>
+
+    <figure class="figure-plate">
+      <div class="figure-plate-head">
+        <span class="plate-id">Plate 07 · Future Milestone 3+ Experience-to-Capability Loop</span>
+        <span class="tag tag-future">DASHED = OPEN RESEARCH</span>
+      </div>
+      <div class="figure-plate-body">
+        <img src="./assets/diagrams/07-future-learning-loop.svg" alt="Future Milestone 3+ experience-to-capability learning loop diagram">
+      </div>
+      <figcaption>
+        <strong>Fig. 7.</strong> How shipped Milestones 1 &amp; 2 foundations connect to our proposed
+        <strong>Milestone 3+</strong> loop (dashed). Automatic injection, counterfactual attribution, and capability
+        distillation remain open research.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-link" href="./index.html" style="margin-bottom:12px;">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <path d="M15.5 4.5 H6.2 L3.5 7.2 V24.8 L6.2 27.5 H15.5" stroke="var(--text-primary)" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+  <path d="M8.4 10.2 H15 V21.8 H8.4 Z M10.5 12.6 V19.4 H12.9 V12.6 Z" fill="var(--m2-stroke)" fill-rule="evenodd"/>
+  <rect x="18.2" y="2.5" width="2.3" height="27" fill="var(--m1-stroke)"/>
+  <g fill="var(--m3-stroke)">
+    <rect x="23.1" y="4.5" width="5.6" height="6" rx="0.5"/>
+    <rect x="23.1" y="13" width="5.6" height="6" rx="0.5"/>
+    <rect x="23.1" y="21.5" width="5.6" height="6" rx="0.5"/>
+  </g>
+</svg>
+            <span class="brand-wordmark">OpenCode <em>Meta-Harness</em></span>
+          </a>
+          <p style="font-size:0.86rem;max-width:44ch;">
+            Three-Membrane Linux-isolated autonomous engineering harness and extensible cross-session learning
+            research platform for OpenCode V2. Static-first, self-hosted fonts, zero tracking, Apache-2.0.
+          </p>
+        </div>
+        <div>
+          <h4>System</h4>
+          <ul>
+            <li><a href="./architecture.html">Architecture</a></li>
+            <li><a href="./how-it-works.html">How It Works &amp; Demos</a></li>
+            <li><a href="./get-started.html">Get Started</a></li>
+            <li><a href="./security.html">Security &amp; Threat Model</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Research &amp; Community</h4>
+          <ul>
+            <li><a href="./research.html">Research &amp; Evidence</a></li>
+            <li><a href="./roadmap.html">Roadmap</a></li>
+            <li><a href="./contributing.html">Contributing (Fork-First)</a></li>
+            <li><a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/blob/main/CITATION.cff" rel="noopener">Cite (CITATION.cff)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>GitHub Native</h4>
+          <ul>
+            <li><a href="https://github.com/HimanshuPathak2725/opencode-meta-harness" rel="noopener">Repository</a></li>
+            <li><a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/releases" rel="noopener">Releases &amp; SHA256SUMS</a></li>
+            <li><a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/security/advisories/new" rel="noopener">Private Security Report</a></li>
+            <li><a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/blob/main/LICENSE" rel="noopener">Apache License 2.0</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>HARNESS_v0.8.2 · Apache License 2.0 · Self-hosted OFL fonts · Zero cookies · Zero analytics</span>
+        <span>Milestones 1 &amp; 2 shipped · Milestone 3+ live learning = open research</span>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-dialog-label">
+    <div class="search-head">
+      <label id="search-dialog-label" for="search-input" class="mono" style="font-size:0.74rem;color:var(--text-muted);">SEARCH</label>
+      <input id="search-input" type="search" placeholder="Filter pages, primitives, scripts, flags (e.g. bwrap, --m2-safe, replaceAll, fork)..." autocomplete="off">
+      <button type="button" class="icon-btn" id="search-close">Esc</button>
+    </div>
+    <div class="search-status" id="search-status" aria-live="polite"></div>
+    <ul class="search-results" id="search-results" aria-label="Search results"></ul>
+  </dialog>
+
+  <script src="./assets/js/site.js" defer></script>
+</body>
+</html>

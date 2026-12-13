@@ -1,0 +1,99 @@
+# Step A: Diagnose after 1 root session tree (parent + child subagent = 1 root)
+$ python3 -B scripts/mh_diagnose.py all >/dev/null && python3 -B scripts/mh_diagnose.py list
+OK: 3 knowledge unit(s)
+- ku-0062de25ed6b [provisional|tool_usage_pattern|conf=0.35] Verify file content differs before invoking edit tool
+- ku-0b79a1521466 [provisional|operational_discovery|conf=0.35] Verify worktree module.__file__ is not shadowed by site-packages
+- ku-118d05848f6d [provisional|tool_usage_pattern|conf=0.35] Include enough surrounding context in edit oldString to match uniquely
+
+# Step B: Ingest independent root Session 2 and re-diagnose
+$ python3 -B scripts/mh_ingest.py --no-opencode-export ingest --export-json ses_demo_shadow_02.json
+OK: ingested ep-ses_demo_shadow_02 (lifecycle=completed_unverified, rev=1, redactions=0)
+
+$ python3 -B scripts/mh_diagnose.py all >/dev/null && python3 -B scripts/mh_diagnose.py list
+OK: 3 knowledge unit(s)
+- ku-0062de25ed6b [provisional|tool_usage_pattern|conf=0.35] Verify file content differs before invoking edit tool
+- ku-0b79a1521466 [validated|operational_discovery|conf=0.5] Verify worktree module.__file__ is not shadowed by site-packages
+- ku-118d05848f6d [validated|tool_usage_pattern|conf=0.5] Include enough surrounding context in edit oldString to match uniquely
+
+$ python3 -B scripts/mh_diagnose.py --json list --status validated
+[
+  {
+    "knowledge_id": "ku-0b79a1521466",
+    "status": "validated",
+    "title": "Verify worktree module.__file__ is not shadowed by site-packages",
+    "applicability": {
+      "repos": [
+        "numba/numba"
+      ],
+      "tools": [
+        "lab_exec",
+        "shell"
+      ],
+      "languages": [
+        "python"
+      ],
+      "keywords": [
+        "import",
+        "module.__file__",
+        "packag",
+        "shadow",
+        "site",
+        "worktree"
+      ],
+      "execution_tiers": []
+    },
+    "anti_conditions": {
+      "exclude_repos": [],
+      "exclude_tools": [],
+      "exclude_tiers": [],
+      "exclude_keywords": [],
+      "require_not_environmental": true,
+      "custom_notes": []
+    },
+    "independent_root_sessions": [
+      "ses_demo_shadow_01",
+      "ses_demo_shadow_02"
+    ],
+    "validation_reason": "auto_validated_cross_session_recurrence (authoritative_independent_sessions=2)"
+  },
+  {
+    "knowledge_id": "ku-118d05848f6d",
+    "status": "validated",
+    "title": "Include enough surrounding context in edit oldString to match uniquely",
+    "applicability": {
+      "repos": [],
+      "tools": [
+        "edit"
+      ],
+      "languages": [],
+      "keywords": [
+        "context",
+        "edit",
+        "match",
+        "oldstring",
+        "unique"
+      ],
+      "execution_tiers": []
+    },
+    "anti_conditions": {
+      "exclude_repos": [],
+      "exclude_tools": [],
+      "exclude_tiers": [],
+      "exclude_keywords": [
+        "replaceall"
+      ],
+      "require_not_environmental": true,
+      "custom_notes": [
+        "Not applicable when intentional replaceAll=true is used."
+      ]
+    },
+    "independent_root_sessions": [
+      "ses_demo_shadow_01",
+      "ses_demo_shadow_02"
+    ],
+    "validation_reason": "auto_validated_cross_session_recurrence (authoritative_independent_sessions=2)"
+  }
+]
+
+$ python3 -B scripts/mh_state.py verify
+OK: integrity=VERIFIED assurance=local_same_uid_ed25519 episodes=3 chain=14 checkpoints=14
