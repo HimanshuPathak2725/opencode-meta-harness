@@ -76,7 +76,7 @@ mechanisms**.
 
 ![Three-Membrane Meta-Harness Architecture](site/assets/diagrams/01-meta-harness-architecture.svg)
 
-*Live interactive website: [himanshupathak2725.github.io/opencode-meta-harness](https://himanshupathak2725.github.io/opencode-meta-harness/) · Local source: [`site/index.html`](site/index.html) · Brand guide: [`docs/brand/BRAND_GUIDE.md`](docs/brand/BRAND_GUIDE.md) · Editable Mermaid sources: [`docs/diagrams/`](docs/diagrams/01-complete-architecture.mmd).*
+*Live interactive website: [meta.latentbuild.me](https://meta.latentbuild.me/) · Local source: [`site/index.html`](site/index.html) · Brand guide: [`docs/brand/BRAND_GUIDE.md`](docs/brand/BRAND_GUIDE.md) · Editable Mermaid sources: [`docs/diagrams/`](docs/diagrams/01-complete-architecture.mmd).*
 
 ### The 5-Surface Host Wall (Workspace vs. `~/.local/state/`)
 
