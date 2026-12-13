@@ -16,7 +16,7 @@ import { getPagesPart2 } from "./src/pages-part2.mjs";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SITE_DIR = __dirname;
 const REPO = "https://github.com/HimanshuPathak2725/opencode-meta-harness";
-const SITE_URL = "https://himanshupathak2725.github.io/opencode-meta-harness";
+const SITE_URL = "https://meta.latentbuild.me";
 
 // Non-circular Split-Seam Architectural Mark (inherits live theme CSS variables)
 const NAV_MARK_SVG = `<svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
@@ -64,6 +64,7 @@ function renderPage(page, allPages) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${escapeAttr(page.title)}</title>
   <meta name="description" content="${escapeAttr(page.description)}">
+  <link rel="canonical" href="${escapeAttr(ogUrl)}">
   <meta property="og:type" content="website">
   <meta property="og:title" content="${escapeAttr(page.title)}">
   <meta property="og:description" content="${escapeAttr(page.description)}">
