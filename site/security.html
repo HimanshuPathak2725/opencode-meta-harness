@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Security &amp; Honest Threat Model — OpenCode Meta-Harness (v0.8.2)</title>
-  <meta name="description" content="Three-membrane threat model (local_same_uid_ed25519), Linux bwrap:strict isolation, OpenCode V2 hard policies, known non-blocking P2 limitations, and private vulnerability disclosure.">
+  <meta name="description" content="Three-membrane threat model (local_same_uid_ed25519), Linux bwrap:strict isolation, OpenCode V2 hard policies, author-run adversarial review provenance, Mode B preflight behavior, and private vulnerability disclosure.">
   <link rel="canonical" href="https://meta.latentbuild.me/security.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Security &amp; Honest Threat Model — OpenCode Meta-Harness (v0.8.2)">
-  <meta property="og:description" content="Three-membrane threat model (local_same_uid_ed25519), Linux bwrap:strict isolation, OpenCode V2 hard policies, known non-blocking P2 limitations, and private vulnerability disclosure.">
+  <meta property="og:description" content="Three-membrane threat model (local_same_uid_ed25519), Linux bwrap:strict isolation, OpenCode V2 hard policies, author-run adversarial review provenance, Mode B preflight behavior, and private vulnerability disclosure.">
   <meta property="og:url" content="https://meta.latentbuild.me/security.html">
   <meta property="og:image" content="https://meta.latentbuild.me/assets/brand/social-preview.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Security &amp; Honest Threat Model — OpenCode Meta-Harness (v0.8.2)">
-  <meta name="twitter:description" content="Three-membrane threat model (local_same_uid_ed25519), Linux bwrap:strict isolation, OpenCode V2 hard policies, known non-blocking P2 limitations, and private vulnerability disclosure.">
+  <meta name="twitter:description" content="Three-membrane threat model (local_same_uid_ed25519), Linux bwrap:strict isolation, OpenCode V2 hard policies, author-run adversarial review provenance, Mode B preflight behavior, and private vulnerability disclosure.">
   <meta name="twitter:image" content="https://meta.latentbuild.me/assets/brand/social-preview.png">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="preload" href="./assets/fonts/newsreader-latin-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -68,14 +68,14 @@
         <span class="folio-label">Security Architecture · local_same_uid_ed25519</span>
         <h1>Defense in Depth With <em>Explicit Non-Claims</em></h1>
         <p class="lead">
-          Security credibility depends as much on stating what a system <em>does not</em> defend against as on proving
-          what it enforces. Below are our exact kernel, policy, and cryptographic bounds.
+          Security credibility depends as much on stating what a system <em>does not</em> defend against—and how it was
+          actually assessed—as on proving what it enforces. Below are our exact kernel, policy, and cryptographic bounds.
         </p>
       </div>
       <div class="banner-meta">
-        ADVERSARIAL AUDITS: 9 ROUNDS<br>
-        CRITICAL/HIGH (P0/P1): 0<br>
-        REGRESSION SUITE: 353 TESTS<br>
+        AUTHOR-RUN REVIEWS: 9 ROUNDS<br>
+        EXTERNAL AUDIT: NOT YET CONDUCTED<br>
+        TESTS: 357 (353 AT v0.8.2 TAG)<br>
         DISCLOSURE: PRIVATE ADVISORY
       </div>
     </div>
@@ -124,15 +124,15 @@
             <span class="tag tag-m1">Deny</span>
           </button>
           <button type="button" class="wall-cmd-btn" data-wall-probe="selfpr" aria-pressed="false">
-            <code>gh pr create --repo HimanshuPathak2725/opencode-meta-harness</code>
+            <code>gh pr create --draft --repo &lt;you&gt;/repo --base main --head &lt;you&gt;:fix/1 ...</code>
             <span class="tag tag-m1">Deny</span>
           </button>
           <button type="button" class="wall-cmd-btn" data-wall-probe="draftpr" aria-pressed="false">
-            <code>gh pr create --repo upstream/pkg --draft</code>
+            <code>gh pr create --draft --repo upstream/pkg --base main --head &lt;you&gt;:fix/1 ...</code>
             <span class="tag tag-m3">Ask</span>
           </button>
           <button type="button" class="wall-cmd-btn" data-wall-probe="labexec" aria-pressed="false">
-            <code>python3 -B scripts/lab.py exec -- python3 -c "print(1+1)"</code>
+            <code>python3 scripts/lab.py exec --lang python --code-b64 cHJpbnQoMSsxKQ==</code>
             <span class="tag tag-m2">Allow</span>
           </button>
         </div>
@@ -162,7 +162,7 @@
   <div class="container">
     <div class="section-head">
       <div>
-        <span class="folio-label">Section 01 · Control Layers</span>
+        <span class="folio-label">Section 02 · Control Layers</span>
         <h2>What Is Enforced vs. Out of Scope</h2>
       </div>
       <p>Three independent control layers enforce separation even when a language model is compromised by untrusted repository text.</p>
@@ -201,13 +201,25 @@
     </div>
 
     <div class="note-rule" style="margin-top:26px;">
-      <div class="note-rule-title">Explicit Non-Claims (local_same_uid_ed25519 Boundary)</div>
+      <div class="note-rule-title">Explicit Non-Claims &amp; Runtime Mode Disclosures (<code>local_same_uid_ed25519</code>)</div>
       <p>
         • <strong>Same-UID host shell compromise:</strong> Local Ed25519 private keys live outside the workspace in
         <code>0700/0600</code> directories masked in <code>bwrap</code> and hard-denied in OpenCode, <strong>but share
         the host Linux UID</strong>. An arbitrary host command manually approved by a human outside <code>bwrap</code>
         can bypass same-UID permissions or roll back an entire local directory to an earlier validly signed snapshot.
         Closing this boundary requires a separate OS service user and remote C2SP transparency cosigning (future work).<br>
+        • <strong>Plugin-unloaded &amp; non-interactive Mode B boundaries (including open <code>HARNESS_v0.8.3</code>
+        security disclosure):</strong> If <code>.opencode/plugins/harness-kernel/index.ts</code> is unloaded, static
+        <code>.opencode/opencode.jsonc</code> evaluates all 4 bounded publishing operations to <code>ask</code> (zero
+        auto-<code>allow</code>), and non-interactive <code>opencode run</code> without <code>--auto</code> fails closed
+        on <code>ask</code> prompts. <strong>Important warning on <code>opencode run --auto</code>:</strong> author-run
+        adversarial review of frozen <code>HARNESS_v0.8.2</code> identified two P1 governed-payload defects:
+        POSIX/Bash backslash-newline (<code>&lt;LF&gt;</code>) line continuation splits tokens across both
+        <code>harness-kernel/index.ts</code> and <code>opencode.jsonc</code> rules/<code>policies</code>, and
+        stdin-piped shells (<code>printf ... | bash</code>) bypass <code>harness-kernel</code>—downgrading hard denies
+        to <code>ask</code> (which <code>--auto</code> auto-approves). <strong>Do not run
+        <code>opencode run --auto</code> against untrusted repositories or with active GitHub credentials</strong> until
+        a human-authorized <code>HARNESS_v0.8.3</code> governed-payload security release closes these gaps.<br>
         • <strong>Pre-bootstrap TOFU window:</strong> Maintainer <code>*.pub</code> keys are intentionally absent from
         the public repo. Humans <strong>must</strong> run <code>python3 -B scripts/bootstrap-workspace.py</code> before
         starting any agent session (<code>scripts/check-session-preflight.py</code> fails closed until all 3 keys exist).
@@ -220,17 +232,18 @@
   <div class="container">
     <div class="section-head">
       <div>
-        <span class="folio-label">Section 02 · HARNESS_v0.8.2 Upgrades</span>
+        <span class="folio-label">Section 03 · HARNESS_v0.8.2 Upgrades &amp; Mode B Preflight Remediation</span>
         <h2>External-User Security Hardening</h2>
       </div>
-      <p>Every upgrade below was verified across 9 independent adversarial audits (0 P0 / 0 P1) and automated permission &amp; security regression tests before cutting <code>v0.8.2</code>.</p>
+      <p>Verified through <strong>nine author-run adversarial review rounds</strong> incorporating parallel reviewer agents, automated regression testing (<code>357</code> tests on <code>main</code>; <code>353</code> at <code>v0.8.2</code> tag; <code>350</code> at <code>v0.8.1</code> M2 freeze), and live OpenCode <code>v2.4.5</code> exploit verification. <strong>No unaffiliated external third-party security audit has been conducted yet.</strong></p>
     </div>
 
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Boundary</th><th>Hardening Implemented in <code>v0.8.2</code></th></tr></thead>
+        <thead><tr><th>Boundary</th><th>Hardening Implemented (<code>v0.8.2</code> + Post-<code>v0.8.2</code> Mode B Preflight Fix)</th></tr></thead>
         <tbody>
           <tr><td><strong>External-User Publishing</strong></td><td>Eliminated hardcoded author identity; dynamic fail-closed lookup in gitignored, edit/shell-denied <code>harness/policy/local-contributor.json</code>; case-folded self-repo denial &amp; <code>--head</code> validation for every adopter.</td></tr>
+          <tr><td><strong>Mode B Live Preflight (<code>check-publish-preflight.py</code>)</strong></td><td>Remediated on <code>main</code>: unified canonical argv parser prevents option-value target/base spoofing (<code>--body "--repo=..."</code>); <code>--live --command</code> probes GitHub on explicit <code>ask</code>-gated rules and fails closed if probing did not run; removed ambient <code>_gh_login()</code> fallback; blocked unbraced <code>$VAR</code>/<code>{}</code>/TAB and missing/<code>*.key</code> <code>--body-file</code>; preserves <code>effect="ask"</code> across <code>--command</code> and <code>--check-repo</code>.</td></tr>
           <tr><td><strong>Root-<code>.git</code> Safety</strong></td><td>Blocked <code>git push</code> outside <code>worktrees/&lt;owner&gt;__&lt;repo&gt;/&lt;slug&gt;</code> in <code>harness-kernel</code> and static <code>opencode.jsonc</code>; added <code>GIT_CEILING_DIRECTORIES</code> + fail-closed checks in <code>lab.py git</code>.</td></tr>
           <tr><td><strong>Repo-Name Isolation</strong></td><td>Replaced overbroad <code>*meta-harness*</code> globs with path-bounded Membrane 3 state rules so clones named <code>opencode-meta-harness</code> work seamlessly while <code>~/.local/state/meta-harness/</code> remains hard-denied.</td></tr>
           <tr><td><strong>Safe Egress (<code>safe-fetch.py</code>)</strong></td><td>Refuses <code>--out</code> inside <code>$HOME</code> or dotfiles even when <code>$HOME</code> resides under <code>/tmp/opencode</code> (blocking <code>.gitconfig</code> clobber before any network call).</td></tr>
@@ -245,17 +258,32 @@
   <div class="container">
     <div class="section-head">
       <div>
-        <span class="folio-label">Section 03 · Open Disclosures</span>
-        <h2>Known Non-Blocking P2 Limitations &amp; Responsible Disclosure</h2>
+        <span class="folio-label">Section 04 · Assessment Provenance &amp; Open Disclosures</span>
+        <h2>Review Provenance, Known Limitations &amp; Responsible Disclosure</h2>
       </div>
-      <p>Documented transparently from <code>M2_RELEASE_EVIDENCE.md</code> §4 and independent launch audits.</p>
+      <p>Documented transparently from <code>M2_RELEASE_EVIDENCE.md</code> §4, author-run adversarial review rounds, and our post-release Mode B review.</p>
+    </div>
+
+    <div class="table-wrap" style="margin-bottom:20px;">
+      <table>
+        <thead><tr><th>Assessment Category</th><th>Conducted?</th><th>Scope &amp; Evidence</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Author-run adversarial testing</strong></td><td>Yes (9 rounds)</td><td>Author-directed exploit generation and remediation across <code>v0.8.1</code> M2 freeze and <code>v0.8.2</code> portability pass.</td></tr>
+          <tr><td><strong>Parallel reviewer agents</strong></td><td>Yes</td><td>Parallel <code>adversarial-reviewer</code> and <code>test-auditor</code> agent passes challenging sandbox, plugin, diagnosis, and Mode B paths.</td></tr>
+          <tr><td><strong>Live empirical exploit verification</strong></td><td>Yes</td><td>Isolated <code>/tmp/opencode/</code> reproduction against live OpenCode <code>v2.4.5</code> (and isolated fake-<code>gh</code> Mode B preflight tests).</td></tr>
+          <tr><td><strong>External independent security audit</strong></td><td><strong>No</strong></td><td>No unaffiliated external third-party auditor has audited this repository yet. External scrutiny is welcomed via <a href="#disclosure">Private Vulnerability Reporting</a>.</td></tr>
+        </tbody>
+      </table>
     </div>
 
     <ul>
+      <li><strong>[P1 · Governed <code>HARNESS_v0.8.3</code> security candidates]</strong> (1) POSIX/Bash backslash-newline (<code>&lt;LF&gt;</code>) line continuation splits tokens in frozen <code>HARNESS_v0.8.2</code> <code>.opencode/plugins/harness-kernel/index.ts</code> and <code>.opencode/opencode.jsonc</code> rules/<code>policies</code>, and (2) stdin-piped shells (<code>| bash</code> / <code>| sh</code>) bypass <code>harness-kernel</code>—downgrading hard denies to <code>ask</code> (unsafe under <code>opencode run --auto</code>). Requires a human-authorized <code>HARNESS_v0.8.3</code> governed-payload release to strip/reject <code>&lt;LF&gt;</code> and harden stdin-piped shells in <code>harness-kernel</code> plus targeted <code>shell:*\
+*</code> / <code>shell:*\
+*</code> denies in V2 <code>policies</code>.</li>
+      <li><strong>[P2 · Governed <code>HARNESS_v0.8.3</code> candidates]</strong> <code>harness-kernel/index.ts</code> gaps: <code>assertSafeGitPushArgs</code> contributor/self-repo check (mitigated today by static <code>ask</code>, fail-closed <code>check-publish-preflight.py</code>, and <code>install-worktree-guard.py</code>), requiring <code>--clone=false</code>/<code>--remote=false</code> on <code>gh repo fork</code>, bundled <code>-wF.env</code> on <code>gh pr comment</code>, <code>gh alias set</code>, and <code>-Ximporttime</code>/<code>-Wmodule</code> before <code>python3 -m</code>; plus plugin-unloaded <code>opencode.jsonc</code> pattern gaps (attached <code>git -C</code>/<code>-c</code>, <code>--draft=0</code>, <code>bash -c</code> policy patterns, and <code>*$*</code> trailing denies).</li>
       <li><code>scripts/lab.py:60</code>: unused <code>MEM_ID_RE</code> regex constant (dead code; zero runtime impact).</li>
-      <li><code>.opencode/plugins/harness-kernel/index.ts</code>: minor flag-scan edge case when <code>-Ximporttime</code> or <code>-Wmodule</code> precedes <code>-m</code> on <code>ask</code>-gated <code>python3</code>.</li>
-      <li><code>scripts/mh_diagnose.py</code>: contrived static dead-code AST duals (e.g., <code>if []:</code>, unconsumed generators) in <code>_python_c_calls_test_runner</code>.</li>
-      <li>See <a href="./roadmap.html#maintenance">Near-Term Maintenance (<code>v0.8.3</code> candidates)</a> and <a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/blob/main/SECURITY.md" rel="noopener">SECURITY.md</a> for full details.</li>
+      <li><code>scripts/mh_diagnose.py</code>: contrived static dead-code AST duals (e.g., <code>if []:</code>, unconsumed generators) in <code>_python_c_calls_test_runner</code> (lines <code>812–870</code>, helper block <code>786–870</code>; note erratum for frozen <code>M2_RELEASE_EVIDENCE.md:77</code>).</li>
+      <li>See <a href="./roadmap.html#maintenance">Near-Term Maintenance &amp; <code>HARNESS_v0.8.3</code> Candidates</a>, <a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/blob/main/docs/PUBLIC_EVIDENCE_AND_CLAIM_LEDGER.md" rel="noopener">PUBLIC_EVIDENCE_AND_CLAIM_LEDGER.md</a>, and <a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/blob/main/SECURITY.md" rel="noopener">SECURITY.md</a> for full details.</li>
     </ul>
 
     <div class="note-rule verified" id="disclosure">

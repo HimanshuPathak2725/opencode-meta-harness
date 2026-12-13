@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "harness_version": "0.8.2",
-  "generated_at": "2026-12-13T07:04:12Z",
+  "generated_at": "2026-12-13T17:24:36Z",
   "source": "scripts/*.py and scripts/*.sh",
   "scripts": [
     {
@@ -69,8 +69,8 @@
     },
     {
       "path": "scripts/check-publish-preflight.py",
-      "sha256": "d4bfa58ce477b9196102d908af94a2d1c0d41f52affb80223b79c1d11b9669b0",
-      "bytes": 11973,
+      "sha256": "8c7819efa5dd1b0d155ffdc472f10d9ffaa05477703f6192477ff5b483cc6f26",
+      "bytes": 11128,
       "executable": true,
       "entrypoint": true
     },
@@ -139,8 +139,8 @@
     },
     {
       "path": "scripts/install-worktree-guard.py",
-      "sha256": "fcc86149e5b2e2fdc0e630adc534acfce06327ba8df75d7f1462781df90a0320",
-      "bytes": 9192,
+      "sha256": "4b5f8390c413d824999ec7c8426193091f06f905954381bcc9a7817bcfe036d6",
+      "bytes": 9437,
       "executable": true,
       "entrypoint": true
     },
@@ -195,15 +195,15 @@
     },
     {
       "path": "scripts/permission_policy.py",
-      "sha256": "5413ba3a4636f62233b807a9105b7a533bc40a03b1521aa7b9fa9baca63d217f",
-      "bytes": 113517,
+      "sha256": "4e68cf1b4bd06eb171e8a6826138f2d299cc9845796ace227d4e9838cc7a52c9",
+      "bytes": 119654,
       "executable": false,
       "entrypoint": false
     },
     {
       "path": "scripts/publish_capabilities.py",
-      "sha256": "2a8490fd872f83d0fb8029ee67cd48e6dbcd6e87206b1beffac5b70c651fbe96",
-      "bytes": 82483,
+      "sha256": "0e7fc2f4d6d39e90d15056f47bef1b067dfcd686318a76ecf45880f1d8af27be",
+      "bytes": 84511,
       "executable": false,
       "entrypoint": false
     },

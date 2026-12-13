@@ -1426,11 +1426,128 @@ _GITHUB_URL_RE = re.compile(
     r"([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+?)(?:\.git)?/?$"
 )
 _FEATURE_BRANCH_RE = re.compile(r"^(?:fix|feat|oss)/[A-Za-z0-9._/-]+$")
-_SHELL_METACHAR_TOKENS = (";", "|", "&", "`", "$(", ">", "<", "\n", "\r", "\x00")
+_SHELL_METACHAR_TOKENS = (";", "|", "&", "`", "$(", "$", "{", "}", ">", "<", "\t", "\n", "\r", "\x00")
 
 
 _BASE_BRANCH_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._/-]*$")
 _REPO_SLUG_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
+
+
+def has_shell_metachars(command: str) -> bool:
+    """Return True if command contains shell control/operator/expansion metacharacters."""
+    return any(token in command for token in _SHELL_METACHAR_TOKENS)
+
+
+def matches_explicit_publish_rule(rules: list[dict], command: str) -> bool:
+    """Return True only when command matches an explicit repository-agnostic
+    publishing shell rule (never bare wildcard `* -> ask`)."""
+    return any(
+        isinstance(r, dict)
+        and r.get("action") == "shell"
+        and r.get("effect") in {"allow", "ask"}
+        and isinstance(r.get("resource"), str)
+        and r["resource"].startswith(("gh repo fork ", "git -C ", "gh pr create ", "gh pr edit "))
+        and runtime_resource_matches(r["resource"], command)
+        for r in rules
+    )
+
+
+def extract_publish_command_target(
+    command: str,
+    workspace_root: Path,
+    worktree: Path | None = None,
+) -> tuple[str | None, str | None, str | None, Path | None]:
+    """Canonical argv-aware extraction of (upstream_repo, base_branch, pr_number, target_worktree).
+
+    Strictly skips option values for value-taking flags so option payloads such as
+    `--body "--repo=..."` or `--title "--base=..."` can never spoof or suppress live probing.
+    """
+    if not isinstance(command, str) or not command.strip() or has_shell_metachars(command):
+        return None, None, None, worktree
+    try:
+        toks = shlex.split(command)
+    except ValueError:
+        return None, None, None, worktree
+    if not toks:
+        return None, None, None, worktree
+
+    ws_root = workspace_root.resolve()
+
+    if toks[0] == "git":
+        wt = worktree
+        if len(toks) >= 3 and toks[1] == "-C":
+            raw_c = Path(toks[2])
+            wt = raw_c if raw_c.is_absolute() else ws_root / raw_c
+        elif len(toks) >= 2 and toks[1].startswith("-C") and len(toks[1]) > 2:
+            raw_c = Path(toks[1][2:])
+            wt = raw_c if raw_c.is_absolute() else ws_root / raw_c
+        if wt is not None and wt.is_dir() and not wt.is_symlink():
+            try:
+                rel = wt.resolve().relative_to((ws_root / "worktrees").resolve())
+                if len(rel.parts) == 2 and "__" in rel.parts[0]:
+                    owner, repo = rel.parts[0].split("__", 1)
+                    if owner and repo:
+                        return f"{owner}/{repo}", None, None, wt
+            except ValueError:
+                pass
+        return None, None, None, wt
+
+    if toks[:3] == ["gh", "repo", "fork"] and len(toks) == 5:
+        if toks[4] in {"--remote=false", "--clone=false"} and not toks[3].startswith("-"):
+            return toks[3], None, None, worktree
+        return None, None, None, worktree
+
+    if toks[:3] == ["gh", "pr", "create"]:
+        args = toks[3:]
+        repo_val: str | None = None
+        base_val: str | None = None
+        seen_single: set[str] = set()
+        i = 0
+        while i < len(args):
+            flag = args[i]
+            if flag == "--draft":
+                i += 1
+            elif flag in {"--repo", "--base", "--head", "--title", "--body", "--body-file"}:
+                if i + 1 >= len(args):
+                    return None, None, None, worktree
+                if flag in {"--repo", "--base", "--head"}:
+                    if flag in seen_single:
+                        return None, None, None, worktree
+                    seen_single.add(flag)
+                val = args[i + 1]
+                if flag == "--repo":
+                    repo_val = val
+                elif flag == "--base":
+                    base_val = val
+                i += 2
+            else:
+                return None, None, None, worktree
+        return repo_val, base_val, None, worktree
+
+    if toks[:3] == ["gh", "pr", "edit"] and len(toks) >= 7:
+        if not toks[3].isdigit() or int(toks[3]) <= 0:
+            return None, None, None, worktree
+        pr_num = toks[3]
+        args = toks[4:]
+        repo_val = None
+        seen_repo = False
+        i = 0
+        while i < len(args):
+            flag = args[i]
+            if flag in {"--repo", "--title", "--body", "--body-file"}:
+                if i + 1 >= len(args):
+                    return None, None, None, worktree
+                if flag == "--repo":
+                    if seen_repo:
+                        return None, None, None, worktree
+                    repo_val = args[i + 1]
+                    seen_repo = True
+                i += 2
+            else:
+                return None, None, None, worktree
+        return repo_val, None, pr_num, worktree
+
+    return None, None, None, worktree
 
 
 @dataclass(frozen=True)
@@ -1518,11 +1635,15 @@ def _safe_body_file(raw_path: str, workspace_root: Path, repo_key: str) -> Path 
     resolved = candidate.resolve(strict=False)
     if allowed_parent not in resolved.parents:
         return None
+    if not resolved.is_file() or resolved.is_symlink():
+        return None
     name_lower = resolved.name.lower()
     if (
         name_lower.startswith(".env")
         or "secret" in name_lower
         or "credential" in name_lower
+        or name_lower in {"id_rsa", "id_ed25519", "id_rsa.pub", "id_ed25519.pub"}
+        or name_lower.endswith((".key", ".pem", ".p12", ".pfx"))
     ):
         return None
     return resolved
@@ -1562,6 +1683,7 @@ def evaluate_contribution_command(
     contribution_dir: Path | None = None,
     check_worktree_hygiene: bool = True,
     require_active_contribution: bool | None = None,
+    require_live_platform: bool = False,
 ) -> PublishDecision:
     """Evaluate OpenCode V2 shell permissions, hard policies, standing capability
     policy, dynamic platform permissions, and project contribution requirements."""
@@ -1601,15 +1723,7 @@ def evaluate_contribution_command(
 
     runtime_eff = effective_runtime_effect(rules, "shell", command)
     # Match against explicit repository-agnostic publishing rules (never bare wildcard `* -> ask`).
-    explicit_pub_match = any(
-        isinstance(r, dict)
-        and r.get("action") == "shell"
-        and r.get("effect") in {"allow", "ask"}
-        and isinstance(r.get("resource"), str)
-        and r["resource"].startswith(("gh repo fork ", "git -C ", "gh pr create ", "gh pr edit "))
-        and runtime_resource_matches(r["resource"], command)
-        for r in rules
-    )
+    explicit_pub_match = matches_explicit_publish_rule(rules, command)
     if runtime_eff not in {"allow", "ask"} or not explicit_pub_match:
         return PublishDecision(
             False,
@@ -1652,11 +1766,10 @@ def evaluate_contribution_command(
     )
     active_repos = active_contribution_repos(ws_root)
     active_lower = {r.lower(): r for r in active_repos}
-    effective_fork_owner = (
-        fork_owner.strip()
-        if isinstance(fork_owner, str) and fork_owner.strip()
-        else publish_capabilities.default_fork_owner(ws_root)
-    )
+    if fork_owner is not None:
+        effective_fork_owner = publish_capabilities.normalize_valid_fork_owner(fork_owner)
+    else:
+        effective_fork_owner = publish_capabilities.default_fork_owner(ws_root)
 
     def _run_dynamic_checks(
         upstream_slug: str,
@@ -1703,6 +1816,24 @@ def evaluate_contribution_command(
 
         advisories: list[str] = []
         plat_checks: list[dict[str, Any]] = []
+        if require_live_platform and platform is None:
+            return (
+                PublishDecision(
+                    False,
+                    "deny",
+                    "platform_permissions",
+                    f"live GitHub platform probe did not complete for {upstream_slug!r} (fail-closed)",
+                    category=publish_capabilities.CATEGORY_EXTERNAL_PLATFORM,
+                    code="PLATFORM_PROBE_REQUIRED",
+                    remediation="Ensure command arguments and GitHub connectivity allow live platform verification, or pass --offline explicitly for static-only checks.",
+                    repository=upstream_slug,
+                    operation=operation,
+                    project_requirements=reqs,
+                ),
+                (),
+                reqs,
+                (),
+            )
         if platform is not None:
             plat_res = publish_capabilities.classify_platform_eligibility(
                 cap_policy,
@@ -1914,11 +2045,11 @@ def evaluate_contribution_command(
             return PublishDecision(
                 False,
                 "deny",
-                "platform_permissions",
-                "missing authenticated fork owner",
-                category=publish_capabilities.CATEGORY_EXTERNAL_PLATFORM,
-                code="PLATFORM_AUTH_UNAUTHENTICATED",
-                remediation="Authenticate with `gh auth login` or pass --fork-owner.",
+                "capability_policy",
+                "contributor_fork_owner is not configured (fail-closed)",
+                category=publish_capabilities.CATEGORY_LOCAL_PREREQUISITE,
+                code="LOCAL_CONTRIBUTOR_UNCONFIGURED",
+                remediation="Run `python3 scripts/bootstrap-workspace.py --github-user <handle>` to configure harness/policy/local-contributor.json.",
                 repository=upstream_slug,
                 operation="fork_branch_push",
             )
@@ -2025,7 +2156,7 @@ def evaluate_contribution_command(
                 )
         return PublishDecision(
             True,
-            "allow",
+            runtime_eff,
             "verified",
             f"authorized feature-branch push to {f_owner}/{f_repo}:{branch}",
             category=publish_capabilities.CATEGORY_AUTHORIZED,
@@ -2110,7 +2241,7 @@ def evaluate_contribution_command(
             return blocked
         return PublishDecision(
             True,
-            "allow",
+            runtime_eff,
             "verified",
             f"authorized fork creation for {canonical_repo}",
             category=publish_capabilities.CATEGORY_AUTHORIZED,
@@ -2246,7 +2377,19 @@ def evaluate_contribution_command(
                 operation="draft_pr_create",
             )
         h_owner, h_branch = head_val.split(":", 1)
-        if not effective_fork_owner or h_owner.lower() != effective_fork_owner.lower():
+        if not effective_fork_owner:
+            return PublishDecision(
+                False,
+                "deny",
+                "capability_policy",
+                "contributor_fork_owner is not configured (fail-closed)",
+                category=publish_capabilities.CATEGORY_LOCAL_PREREQUISITE,
+                code="LOCAL_CONTRIBUTOR_UNCONFIGURED",
+                remediation="Run `python3 scripts/bootstrap-workspace.py --github-user <handle>` to configure harness/policy/local-contributor.json.",
+                repository=canonical_repo,
+                operation="draft_pr_create",
+            )
+        if h_owner.lower() != effective_fork_owner.lower():
             return PublishDecision(
                 False,
                 "deny",
@@ -2318,7 +2461,7 @@ def evaluate_contribution_command(
 
         return PublishDecision(
             True,
-            "allow",
+            runtime_eff,
             "verified",
             f"authorized draft PR creation against {canonical_repo}:{base_val}",
             category=publish_capabilities.CATEGORY_AUTHORIZED,
@@ -2562,7 +2705,7 @@ def evaluate_contribution_command(
 
         return PublishDecision(
             True,
-            "allow",
+            runtime_eff,
             "verified",
             f"authorized draft PR #{pr_number} metadata update on {canonical_repo}",
             category=publish_capabilities.CATEGORY_AUTHORIZED,

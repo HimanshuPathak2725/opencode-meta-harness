@@ -10,7 +10,7 @@ flowchart TB
     subgraph J1["Use Locally"]
         USE --> U1["git clone upstream OR\nverified v0.8.2 release tarball + SHA256SUMS"]
         U1 --> U2["Create venv + install cryptography\npython3 -B scripts/bootstrap-workspace.py"]
-        U2 --> U3["bash scripts/verify-workspace.sh\n(353 tests + live bwrap self-tests)"]
+        U2 --> U3["bash scripts/verify-workspace.sh\n(357 tests on main / 353 at v0.8.2 + live bwrap)"]
     end
 
     subgraph J3["8-Step Fork-First Contribution"]

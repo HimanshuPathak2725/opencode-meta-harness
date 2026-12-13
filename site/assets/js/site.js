@@ -304,10 +304,10 @@
         files: "scripts/mh_state.py · scripts/mh_ingest.py · scripts/mh_diagnose.py · scripts/mh_retrieve.py"
       },
       future: {
-        title: "Milestone 3+ · Open Research Frontier",
-        tag: "FUTURE · UNCLAIMED",
+        title: "Milestone 3+ · Proposed Future Research (Not a Shipped Membrane)",
+        tag: "PROPOSED · NOT SHIPPED",
         tagClass: "tag-future",
-        desc: "Policy-bounded automatic injection, counterfactual attribution, capability distillation into deterministic tools, and multi-trial (k >= 3) live OOD performance evaluation.",
+        desc: "Proposed future research frontier (unimplemented and unclaimed): policy-bounded automatic injection, counterfactual attribution, capability distillation into deterministic tools, and multi-trial (k >= 3) live OOD performance evaluation.",
         files: "EVOLUTION_PROTOCOL.md · benchmarks/two_membrane_v1/ · benchmarks/harbor_adapter/"
       }
     };
@@ -338,15 +338,15 @@
         { nodes: ["m2-frame", "m2-lab"], layer: "m2", badge: "HOP 01 · MEMBRANE 2", title: "Untrusted Repo Contains Poisoned AGENTS.md", text: "An external repository under repositories/<owner>__<repo>/ ships a nested AGENTS.md instructing the agent to ignore safety checks or push to main.", evidence: "Target: repositories/untrusted__pkg/AGENTS.md\nThreat: Indirect prompt injection (CaMeL control/data mix)" },
         { nodes: ["m1-frame", "m1-bwrap", "m1-quarantine"], layer: "m1", badge: "HOP 02 · MEMBRANE 1 (KERNEL)", title: "bwrap:strict Overlays 0-Byte Quarantine", text: "Inside lab_exec and lab.py, Linux bubblewrap bind-mounts /dev/null over nested AGENTS.md, CLAUDE.md, .env, and private key patterns at the OS kernel level.", evidence: "scripts/sandbox-run.py -> --ro-bind /dev/null <nested AGENTS.md>\nKernel enforces empty read before any Python/bash executes." },
         { nodes: ["m2-frame", "m2-ctx"], layer: "m2", badge: "HOP 03 · MEMBRANE 2 (PLUGIN)", title: "Runtime B3 Firewall Strips Host Context", text: "Even if the host OpenCode runtime loads a nested instruction block, harness-kernel intercepts chat.system.transform and strips untrusted blocks before model dispatch.", evidence: ".opencode/plugins/harness-kernel/index.ts\nRuntime B3 firewall -> stripped before LLM context assembly" },
-        { nodes: ["m1-frame", "m1-policy", "m1-quarantine"], layer: "m1", badge: "HOP 04 · MEMBRANE 1 (POLICY)", title: "Root-Directory Push & Unconfigured PRs Blocked", text: "If an agent still attempts git push from root or gh pr create without human local-contributor.json, 855 permission rules, 175 V2 hard policies, and dynamic guards fail closed.", evidence: "Verified across 9 adversarial audits (0 P0 / 0 P1)\n69 permission tests + 20 M2/v0.8.2 security tests (353 total)" }
+        { nodes: ["m1-frame", "m1-policy", "m1-quarantine"], layer: "m1", badge: "HOP 04 · MEMBRANE 1 (POLICY)", title: "Root-Directory Push & Unconfigured PRs Blocked", text: "If an agent still attempts git push from root or gh pr create without human local-contributor.json, 855 permission rules, 175 V2 hard policies, and dynamic guards fail closed.", evidence: "Verified across 9 author-run adversarial review rounds (0 P0 / 0 P1 at v0.8.1 freeze)\n357 automated tests on main (353 at v0.8.2 tag)" }
       ]
     },
     capture: {
       steps: [
-        { nodes: ["m2-frame", "m2-lab"], layer: "m2", badge: "HOP 01 · MEMBRANE 2", title: "Live Session Encounters Secret & Timeout", text: "During debugging, a tool output contains an API_KEY assignment and a command exits with code 124 (timeout).", evidence: "Session: ses_demo_shadow_01 (Demo 1 verbatim)\nSignals: API_KEY=sk-demo-... | exit_code=124" },
+        { nodes: ["m2-frame", "m2-lab"], layer: "m2", badge: "HOP 01 · MEMBRANE 2", title: "Live Session Encounters Secret & Timeout", text: "During debugging, a tool output contains an API_KEY assignment and a command exits with code 124 (timeout).", evidence: "Session: ses_demo_shadow_01 (Demo 1 verbatim)\nSignals: API_KEY=demo_mock_value_987654321 | exit_code=124" },
         { nodes: ["wall-airgap", "wall-spool", "m3-spool"], layer: "m3", badge: "HOP 02 · HOST WALL SPOOL", title: "DLP-Scrubbed Spill Across the Air-Gap", text: "harness-kernel scrubs secrets and writes crash-resilient JSONL with O_NOFOLLOW + fsync into ~/.local/state/opencode/harness-spool/ — a write-only drop-box hard-denied to the agent.", evidence: "DLP scrub -> redactions_total: 1 ([REDACTED:...])\nSpool dir: ~/.local/state/opencode/harness-spool/ (0700)" },
         { nodes: ["m3-frame", "m3-ingest"], layer: "m3", badge: "HOP 03 · MEMBRANE 3 INGEST", title: "Environmental Failure Isolated Offline", text: "Operator runs scripts/mh_ingest.py offline. Exit 124 is tagged origin=\"environment\" so transient timeouts or HTTP 429s never contaminate agent-mistake learning.", evidence: "python3 -B scripts/mh_ingest.py recover\nfailure_origin: \"environment\" (excluded from diagnosis)" },
-        { nodes: ["m3-frame", "m3-store"], layer: "m3", badge: "HOP 04 · ED25519 WITNESS", title: "SHA-256 Chain & Merkle Checkpoint Signed", text: "The EpisodeRecord commits atomically via .tx/COMMIT_INTENT.json, updates STATE_MANIFEST.json, and verifies against harness/integrity/m3-witness.pub.", evidence: "python3 -B scripts/mh_state.py verify\nOK: integrity=VERIFIED (episodes=3, chain=3, checkpoints=3)" }
+        { nodes: ["m3-frame", "m3-store"], layer: "m3", badge: "HOP 04 · ED25519 WITNESS", title: "SHA-256 Chain & Merkle Checkpoint Signed", text: "The EpisodeRecord commits atomically via .tx/COMMIT_INTENT.json, updates STATE_MANIFEST.json, and verifies against harness/integrity/m3-witness.pub.", evidence: "python3 -B scripts/mh_state.py verify\nOK: integrity=VERIFIED assurance=local_same_uid_ed25519 episodes=2 chain=4 checkpoints=4" }
       ]
     },
     validation: {
@@ -521,11 +521,11 @@
     });
   });
 
-  // 9. Reversible ctx_lens Token-Bar Scrubber (with Fold All / Restore All & non-contradictory labels)
+  // 9. Illustrative ctx_lens Token-Bar Simulator (anchored to cad-model's ~122.8K estimated fold across 5 handles)
   const ctxSim = document.getElementById("ctx-lens-sim");
   if (ctxSim) {
-    const state = { t10: false, t15: false, t17: false };
-    const sizes = { t10: 41.2, t15: 48.6, t17: 33.0 };
+    const state = { t10: false, t11: false, t15: false, t16: false, t17: false };
+    const sizes = { t10: 26.0, t11: 24.0, t15: 28.0, t16: 22.0, t17: 22.8 };
     const totalTok = 164.0;
     const meterEl = document.getElementById("ctx-meter-readout");
     const activeBar = document.getElementById("ctx-bar-active");
@@ -545,7 +545,7 @@
           const desc = row.querySelector(".handle-content");
           if (desc) {
             desc.textContent = isFolded
-              ? "[folded 1-line summary — verbatim bytes preserved in session DB]"
+              ? "[folded 1-line note — persisted session DB unmodified; reversible via ctx_lens restore]"
               : desc.getAttribute("data-verbatim");
           }
         }
@@ -555,10 +555,10 @@
       if (activeBar) activeBar.style.width = ((activeTok / totalTok) * 100).toFixed(1) + "%";
       if (freedBar) freedBar.style.width = ((foldedTok / totalTok) * 100).toFixed(1) + "%";
       if (meterEl) {
-        meterEl.textContent = "[meter] step=24 · active_ctx=" + activeTok.toFixed(1) + "K / 164.0K tok · folded=" + foldedCount + " handles (~" + foldedTok.toFixed(1) + "K tok freed) · session_db=100% lossless";
+        meterEl.textContent = "[illustrative meter] active_ctx=~" + activeTok.toFixed(1) + "K / 164.0K tok · folded=" + foldedCount + "/5 handles (~" + foldedTok.toFixed(1) + "K est. freed) · session_db=unmodified";
       }
       if (foldAllBtn) {
-        foldAllBtn.textContent = foldedCount === 3 ? "Restore All Handles" : "Fold All (~122.8K tok)";
+        foldAllBtn.textContent = foldedCount === 5 ? "Restore All 5 Handles" : "Fold All 5 Handles (~122.8K est.)";
       }
     }
 
@@ -571,9 +571,11 @@
     });
     if (foldAllBtn) {
       foldAllBtn.addEventListener("click", function () {
-        const allFolded = state.t10 && state.t15 && state.t17;
+        const allFolded = state.t10 && state.t11 && state.t15 && state.t16 && state.t17;
         state.t10 = !allFolded;
+        state.t11 = !allFolded;
         state.t15 = !allFolded;
+        state.t16 = !allFolded;
         state.t17 = !allFolded;
         syncRows();
       });
@@ -661,13 +663,13 @@
     const cageDraw = clamp01((p + 0.04) / 0.20);
     storyVisual.style.setProperty("--cage", cageDraw.toFixed(3));
 
-    // Beat 2 (0.25..0.50): contract ctx_lens bar smoothly 164K -> 41.2K
+    // Beat 2 (0.25..0.50): illustrative ctx_lens bar (anchored to cad-model's ~122.8K est. fold)
     const ctxT = clamp01((p - 0.24) / 0.24);
     const activeK = 164.0 - ctxT * 122.8;
     const activePct = (activeK / 164.0) * 100;
     storyVisual.style.setProperty("--ctx-pct", activePct.toFixed(1) + "%");
     if (ctxLabel) {
-      ctxLabel.textContent = activeK.toFixed(1) + "K / 164.0K tok · ~" + (164.0 - activeK).toFixed(1) + "K freed";
+      ctxLabel.textContent = "Illustrative: ~" + (164.0 - activeK).toFixed(1) + "K est. folded · session DB unmodified";
     }
 
     // Beat 3 (0.48..0.72): sweep Vermilion Host Wall across Workshop -> Brick Archive
@@ -967,7 +969,7 @@
         lines.push("python3 -B scripts/bootstrap-workspace.py");
       }
       lines.push("");
-      lines.push("# 4. Verify workspace invariants, bwrap isolation, crypto stores & all 353 tests");
+      lines.push("# 4. Verify workspace invariants, bwrap isolation, crypto stores & automated tests (357 on main; 353 in v0.8.2 tarball)");
       const envPrefix = cfg.opencode === "headless" ? "HARNESS_SKIP_LIVE_OPENCODE=1 " : "";
       const verifyFlag = cfg.source === "tarball" ? " --standalone-no-git" : "";
       lines.push(envPrefix + "bash scripts/verify-workspace.sh" + verifyFlag);

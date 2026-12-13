@@ -17,14 +17,18 @@ can accumulate trustworthy experience across independent sessions and turn
 validated knowledge into reusable capabilities without prompt bloat or memory
 poisoning.
 
-> **Epistemic honesty (`HARNESS_v0.8.2`):** Practical autonomous engineering
-> (**Membranes 1 & 2**) plus **Milestone 1 (`HARNESS_v0.8.0`)** experience
-> capture and **Milestone 2 (`HARNESS_v0.8.1`)** offline anti-contaminated
-> diagnosis and read-only retrieval (**Membrane 3**) are implemented and
-> independently verified (`353` automated tests, `9` adversarial audit rounds).
-> **Statistically demonstrated, generalizable improvement in future agent
-> performance from applying accumulated knowledge live remains an open
-> Milestone 3+ research objective — never claimed complete today.**
+> **Epistemic honesty (`HARNESS_v0.8.2` + post-`v0.8.2` Mode B & evidence pass):**
+> Practical autonomous engineering (**Membranes 1 & 2**) plus **Milestone 1
+> (`HARNESS_v0.8.0`)** experience capture and **Milestone 2 (`HARNESS_v0.8.1`)**
+> offline anti-contaminated diagnosis and read-only retrieval (**Membrane 3**)
+> are implemented and verified (`357` automated tests on `main` / `353` at
+> `v0.8.2` tag / `350` at `v0.8.1` M2 freeze, plus **nine author-run adversarial
+> review rounds** incorporating parallel reviewer agents, regression testing,
+> and live OpenCode `v2.4.5` exploit verification — no unaffiliated external
+> third-party security audit has been conducted yet). **Statistically
+> demonstrated, generalizable improvement in future agent performance from
+> applying accumulated knowledge live remains an open Milestone 3+ research
+> objective — never claimed complete today.**
 >
 > *Naming note:* Cryptographic identifiers such as `m3-witness.pub` and
 > `meta-harness/m3-state/v1` denote **Membrane 3** (the implemented Trusted
@@ -66,9 +70,11 @@ mechanisms**.
    Capture DLP-scrubbed turn spools into an agent-unreachable Ed25519-pinned
    **Trusted Learning Store** (`~/.local/state/meta-harness/`), diagnose
    episodes offline with strict anti-contamination, validate `KnowledgeUnit`s
-   with applicability scopes and negation-aware anti-conditions, and benchmark
-   harness changes at `$0` (`benchmarks/two_membrane_v1/`) or on Docker via
-   Harbor (`benchmarks/harbor_adapter/`).
+   with applicability scopes and negation-aware anti-conditions, reproduce the
+   offline M1/M2 CLI demos and suite integrity validation at `$0`, and run
+   paired LLM evaluations on `benchmarks/two_membrane_v1/` (zero Docker;
+   provider API token costs apply) or on Docker via Harbor
+   (`benchmarks/harbor_adapter/`).
 
 ---
 
@@ -143,7 +149,7 @@ python3 -B scripts/bootstrap-workspace.py
 # Optional — only if opening draft PRs on external GitHub repositories:
 # python3 -B scripts/bootstrap-workspace.py --github-user <your-github-handle>
 
-# 5. Verify workspace, bwrap isolation, cryptographic integrity, and all 353 tests
+# 5. Verify workspace, bwrap isolation, cryptographic integrity, and all automated tests (357 on main; 353 in v0.8.2 tarball)
 bash scripts/verify-workspace.sh
 # Headless CI / without OpenCode V2 installed yet:
 # HARNESS_SKIP_LIVE_OPENCODE=1 bash scripts/verify-workspace.sh
@@ -168,8 +174,9 @@ policies apply):
 - **Mode B (`/oss-start`, `/oss-review`, `/oss-status`):** Clone upstream into
   `repositories/<owner>__<repo>`, scaffold `contributions/active/` via
   `scripts/new-contribution.sh`, isolate changes in `worktrees/`, install the
-  v2 `pre-push` hook (`scripts/install-worktree-guard.py`), run independent
-  `adversarial-reviewer` + `test-auditor` counterexamples, and confirm (`ask`)
+  v2 `pre-push` hook (`scripts/install-worktree-guard.py`), run parallel
+  `adversarial-reviewer` + `test-auditor` counterexample agents, verify live
+  preflight via `scripts/check-publish-preflight.py`, and confirm (`ask`)
   draft-only PR publishing guarded fail-closed by `local-contributor.json`.
 
 ### 2. Milestones 1 & 2 Offline Experience Pipeline (Mode C — Operator CLI)
@@ -195,36 +202,62 @@ python3 -B scripts/mh_state.py verify          # Verify SHA-256 chain, manifest 
 
 ---
 
-## Research Foundations & Empirical Evidence (`v0.7.x`, Membranes 1 & 2 Only)
+## Research Foundations & Historical Empirical Pilot Evidence (`v0.7.x`, Membranes 1 & 2 Only)
 
-Grounded in 21 audited 2024–2026 papers ([RESEARCH_BASIS.md](RESEARCH_BASIS.md))
-and paired with the `$0` zero-Docker `two_membrane_v1` benchmark (`20` tasks,
-`139` SHA-256-pinned files) and Harbor v0.28+ Docker adapter:
+Grounded in **21 verified research references** (29 canonical arXiv/DOI papers,
+`2025–2026`, verified on [`site/research.html`](site/research.html) and in
+[docs/PUBLIC_EVIDENCE_AND_CLAIM_LEDGER.md](docs/PUBLIC_EVIDENCE_AND_CLAIM_LEDGER.md),
+extending frozen `HARNESS_v0.8.2` [RESEARCH_BASIS.md](RESEARCH_BASIS.md)) and
+paired with the zero-Docker `two_membrane_v1` benchmark (`20` tasks, `139`
+SHA-256-pinned files) and Harbor v0.28+ Docker adapter:
 
-> **Mandatory caveats ([EVALUATION_REPORT.md](harness/releases/v0.7.0/EVALUATION_REPORT.md)):**
-> All `v0.7.x` runs compared frozen `HARNESS_v0.5.0` vs. `HARNESS_v0.6.0`
-> (Membranes 1 & 2 only, `k = 1`, `--sandbox verifier-only`). Run 1's
-> `+10.0 pp` pass delta has exact McNemar `p = 0.5000` (95% CI
-> `[+0.0 pp, +25.0 pp]`, 3 suite bugs fixed post-Run 1). Terminal-Bench 3.0 is
-> a single-arm `n = 5` pilot. **No live Milestone 3+ cross-session learning
-> benchmark has been run yet.**
+> **Mandatory methodological, cost & mechanism disclosures ([EVALUATION_REPORT.md](harness/releases/v0.7.0/EVALUATION_REPORT.md)):**
+> - **Historical Membranes 1–2 pilot only:** All `v0.7.x` paired trials compared
+>   frozen `HARNESS_v0.5.0` vs. `HARNESS_v0.6.0` (Membranes 1 & 2 engineering
+>   evaluation — **not** proof of M2, `v0.8.2`, or generalizable self-improvement).
+> - **Controls & limits:** `k = 1` trial per arm and `--sandbox verifier-only`
+>   (hidden verifiers ran in `bwrap:strict`; outer agent used host credentials
+>   with `0` provenance violations). Run 1's `+10.0 pp` pass delta has exact
+>   McNemar `p = 0.5000` (95% CI `[+0.0 pp, +25.0 pp]`, 3 suite bugs fixed
+>   post-Run 1).
+> - **`ctx_lens` non-attribution:** `ctx_lens_calls = 0` in **both** paired
+>   `two_membrane_v1` runs — zero paired cost/token reductions are attributable
+>   to `ctx_lens` folding. `ctx_lens` is a unit-tested, live-demonstrated
+>   non-destructive folding mechanism (`cad-model`: 5 handles folded for
+>   `~122.8K` heuristic tokens freed, 1 handle `t15` restored; exact total
+>   context sizes are not recorded in `EVALUATION_REPORT.md` and raw Harbor
+>   traces remain archived privately).
+> - **Offline vs. paid evaluation costs:** Offline M1/M2 CLI demos
+>   (`reproduce-demos.sh`) and `run-benchmark.py validate-suite` cost **`$0`**.
+>   Running the historical paid LLM evaluations cost **`$4.2082` (`~$4.21`)**
+>   combined across `two_membrane_v1` (`$2.0926` Run 1 + `$2.1156` Run 2) and
+>   **`$5.0710`** for the 5-task Terminal-Bench 3.0 Harbor pilot.
+> - **No live Milestone 3+ benchmark has been run yet.**
 
-| Suite · Model & Tier | Scope | Baseline (`v0.5.0`) | Two-Membrane (`v0.6.0`) | Verified Highlights & Caveats |
+| Historical Suite · Model & Tier | Scope, Controls & Paid API Cost | Baseline (`v0.5.0`) | Two-Membrane (`v0.6.0`) | Verified Highlights & Limitations |
 |---|---|---:|---:|---|
-| **`two_membrane_v1`** · `google/gemini-3.8-flash#low` (`scaffolded`) | 20 tasks (40 trials, `k = 1`, `verifier-only`) | `15/20 (75.0%)` · `$1.13` (`$1.1279`) · `1` timeout | **`17/20 (85.0%)`** · **`$0.96`** (`$0.9647`) · **`0` timeouts** | `+10.0 pp` (`McNemar p = 0.50`, 95% CI `[+0.0, +25.0 pp]`); **`-14.5%` cost** (`0.855×`), `0.94×` tokens, `0.84×` wall time |
-| **`two_membrane_v1`** · `google/gemini-4-hydrogen#high` (`frontier`) | 8 tasks (16 trials, `k = 1`, `verifier-only`) | `8/8 (100%)` · `$1.16` (`$1.1565`) | **`8/8 (100%)`** · **`$0.96`** (`$0.9591`) | **`-17.1%` cost** (`0.829×`), **`-19.0%` tokens** (`0.81×`), **`8/8` wins** (`p = 0.0078`); `ctx_lens_calls = 0` (`lab_exec` filtered proactively) |
-| **Terminal-Bench 3.0** (`harbor` Docker) · `google/gemini-4-hydrogen#high` | 5 tasks (single-arm pilot, `n = 5`) | — | **`3/4 (75.0%)`** executed (`3/5` incl. 2-CPU skip; `$5.07`) | Zero `/app` clobber (`XDG_CONFIG_HOME` staging); autonomous `ctx_lens` fold (**`~122.8K` tok freed**) + verbatim restore on `cad-model` |
+| **`two_membrane_v1`** · `google/gemini-3.8-flash#low` (`scaffolded`) | 20 tasks (40 trials, `k = 1`, `verifier-only`) · **`$2.0926`** | `15/20 (75.0%)` · `$1.1279` · `1` timeout | **`17/20 (85.0%)`** · **`$0.9647`** · **`0` timeouts** | `+10.0 pp` (`McNemar p = 0.5000`, 95% CI `[+0.0, +25.0 pp]`); **`-14.5%` cost** (`0.855×`), `0.94×` tokens, `0.84×` wall time; `ctx_lens_calls = 0`; 3 suite bugs fixed post-Run 1 |
+| **`two_membrane_v1`** · `google/gemini-4-hydrogen#high` (`frontier`) | 8 tasks (16 trials, `k = 1`, `verifier-only`) · **`$2.1156`** *(combined `$4.2082`)* | `8/8 (100%)` · `$1.1565` | **`8/8 (100%)`** · **`$0.9591`** | Pass parity (`8/8` both arms; McNemar pass/fail `p = n/a`); **`-17.1%` cost** (`0.829×`), **`-19.0%` tokens** (`0.81×`), **`8/8` paired cost & token wins** (exact two-sided sign test `p = 0.0078`); `ctx_lens_calls = 0` (`lab_exec` filtering + frontier distillation) |
+| **Terminal-Bench 3.0** (`harbor` Docker) · `google/gemini-4-hydrogen#high` | 5 scheduled tasks (single-arm pilot, `n = 5`) · **`$5.0710`** | — | **`3/5 (60.0%)` scheduled** (`3/4` executed; `3/3` non-filtered; `$5.0710`) | Primary result: **`3/5`** (never advertised as 100%): `1` upstream Gemini false-positive `provider.content-filter` error (`ico-path-patch`, `$0.1080`) + `1` 2-vCPU runner infra skip (`memcached-backdoor`, `$0.00`). On `cad-model`, `ctx_lens` folded 5 handles (`~122.8K` heuristic tok freed) and restored `1` handle (`t15`). |
 
 ---
 
-## Implemented vs. Future Capability Summary
+## Version-Specific Verification Ledger & Capability Distinction
 
-| Capability | Shipped & Verified (`v0.8.2` · Milestones 1 & 2) | Open Research Frontier (Milestone 3+ — Not Claimed) |
+| Metric | M2 / `HARNESS_v0.8.1` *(Private R&D Archive)* | Public Release / `HARNESS_v0.8.2` *(Tag `v0.8.2`)* | Current `main` *(Post-`v0.8.2` Mode B & Evidence Pass)* |
+|---|---:|---:|---:|
+| **Automated tests (16 modules)** | `350` *(18 in `test_meta_harness_m2_v08.py`; see M2 errata)* | `353` *(20 in `test_meta_harness_m2_v08.py`)* | `357` *(+4 Mode B live preflight, identity & spoof-resistance tests)* |
+| **Permission rules (`opencode.jsonc`)** | `859` *(+ 164 V2 policies)* | `855` *(+ 175 V2 policies)* | `855` *(+ 175 V2 policies; 0 drift vs `HARNESS_v0.8.2`)* |
+| **Immutable baselines** | `16` (`HARNESS_v0.1.0`–`v0.8.1`) | `17` cumulative (`1` portable `HARNESS_v0.8.2` in public repo) | `17` cumulative (`1` portable `HARNESS_v0.8.2` in public repo) |
+| **Integrity-verified scripts** | `41` | `42` | `42` *(re-hashed after Mode B preflight fix)* |
+
+### Three Shipped Membranes vs. One Open Research Frontier
+
+| Evidentiary Tier | Shipped / Verified / Demonstrated Today (`v0.8.2` + `main`) | Proposed Future Research (Milestone 3+ — Not a Shipped Membrane, Not Claimed) |
 |---|---|---|
-| **Kernel Isolation & Guarded Engineering** | `bwrap:strict` `lab_exec`, sanitized `lab.py git`, B3 firewall, fail-closed dynamic `local-contributor.json`, `353` tests | Multi-trial (`k >= 3`) full-`bwrap` cross-model benchmarks |
-| **Experience Capture (Milestone 1)** | DLP-scrubbed capture spool + idempotent `EpisodeRecord` ingestion with env-failure separation | Separate-UID signing daemon & remote C2SP cosigning |
-| **Diagnosis & Validation (Milestone 2)** | Offline `mh_diagnose.py`, `>= 2` independent root-session corroboration, injection quarantine, Ed25519 store | Counterfactual attribution & capability distillation into tools/skills |
-| **Cross-Session Knowledge Application** | On-demand, read-only, negation-aware `mh_retrieve --m2-safe` (`<= 3000c` advisory hints) | Policy-bounded auto-injection, strategy bandits, proven OOD task lift |
+| **Membrane 1 · Implemented & Verified** | `bwrap:strict`, sanitized `lab.py git`, Runtime B3 firewall, `855` perms / `175` V2 policies, fail-closed `local-contributor.json` & remediated Mode B preflight (`357` tests; 9 author-run adversarial review rounds) | Separate-UID signing daemon, remote C2SP cosigning, unaffiliated external security audit |
+| **Membrane 2 · Implemented & Demonstrated** | `lab_exec` (exercised in historical `v0.7.x` pilot); `ctx_lens` non-destructive folding & `>24 KiB` spillover (unit-tested & live-demonstrated on `cad-model`, **not** benchmark-attributed) | Multi-trial (`k >= 3`) full-`bwrap` cross-model benchmarks isolating `ctx_lens` on long-horizon tasks |
+| **Membrane 3 · Implemented & Offline-Verified (M1+M2)** | DLP capture spool, idempotent `mh_ingest.py`, offline anti-contaminated `mh_diagnose.py` (`>= 2` independent roots), Ed25519 store, read-only `mh_retrieve --m2-safe` | Policy-bounded auto-injection, counterfactual attribution, capability distillation, proven live OOD task lift |
 
 ---
 
@@ -238,14 +271,14 @@ Use the project freely without starring or forking; Star optionally on GitHub; c
 
 ## Roadmap, Limitations & Documentation Index
 
-- **Shipped:** Milestone 1 (`v0.8.0`), Milestone 2 (`v0.8.1`), Portable Public Release (`v0.8.2`, built atop untouched `HARNESS_v0.8.1`).
-- **Near-term maintenance (`v0.8.3` candidates):** Fix `check-publish-preflight.py:280` `--live --command` `ask` gate, auto-discover `latest_snapshot` in `create-snapshot.py`, update `FRONTIER_DISTILLED_SYSTEM` wording in `index.ts:119`, separate `--require-eval-vault` from `--strict` in `verify-workspace.sh`, and resolve the 3 non-blocking P2 items in `M2_RELEASE_EVIDENCE.md` §4.
+- **Shipped:** Milestone 1 (`v0.8.0`), Milestone 2 (`v0.8.1`), Portable Public Release (`v0.8.2`, built atop untouched `HARNESS_v0.8.1`), plus post-`v0.8.2` Mode B live preflight remediation & public evidence alignment on `main` (`357` tests, `0` drift vs. `HARNESS_v0.8.2`).
+- **Governed `HARNESS_v0.8.3` security & maintenance release candidates (require human-authorized successor snapshot):** **[P1]** strip/reject POSIX/Bash `\<LF>` line continuations and harden stdin-piped shell (`| bash`) in `.opencode/plugins/harness-kernel/index.ts` + targeted `shell:*\\\n*` / `shell:*\\\r\n*` denies in `.opencode/opencode.jsonc` V2 `policies` (do not run `opencode run --auto` against untrusted repos until fixed); **[P2]** add `loadConfiguredForkOwner` + self-repo check to `assertSafeGitPushArgs`, require `--clone=false`/`--remote=false` on `gh repo fork`, close bundled `-wF.env` / `gh alias set` / attached `git -C`/`-c` / `--draft=0` / `*$*` / `FRONTIER_DISTILLED_SYSTEM` / `python3 -m` items; sync governed `RESEARCH_BASIS.md` & `harness/README.md` errata; auto-discover `latest_snapshot` in `create-snapshot.py`; separate `--require-eval-vault` from `--strict` in `verify-workspace.sh`.
 - **Open Research (Milestone 3+):** Controlled live knowledge application, counterfactual attribution, capability distillation, multi-trial cross-session benchmarks, and separate-UID / remote C2SP trust anchors.
 
 ### Core Documentation & Preserved Evidence
 - [AGENTS.md](AGENTS.md) · [ARCHITECTURE.md](ARCHITECTURE.md) · [WORKFLOW.md](WORKFLOW.md) · [AGENT_ROUTING.md](AGENT_ROUTING.md) · [EVOLUTION_PROTOCOL.md](EVOLUTION_PROTOCOL.md) · [RESEARCH_BASIS.md](RESEARCH_BASIS.md)
 - [SECURITY.md](SECURITY.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [CHANGELOG.md](CHANGELOG.md) · [CITATION.cff](CITATION.cff)
-- [PUBLIC_RELEASE_EVIDENCE.md](harness/releases/v0.8.2/PUBLIC_RELEASE_EVIDENCE.md) · [M2_RELEASE_EVIDENCE.md](harness/releases/v0.8.1/M2_RELEASE_EVIDENCE.md) · [EVALUATION_REPORT.md](harness/releases/v0.7.0/EVALUATION_REPORT.md)
+- [PUBLIC_EVIDENCE_AND_CLAIM_LEDGER.md](docs/PUBLIC_EVIDENCE_AND_CLAIM_LEDGER.md) · [PUBLIC_RELEASE_EVIDENCE.md](harness/releases/v0.8.2/PUBLIC_RELEASE_EVIDENCE.md) · [M2_RELEASE_EVIDENCE.md](harness/releases/v0.8.1/M2_RELEASE_EVIDENCE.md) · [EVALUATION_REPORT.md](harness/releases/v0.7.0/EVALUATION_REPORT.md)
 - [Brand Guide](docs/brand/BRAND_GUIDE.md) · [Verified Demos](docs/demos/README.md) · [Static Website Source](site/index.html)
 
 ## License & Acknowledgements

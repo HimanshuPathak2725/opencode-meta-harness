@@ -79,12 +79,12 @@
   <text x="1036" y="358" fill="#3F3C36" font-family="'IBM Plex Sans', sans-serif" font-size="15">&gt;= 2 roots · Ed25519</text>
 
   <rect x="1020" y="394" width="204" height="108" rx="2" fill="#ECEAE4" stroke="#4B525A" stroke-width="2" stroke-dasharray="6 4"/>
-  <text x="1036" y="426" fill="#4B525A" font-family="'JetBrains Mono', monospace" font-size="15" font-weight="600">MILESTONE 3+</text>
-  <text x="1036" y="454" fill="#3F3C36" font-family="'IBM Plex Sans', sans-serif" font-size="16" font-weight="600">Open Research</text>
-  <text x="1036" y="480" fill="#5E594F" font-family="'IBM Plex Sans', sans-serif" font-size="15">Distillation · OOD</text>
+  <text x="1036" y="424" fill="#4B525A" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="600">MILESTONE 3+ (FUTURE)</text>
+  <text x="1036" y="452" fill="#3F3C36" font-family="'IBM Plex Sans', sans-serif" font-size="15.5" font-weight="600">Open Research Frontier</text>
+  <text x="1036" y="478" fill="#5E594F" font-family="'IBM Plex Sans', sans-serif" font-size="13.5">Proposed · Not shipped</text>
 
   <!-- Bottom ledger bar -->
   <line x1="28" y1="544" x2="1252" y2="544" stroke="#D6CFC0" stroke-width="1.2"/>
-  <text x="60" y="584" fill="#141311" font-family="'JetBrains Mono', monospace" font-size="15" font-weight="600">353 TESTS · 9 AUDITS (0 P0/P1) · $0 BENCHMARK · ZERO TRACKING</text>
+  <text x="60" y="584" fill="#141311" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="600">357 TESTS (353 v0.8.2) · 9 AUTHOR-RUN REVIEWS · $0 OFFLINE DEMOS</text>
   <text x="1220" y="584" text-anchor="end" fill="#5E594F" font-family="'JetBrains Mono', monospace" font-size="15">HimanshuPathak2725/opencode-meta-harness</text>
 </svg>

@@ -93,7 +93,7 @@ Bartosz Ciechanowski, Typst, Swiss exhibition catalogs):
 | Drafting Slate / Plate | `#4B525A` / `#FBF9F4` | **7.52:1 (AAA)** | `#9EA5AE` / `#191815` | **7.14:1 (AAA)** |
 
 ### 3.3 Diagram Grammar & Anti-`M3`-Collision Terminology
-- **Solid border:** Implemented and verified in `HARNESS_v0.8.2` (`353` tests, `9` adversarial audit rounds).
+- **Solid border:** Implemented and verified in `HARNESS_v0.8.2` (`357` tests on `main` / `353` at `v0.8.2` tag; `9` author-run adversarial review rounds).
 - **Dashed Drafting Slate (`#4B525A`) border:** Reserved **exclusively** for unimplemented **Milestone 3+ (Future Research)**.
 - **Strict naming separation:** Never use bare `M3`. Write **Membrane 3** / **Trusted Learning Store** (`~/.local/state/meta-harness/`) for the implemented storage architecture, and **Milestone 3+ (Future Research)** for unproven live self-improvement. Preserve code-frozen identifiers (`m3-witness.pub`, `meta-harness/m3-state/v1`, `two_membrane_v1`) with an explicit bridge note.
 

@@ -2,6 +2,79 @@
 
 All notable releases of `opencode-meta-harness` are documented in this file.
 
+## [Unreleased] — Public Credibility, Evidence Alignment & Mode B Preflight Remediation
+
+Preserves frozen `HARNESS_v0.8.2` (46 governed payload files, tag `v0.8.2`),
+`M2_RELEASE_EVIDENCE.md`, `PUBLIC_RELEASE_EVIDENCE.md`, and
+`EVALUATION_REPORT.md` untouched byte-for-byte.
+
+### Mode B Publishing Preflight Security & Behavior Fixes
+- **`scripts/check-publish-preflight.py`:** Unified command target extraction on
+  the single canonical argv parser in `permission_policy` (eliminating
+  option-value `--repo`/`--base` live-probe bypass and cross-repo spoofing);
+  fixed `--live --command` live GitHub probing gate so explicit `ask`-default
+  publishing rules (introduced in `v0.8.2`) run live platform probes and fail
+  closed (`require_live_platform=True`) if probing did not run; removed ambient
+  `_gh_login()` / `platform["auth"]["login"]` fallback that bypassed
+  unconfigured `local-contributor.json`, masked `PLATFORM_IDENTITY_MISMATCH`,
+  and allowed self-repo mutations under identity mismatch; added
+  `allow_abbrev=False` and explicit `(HUMAN APPROVAL REQUIRED: ask)` CLI output.
+- **`scripts/permission_policy.py`:** Added canonical
+  `extract_publish_command_target()`, `has_shell_metachars()` (now also blocking
+  unbraced `$`, `{`, `}`, and TAB), and `matches_explicit_publish_rule()`;
+  hardened `_safe_body_file()` to require an existing regular non-symlink file
+  and reject `*.key`/`*.pem`/`*.p12`/`*.pfx`/`id_rsa`/`id_ed25519`; standardized
+  missing contributor identity fail-closed responses to
+  `LOCAL_CONTRIBUTOR_UNCONFIGURED` across all 4 publishing operations; preserved
+  the actual OpenCode runtime effect (`ask` vs `allow`) on authorized
+  `PublishDecision` records.
+- **`scripts/publish_capabilities.py` & `scripts/install-worktree-guard.py`:**
+  Added live-probe `requested_repo`/`requested_base_branch` provenance binding;
+  enforced fail-closed `LOCAL_CONTRIBUTOR_UNCONFIGURED` and `effect="ask"` in
+  `evaluate_repository_eligibility()` (`--check-repo`); hardened mandatory AI
+  disclosure checks (`body_has_disclosure is not True`); validated
+  `install-worktree-guard.py --fork-owner` against placeholder/invalid logins.
+- **`tests/test_capability_publishing.py` & `tests/test_permissions.py`:** Added
+  4 isolated fake-`gh` Mode B regression test methods (`357` total automated
+  tests passing, up from `353` at `v0.8.2` tag) and updated
+  `harness/integrity/scripts.json` for the 42 verified scripts.
+
+### Public Credibility, Citation Verification & Evidence Consistency
+- Replaced "independent audits" / "9 security audits" wording across `README.md`,
+  `SECURITY.md`, `CHANGELOG.md`, `docs/`, and all 8 `site/` pages + OpenGraph
+  `social-preview.{svg,png}` with accurate provenance ("nine author-run
+  adversarial review rounds incorporating parallel reviewer agents, regression
+  testing, and live exploit verification"; explicitly disclosing no external
+  third-party security audit has been conducted yet).
+- Added a version-specific verification ledger distinguishing `HARNESS_v0.8.1`
+  (`350` tests, `859` perms, `164` policies, `16` baselines, `41` scripts),
+  `HARNESS_v0.8.2` (`353` tests, `855` perms, `175` policies, `17` cumulative /
+  `1` portable public baseline, `42` scripts), and current `main` (`357` tests)
+  alongside non-mutating errata for frozen `M2_RELEASE_EVIDENCE.md` (including
+  exact line 77 and `scripts/mh_diagnose.py:812–870` / `786–870` AST span),
+  `RESEARCH_BASIS.md`, and `harness/README.md`.
+- Reconciled historical `v0.5.0` vs. `v0.6.0` benchmark tables (exact two-sided
+  sign test `p = 0.0078` on 8/8 paired frontier cost/token wins), Terminal-Bench
+  3.0 primary scheduled result (`3/5`, with `3/4` executed, `3/3` non-filtered,
+  1 provider error, 1 infra skip), separate offline (`$0`) vs. paid LLM
+  evaluation costs (`$4.2082` `two_membrane_v1`, `$5.0710` Terminal-Bench,
+  incl. clarifying `benchmarks/two_membrane_v1/README.md` + `SUITE.json` re-pin
+  and `benchmarks/harbor_adapter/README.md`), and `ctx_lens` evidence
+  (`ctx_lens_calls = 0` in paired runs; illustrative simulator disclosure;
+  removed unqualified "100% lossless" claims).
+- Updated homepage & architecture heading to **"Three Shipped Membranes. One
+  Open Research Frontier."** with explicit Implemented / Verified / Demonstrated
+  / Proposed separation.
+- Expanded `site/research.html` from 13 unlinked rows to all **21 verified
+  references** (`2025–2026`, 29 papers / 36 clickable canonical arXiv, DOI,
+  proceedings & companion-repo links) with explicit peer-reviewed vs. workshop
+  vs. preprint vs. under-review badges.
+- Added [`docs/PUBLIC_EVIDENCE_AND_CLAIM_LEDGER.md`](docs/PUBLIC_EVIDENCE_AND_CLAIM_LEDGER.md)
+  and clearly disclosed governed-payload `HARNESS_v0.8.3` security release
+  candidates (including the newly discovered P1 `\<LF>` bash line-continuation
+  parser bypass in frozen `HARNESS_v0.8.2` and warning against `opencode run
+  --auto` on untrusted repos until `HARNESS_v0.8.3` ships).
+
 ## [0.8.2] - 2026-12-13 — Initial Public Open-Source Release (Portable Three-Membrane Foundation)
 
 Built cleanly on top of frozen Milestone 2 baseline `HARNESS_v0.8.1` (preserving
@@ -52,7 +125,9 @@ Built cleanly on top of frozen Milestone 2 baseline `HARNESS_v0.8.1` (preserving
   and caveated `v0.7.x` empirical results.
 - Recorded `harness/releases/v0.8.2/PUBLIC_RELEASE_EVIDENCE.md` (including
   non-mutating errata for `M2_RELEASE_EVIDENCE.md`: `18` M2 test methods at
-  freeze vs. prose `17`, AST span lines `786-854`, and local provenance `ses_*` note).
+  freeze vs. prose `17`, AST span lines `786-854` [corrected in Unreleased to
+  line `77`, `_python_c_calls_test_runner` lines `812-870` / helper block
+  `786-870`], and local provenance `ses_*` note).
 
 ## [0.8.1] - 2026-12-13 — Milestone 2: Offline Episode Diagnosis, Validated Knowledge & Cross-Session Retrieval
 - Added `scripts/mh_diagnose.py` (deterministic anti-contaminated offline episode
@@ -63,7 +138,9 @@ Built cleanly on top of frozen Milestone 2 baseline `HARNESS_v0.8.1` (preserving
   plugin tool).
 - Hardened `scripts/lab.py git` with kernel `--ro-bind` allowlist-only sanitized
   `.git/config` overlays and hardened `.opencode/plugins/harness-kernel/index.ts`
-  across 9 independent adversarial audit rounds (`harness/releases/v0.8.1/M2_RELEASE_EVIDENCE.md`).
+  across nine author-run adversarial review rounds incorporating parallel
+  reviewer agents, regression testing, and live exploit verification
+  (`harness/releases/v0.8.1/M2_RELEASE_EVIDENCE.md`).
 
 ## [0.8.0] - 2026-12-09 — Milestone 1: Trust & Capture Perimeter
 - Added `~/.local/state/meta-harness/` Ed25519-pinned external M3 store

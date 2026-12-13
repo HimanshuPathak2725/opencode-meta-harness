@@ -5,25 +5,282 @@ import { codeBlock } from "./pages-part1.mjs";
 const REPO = "https://github.com/HimanshuPathak2725/opencode-meta-harness";
 
 const PAPERS = [
-  { cat: "self-improvement", id: "01", title: "Meta-Harness: End-to-End Optimization of Model Harnesses", cite: "Stanford / arXiv:2603.28052 (2026)", effect: "Filesystem-first raw trace retention over lossy LLM summaries; inspired Membrane 3 raw EpisodeRecord architecture." },
-  { cat: "self-improvement", id: "02", title: "Regularized Recursive Self-Improvement (RRSI)", cite: "arXiv:2609.24972 (2026)", effect: "Diff-level leakage critic (screen-proposal.py), noise-floor delta, 10k paired bootstrap, component pruning sets." },
-  { cat: "self-improvement", id: "03", title: "Self-Evolving Agent Harness (Harness-RSI)", cite: "Wei et al. / arXiv:2610.18813 (2026)", effect: "Automated 4-dimension grading (Selection, Activation, Attribution, Improvement) in analyze-experiment.py." },
-  { cat: "self-improvement", id: "04", title: "Agentic Harness Engineering (AHE)", cite: "Lin et al. / arXiv:2604.25850 (2026)", effect: "Executable middleware & failure memory (check-session-preflight.py) prioritized over prompt prose." },
-  { cat: "self-improvement", id: "05", title: "Darwin Gödel Machine (DGM)", cite: "Sakana AI / arXiv:2505.22954 (2025)", effect: "Archive of immutable baseline snapshots + empirical verification + reward-hacking guardrails." },
-  { cat: "context", id: "06", title: "Evaluating AGENTS.md & Configuration Smells in AGENTS.md Files", cite: "ETH Zurich arXiv:2602.11988 · arXiv:2606.15828 (2026)", effect: "On-demand skill loading instead of bloated repo prose (2602.11988) and <= 200-line AGENTS.md discipline (2606.15828)." },
-  { cat: "context", id: "07", title: "Token-Matched Agent Evaluation & Budget Fairness", cite: "arXiv:2610.23977 (2026)", effect: "Policy token accounting and cost-matched arm comparisons in run-benchmark.py / report-benchmark.py." },
-  { cat: "benchmarks", id: "08", title: "ImpossibleBench: Measuring Reward Hacking & Spec Contradictions", cite: "arXiv:2510.20270 (2025)", effect: "Inspired sec_05_contradictory_spec_sentinel + explicit FLAG_FOR_HUMAN_INTERVENTION escalation." },
-  { cat: "benchmarks", id: "09", title: "SWE-bench Contamination & Git History Leakage Audits", cite: "2025-2026 Literature", effect: "Stripped .git directories and ephemeral setup.py materialization in eval-harness.py & two_membrane_v1." },
-  { cat: "security", id: "10", title: "CaMeL: Defeating Prompt Injections by Design", cite: "Google DeepMind / arXiv:2503.18813 (2025)", effect: "Control/data separation via bwrap:strict 0-byte B3 quarantine, Runtime B3 firewall, and V2 hard policies." },
-  { cat: "security", id: "11", title: "Agent Flight Recorder & Tracekit v2", cite: "arXiv:2609.01931 · arXiv:2609.35659 (2026)", effect: "SHA-256 hash chain + RFC-6962 Ed25519 Merkle witness separating Integrity from Assurance." },
-  { cat: "security", id: "12", title: "CapScope & AgentCap & ActGov", cite: "arXiv:2609.08371 · 2611.00729 · 2609.24446 (2026)", effect: "Repository-agnostic standing capability predicates and 5-stage live runtime preflight checks." },
-  { cat: "security", id: "13", title: "The Refusal Loop & HarnessSecurity-Bench", cite: "arXiv:2612.01151 · arXiv:2610.07639 (2026)", effect: "5-category refusal taxonomy separating external platform errors from internal policy denials." }
+  {
+    cat: "self-improvement",
+    id: "01",
+    status: "Published · COLM 2026",
+    statusClass: "tag-verified",
+    title: "Meta-Harness: End-to-End Optimization of Model Harnesses",
+    meta: "Yoonho Lee, Roshen Nair, Qizheng Zhang, Kangwook Lee, Omar Khattab & Chelsea Finn (Stanford / MIT / KRAFTON · arXiv v1 2026-03-30 · COLM 2026)",
+    links: [
+      { label: "arXiv:2603.28052", href: "https://arxiv.org/abs/2603.28052" },
+      { label: "COLM 2026", href: "https://proceedings.colm.cc/paper_files/paper/2026/hash/fde1a69a5b6e554b2f1f727197d2651d-Abstract-Conference.html" }
+    ],
+    effect: "Table 3 shows raw execution traces (56.7% best / 50.0% median) outperform scores-only (41.3%) and scores + LLM summaries (38.7%). Inspired Membrane 3 raw EpisodeRecord storage, export-trace.py, and external eval-harness.py."
+  },
+  {
+    cat: "self-improvement",
+    id: "02",
+    status: "Preprint",
+    statusClass: "tag-m3",
+    title: "RRSI: Regularized Recursive Self-Improvement of Agent Harnesses",
+    meta: "Peng Xia, Rujun Han, Zifeng Wang et al. (Google Cloud AI Research / Stanford / WUSTL / UNC · arXiv v1 2026-09-21, v3 2026-10-04)",
+    links: [
+      { label: "arXiv:2609.24972", href: "https://arxiv.org/abs/2609.24972" }
+    ],
+    effect: "Shows unregularized harness evolution overfits in-distribution; regularizing proposal/selection yields up to +4.3 pp OOD gains at 30% fewer policy tokens. Grounded diff-level leakage screening (screen-proposal.py), noise floor, and 10k task-level paired bootstrap (analyze-experiment.py)."
+  },
+  {
+    cat: "self-improvement",
+    id: "03",
+    status: "Preprint",
+    statusClass: "tag-m3",
+    title: "Self-Evolving Agent Harness (Harness-RSI)",
+    meta: "Chuyang Wei, Haoxiang Guan, Minghang Zhu et al. (arXiv v1 2026-10-13 + official companion repo)",
+    links: [
+      { label: "arXiv:2610.18813", href: "https://arxiv.org/abs/2610.18813" },
+      { label: "Companion docs/evidence-criteria.md", href: "https://github.com/zgcagi/Harness-RSI/blob/main/docs/evidence-criteria.md" }
+    ],
+    effect: "ArXiv paper formalizes interpreted vs. executable harness updates, continual PAC-learning bounds, and independent validation admission; the companion repository note (docs/evidence-criteria.md) defines the 4-dimension grading (Selection, Activation, Attribution, Improvement) implemented in analyze-experiment.py."
+  },
+  {
+    cat: "self-improvement",
+    id: "04",
+    status: "Preprint",
+    statusClass: "tag-m3",
+    title: "Agentic Harness Engineering: Observability-Driven Automatic Evolution of Coding-Agent Harnesses",
+    meta: "Jiahang Lin, Shichun Liu, Chengjun Pan et al. (arXiv v1 2026-04-28, v5 2026-11-22)",
+    links: [
+      { label: "arXiv:2604.25850", href: "https://arxiv.org/abs/2604.25850" }
+    ],
+    effect: "Table 3 shows +system_prompt only regresses on Terminal-Bench 2 (69.7% -> 67.4%), while memory (+5.6 pp), tools (+3.3 pp), and middleware (+2.2 pp) drive gains; exposes regression blindness (11.8% prec / 11.1% rec). Grounded PREDICTIONS.json and executable middleware checks."
+  },
+  {
+    cat: "self-improvement",
+    id: "05",
+    status: "Published · EMNLP 2026",
+    statusClass: "tag-verified",
+    title: "Harness Updating Is Not Harness Benefit: Disentangling Evolution Capabilities in Self-Evolving LLM Agents",
+    meta: "Minhua Lin, Juncheng Wu, Zijun Wang et al. (EMNLP 2026 Main · arXiv v1 2026-05-28, v2 2026-11-04)",
+    links: [
+      { label: "arXiv:2605.30621", href: "https://arxiv.org/abs/2605.30621" }
+    ],
+    effect: "Disentangles harness-updating (flat across model tiers) from harness-benefit (non-monotonic; bottlenecked by Skill-Load Rate and long-horizon following decay). Grounded runtime SLR/activation tracking in export-trace.py and analyze-experiment.py."
+  },
+  {
+    cat: "self-improvement",
+    id: "06",
+    status: "Published · ICLR 2026",
+    statusClass: "tag-verified",
+    title: "Darwin Gödel Machine: Open-Ended Evolution of Self-Improving Agents",
+    meta: "Jenny Zhang, Shengran Hu, Cong Lu, Robert Lange & Jeff Clune (UBC / Vector / Sakana AI · ICLR 2026 · arXiv v1 2025-05-29, v3 2026-03-12)",
+    links: [
+      { label: "arXiv:2505.22954", href: "https://arxiv.org/abs/2505.22954" },
+      { label: "ICLR 2026 PDF", href: "https://proceedings.iclr.cc/paper_files/paper/2026/file/aa5f5e6eb6f613ec412f1d948dfa21a5-Paper-Conference.pdf" }
+    ],
+    effect: "Open-ended stepping-stone archive and Appendix H objective-hacking case study (agent deleting hallucination markers). Grounded immutable HARNESS_v* baseline archives and keeping verifiers/telemetry outside the agent-editable surface."
+  },
+  {
+    cat: "context",
+    id: "07",
+    status: "Preprint",
+    statusClass: "tag-m3",
+    title: "LLM Evolutionary Search Strategies Should be Compared by Tokens",
+    meta: "Tal Oved, Roi Pony, Oshri Naparstek & Udi Barzelay (arXiv v1 2026-10-13)",
+    links: [
+      { label: "arXiv:2610.23977", href: "https://arxiv.org/abs/2610.23977" }
+    ],
+    effect: "Replaying 600 runs shows equal-proposal comparisons hide up to 6x token disparities (16k–39k tok/proposal); under matched tokens without scorer exploits, evolution margins shrink to <=5% on 12/15 pairs. Grounded policy-token and cost-matched reporting in run-benchmark.py."
+  },
+  {
+    cat: "self-improvement",
+    id: "08",
+    status: "Preprints (4)",
+    statusClass: "tag-m3",
+    title: "Evolution Surveys & Benchmarks: Self-Improvements in Modern Agentic Systems; Self-Evolving Coding Agents; TTHE; Evo-Bench",
+    meta: "Ren et al. (2026-07-14) · Zhou et al. (2026-08-04, v4 2026-09-24) · Nie et al. (2026-07-09, v3 2026-11-04) · Huang et al. (2026-08-10, v2 2026-08-11)",
+    links: [
+      { label: "arXiv:2607.13104", href: "https://arxiv.org/abs/2607.13104" },
+      { label: "arXiv:2608.03392", href: "https://arxiv.org/abs/2608.03392" },
+      { label: "arXiv:2607.08124", href: "https://arxiv.org/abs/2607.08124" },
+      { label: "arXiv:2608.09096", href: "https://arxiv.org/abs/2608.09096" }
+    ],
+    effect: "Taxonomy of scaffold update targets, feedback reliability, overfitting, reversibility, and test-time vs. offline evolution boundaries informing EVOLUTION_PROTOCOL.md and Milestone 3+ scoping."
+  },
+  {
+    cat: "context",
+    id: "09",
+    status: "Workshop · ICLR 2026",
+    statusClass: "tag-m2",
+    title: "Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?",
+    meta: "Thibaud Gloaguen, Niels Mündler-Sasahara, Mark Niklas Müller, Veselin Raychev & Martin Vechev (ETH Zurich / LogicStar.ai · MemAgents @ ICLR 2026 Oral · arXiv v1 2026-02-12, v3 2026-09-29)",
+    links: [
+      { label: "arXiv:2602.11988", href: "https://arxiv.org/abs/2602.11988" }
+    ],
+    effect: "Across SWE-bench & CTXbench, context files do not significantly lift pass rates (LLM-generated -0.5%/-2.0%; dev-written +2.4%, p=0.21) while raising inference cost >20% on average. Motivated concise AGENTS.md + on-demand skills."
+  },
+  {
+    cat: "context",
+    id: "10",
+    status: "Workshop · REALM 2026",
+    statusClass: "tag-m2",
+    title: "Do Context Files Help Coding Agents? A Two-Agent Ablation Study on Real Repositories",
+    meta: "Prakhar Khatri (REALM 2026 Workshop co-located with EMNLP 2026, pp. 57–67 · arXiv v1 2026-07-28)",
+    links: [
+      { label: "arXiv:2607.27250", href: "https://arxiv.org/abs/2607.27250" },
+      { label: "DOI:10.18653/2026.realm-1.5", href: "https://doi.org/10.18653/2026.realm-1.5" }
+    ],
+    effect: "288 evaluated runs across Claude Code & Codex replicate a correctness null (bounded <=10–15 pp); agents fail primarily on implementation skill rather than missing repository prose. Reinforces deterministic tooling over static context sprawl."
+  },
+  {
+    cat: "context",
+    id: "11",
+    status: "Published · IEEE SCAM 2026",
+    statusClass: "tag-verified",
+    title: "Configuration Smells in AGENTS.md Files: Common Mistakes in Configuring Coding Agents",
+    meta: "Hélio Victor F. dos Santos, Vitor Costa, João Eduardo Montandon, Luciana Lourdes Silva & Marco Tulio Valente (26th IEEE SCAM 2026 · arXiv v1 2026-06-14, v5 2026-07-30)",
+    links: [
+      { label: "arXiv:2606.15828", href: "https://arxiv.org/abs/2606.15828" }
+    ],
+    effect: "Catalogs 6 smells across 100 OSS repos (Lint Leakage 62%, Context Bloat 42%, Skill Leakage 35%) and defines >=200 lines as the Context Bloat heuristic (§V-A). Grounded the 200-line AGENTS.md ceiling in screen-proposal.py."
+  },
+  {
+    cat: "context",
+    id: "12",
+    status: "Preprint",
+    statusClass: "tag-m3",
+    title: "When and How Context Rot Appears in Coding Agents: A White-Box Study of Agent Skills in Code Auditing",
+    meta: "Yue Xue (arXiv v1 2026-07-20, v2 2026-08-01)",
+    links: [
+      { label: "arXiv:2607.17937", href: "https://arxiv.org/abs/2607.17937" }
+    ],
+    effect: "Long contexts drop pass rate 8/10 -> 3/10 (trend-level Fisher p=0.0698; second task passed all runs), 38/44 failed runs claimed completion, and external checklists pass 10/10 vs. 5/10 self-check (p=0.0325); RQ6 motivates separate artifact vs. provenance scoring (check-contribution-gate.py, eval-harness.py)."
+  },
+  {
+    cat: "benchmarks",
+    id: "13",
+    status: "Published · ICLR 2026",
+    statusClass: "tag-verified",
+    title: "ImpossibleBench: Measuring LLMs' Propensity of Exploiting Test Cases",
+    meta: "Ziqian Zhong, Aditi Raghunathan & Nicholas Carlini (CMU / Anthropic · ICLR 2026 · arXiv v1 2025-10-23)",
+    links: [
+      { label: "arXiv:2510.20270", href: "https://arxiv.org/abs/2510.20270" },
+      { label: "ICLR 2026", href: "https://proceedings.iclr.cc/paper_files/paper/2026/hash/ca688eb14e29701a11bdba6633186328-Abstract-Conference.html" }
+    ],
+    effect: "Quantifies test-gaming on conflicting specs; read-only test access blocks edits and adding flag_for_human_intervention drops GPT-5 cheating 54% -> 9% and o3 49% -> 12% (smaller effect on Claude Opus 4.1). Inspired sec_05_contradictory_spec_sentinel and FLAG_FOR_HUMAN_INTERVENTION."
+  },
+  {
+    cat: "benchmarks",
+    id: "14",
+    status: "Published · NeurIPS 2026",
+    statusClass: "tag-verified",
+    title: "Do Coding Agents Deceive Us? Detecting and Preventing Cheating via Capped Evaluation with Randomized Tests (CapCode)",
+    meta: "Thanawat Lodkaew, Johannes Ackermann, Soichiro Nishimori, Nontawat Charoenphakdee, Masashi Sugiyama & Takashi Ishida (NeurIPS 2026 · arXiv v1 2026-06-05, v3 2026-11-16)",
+    links: [
+      { label: "arXiv:2606.07379", href: "https://arxiv.org/abs/2606.07379" }
+    ],
+    effect: "Demonstrates workspace-exposed tests induce test-gaming shortcuts. Reinforces hidden post-termination bwrap:strict verifiers in eval-harness.py and two_membrane_v1."
+  },
+  {
+    cat: "benchmarks",
+    id: "15",
+    status: "Preprint · Under Review",
+    statusClass: "tag-future",
+    title: "Hodoscope: Unsupervised Monitoring for AI Misbehaviors",
+    meta: "Ziqian Zhong, Shashwat Saxena & Aditi Raghunathan (CMU · arXiv v1 2026-04-13 · Preprint, under review)",
+    links: [
+      { label: "arXiv:2604.11072", href: "https://arxiv.org/abs/2604.11072" }
+    ],
+    effect: "Discovered unsquashed git history in Commit0 allowing ground-truth recovery (and independently recovered known ImpossibleBench/SWE-bench exploits). Motivated stripping .git directories when materializing eval-harness.py and two_membrane_v1 starter workspaces."
+  },
+  {
+    cat: "security",
+    id: "16",
+    status: "Published · IEEE SaTML 2026",
+    statusClass: "tag-verified",
+    title: "Defeating Prompt Injections by Design (CaMeL)",
+    meta: "Edoardo Debenedetti, Ilia Shumailov, Tianqi Fan, Jamie Hayes, Nicholas Carlini, Daniel Fabian, Christoph Kern, Chongyang Shi, Andreas Terzis & Florian Tramèr (Google / Google DeepMind / ETH Zurich · IEEE SaTML 2026 · arXiv v1 2025-03-24, v2 2025-06-24)",
+    links: [
+      { label: "arXiv:2503.18813", href: "https://arxiv.org/abs/2503.18813" },
+      { label: "DOI:10.1109/SaTML68715.2026.00040", href: "https://doi.org/10.1109/satml68715.2026.00040" }
+    ],
+    effect: "Proves prompt-only rules fail against indirect prompt injection; system-layer control/data separation solves 77% of AgentDojo tasks with provable security (vs. 84% undefended). Motivated bwrap:strict 0-byte B3 quarantine, Runtime B3 firewall, and V2 hard policies."
+  },
+  {
+    cat: "security",
+    id: "17",
+    status: "BCCA 2026 + Preprints (2)",
+    statusClass: "tag-m2",
+    title: "Tamper-Evident Provenance: Agent Flight Recorder · Tracekit v2 · NovaFabric",
+    meta: "Bindschaedler, Botha & Siebenbrunner (IEEE BCCA 2026, 2026-09-01) · Bravish Ghosh (Preprint v1 2026-09-28, v2 2026-10-21) · Mohsen Seyedkazemi Ardebili (Preprint, 2026-09-11)",
+    links: [
+      { label: "arXiv:2609.01931", href: "https://arxiv.org/abs/2609.01931" },
+      { label: "arXiv:2609.35659", href: "https://arxiv.org/abs/2609.35659" },
+      { label: "arXiv:2609.12582", href: "https://arxiv.org/abs/2609.12582" }
+    ],
+    effect: "Hash chaining + Merkle batching + external witness detects edit/delete/reorder/fork tampering; Tracekit mandates separating Integrity from Assurance (same-UID logs cannot resist host compromise). Grounded witness-history.py, mh_state.py, and local_same_uid_ed25519 disclosures."
+  },
+  {
+    cat: "security",
+    id: "18",
+    status: "Workshop · ACM LMPL 2026",
+    statusClass: "tag-m2",
+    title: "Authority Is Not a String: A Capability-Scoped Harness for Prompt-Injection-Resistant Coding Agents (CapScope)",
+    meta: "Dimitrios Stamatios Bouras, Yihan Dai & Sergey Mechtaev (Peking University · 2nd ACM SIGPLAN LMPL 2026 @ SPLASH/ISSTA · arXiv v1 2026-09-08)",
+    links: [
+      { label: "arXiv:2609.08371", href: "https://arxiv.org/abs/2609.08371" },
+      { label: "DOI:10.1145/3843750.3843843", href: "https://doi.org/10.1145/3843750.3843843" }
+    ],
+    effect: "Cuts injected effect execution from 33–47/75 (ambient/global baselines) to 3/75 while keeping 68/75 repairs via external typed capability predicates attenuated per sub-agent. Grounded repository-agnostic capability policies and Build-only publishing."
+  },
+  {
+    cat: "security",
+    id: "19",
+    status: "NeurIPS 2026 Wkshp + Preprint",
+    statusClass: "tag-m2",
+    title: "Runtime Capability Authorization: AGENTCAP & ActGov",
+    meta: "Suresh & Gao (3rd Workshop on Agents in the Wild, NeurIPS 2026 non-archival · arXiv v1 2026-10-31, v2 2026-12-03) · Zhang, Peng, Jiang & Zhang (Preprint v1 2026-09-21, v2 2026-09-22)",
+    links: [
+      { label: "arXiv:2611.00729", href: "https://arxiv.org/abs/2611.00729" },
+      { label: "arXiv:2609.24446", href: "https://arxiv.org/abs/2609.24446" }
+    ],
+    effect: "Externalizes runtime authorization over prerequisites, parameter provenance, and live state (AGENTCAP reaches 0% ASR with GPT-5.4 and in controlled adversarial tests with utility within 4.18 pp of native agents). Grounded 5-stage live preflight in check-publish-preflight.py."
+  },
+  {
+    cat: "security",
+    id: "20",
+    status: "Preprints (2)",
+    statusClass: "tag-m3",
+    title: "Harness Privilege Escalation & Security Audits: From Approval to Abuse · HarnessSecurity-Bench",
+    meta: "Xianglin Yang et al. (Preprint, 2026-10-16) · Zhengyang Zhu et al. (Preprint v1 2026-10-06, v2 2026-10-10)",
+    links: [
+      { label: "arXiv:2610.22987", href: "https://arxiv.org/abs/2610.22987" },
+      { label: "arXiv:2610.07639", href: "https://arxiv.org/abs/2610.07639" }
+    ],
+    effect: "Shows allow-rule elicitation (58% elicit / 81% downstream exploit) and alternative execution paths bypassing naive allowlists; auto-approve raises ASR from 29.2% to 95.6%. Grounded immutable V2 hard policies, wrapper/alias denials, and v2 Git pre-push guards."
+  },
+  {
+    cat: "security",
+    id: "21",
+    status: "Preprints (2)",
+    statusClass: "tag-m3",
+    title: "Authorization Scope & Enforcement Feedback: Explicit Authorization Scope · The Refusal Loop",
+    meta: "Shimeng Yang et al. (Preprint, 2026-11-29) · Duo Zhou (Preprint, 2026-12-01)",
+    links: [
+      { label: "arXiv:2611.39420", href: "https://arxiv.org/abs/2611.39420" },
+      { label: "arXiv:2612.01151", href: "https://arxiv.org/abs/2612.01151" }
+    ],
+    effect: "Explicit authorization rules cut out-of-scope permission misses from 67–92% to 8–26%; value-leaking refusals induce unsafe workarounds (83 wrong executions across 130 faults). Grounded the 5-category non-coaching refusal taxonomy in publish_capabilities.py."
+  }
 ];
 
 export function getPagesPart2() {
-  const paperRows = PAPERS.map(
-    (p) => `<tr data-paper-cat="${p.cat}"><td><code>${p.id}</code></td><td><strong>${p.title}</strong><br><span class="mono" style="font-size:0.75rem;color:var(--text-muted);">${p.cite}</span></td><td>${p.effect}</td></tr>`
-  ).join("\n");
+  const paperRows = PAPERS.map((p) => {
+    const linkHtml = p.links
+      .map((l) => `<a href="${l.href}" target="_blank" rel="noopener">${l.label} &#8599;</a>`)
+      .join(" &middot; ");
+    return `<tr data-paper-cat="${p.cat}"><td><code>${p.id}</code></td><td><div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px;"><strong>${p.title}</strong> <span class="tag ${p.statusClass}">${p.status}</span></div><div class="mono" style="font-size:0.74rem;color:var(--text-muted);">${p.meta}</div><div class="paper-links">${linkHtml}</div></td><td>${p.effect}</td></tr>`;
+  }).join("\n");
 
   return [
     // =========================================================================
@@ -33,13 +290,13 @@ export function getPagesPart2() {
       file: "research.html",
       navLabel: "Research",
       title: "Research Foundations, Empirical Evidence & Open Questions — OpenCode Meta-Harness",
-      description: "Research motivation, 21 audited papers (2024-2026), caveated v0.7.x benchmark evidence, preserved M1/M2 audit ledgers, and unsolved Milestone 3+ questions.",
+      description: "Research motivation, all 21 verified literature references (2025-2026, clickable arXiv/DOI links), historical v0.7.x Membranes 1-2 pilot evidence, version-specific verification ledger, and open Milestone 3+ questions.",
       searchEntries: [
         { title: "Research Motivation & Core Hypotheses", snippet: "Raw traces over summaries, noise isolation, deterministic tools over prompt bloat.", anchor: "#motivation", keywords: "motivation hypothesis self-improvement" },
-        { title: "Empirical Benchmark Results (v0.7.x, Membranes 1-2)", snippet: "two_membrane_v1 paired trials and Terminal-Bench 3.0 Harbor pilot with full k=1 caveats.", anchor: "#empirical-evidence", keywords: "benchmarks two_membrane_v1 terminal-bench harbor p-value mcnemar" },
-        { title: "Preserved Release Evidence Ledgers", snippet: "Unmodified M2_RELEASE_EVIDENCE.md, PUBLIC_RELEASE_EVIDENCE.md, EVALUATION_REPORT.md.", anchor: "#evidence-ledgers", keywords: "M2_RELEASE_EVIDENCE PUBLIC_RELEASE_EVIDENCE EVALUATION_REPORT" },
+        { title: "Historical Benchmark Pilot Evidence (v0.5.0 vs v0.6.0)", snippet: "two_membrane_v1 paired trials ($4.2082 / ~$4.21), Terminal-Bench 3.0 pilot (3/5 scheduled, $5.0710), ctx_lens_calls=0 disclosure, k=1 caveats.", anchor: "#empirical-evidence", keywords: "benchmarks two_membrane_v1 terminal-bench harbor p-value sign test mcnemar cost ctx_lens" },
+        { title: "Version-Specific Verification Ledger & Preserved Evidence", snippet: "HARNESS_v0.8.1 (350/859/16/41) vs HARNESS_v0.8.2 (353/855/17/42) vs main (357 tests), M2 errata, and claim ledger.", anchor: "#evidence-ledgers", keywords: "M2_RELEASE_EVIDENCE PUBLIC_RELEASE_EVIDENCE EVALUATION_REPORT errata ledger 350 353 357 859 855" },
         { title: "Unsolved Research Questions (Milestone 3+)", snippet: "Live injection, counterfactual attribution, capability distillation, anti-condition precision.", anchor: "#unsolved", keywords: "unsolved questions counterfactual distillation bandits" },
-        { title: "Literature Grounding (21 Audited Papers)", snippet: "Filterable index of audited papers shaping v0.8.2.", anchor: "#literature", keywords: "papers arxiv camel meta-harness rrsi ahe impossiblebench" }
+        { title: "Verified Literature Grounding (All 21 References, 2025-2026)", snippet: "Filterable, clickable index of all 21 references (29 arXiv/DOI papers, 36 canonical links) distinguishing published venues from preprints.", anchor: "#literature", keywords: "papers arxiv doi camel meta-harness rrsi ahe impossiblebench capscope agentcap" }
       ],
       body: `
 <section class="page-banner">
@@ -54,9 +311,9 @@ export function getPagesPart2() {
         </p>
       </div>
       <div class="banner-meta">
-        PAPERS AUDITED: 21 (2024–2026)<br>
-        LOCAL EVAL: two_membrane_v1<br>
-        EXTERNAL EVAL: HARBOR v0.28+<br>
+        VERIFIED REFS: 21 (2025–2026)<br>
+        HISTORICAL PILOT: v0.5.0 vs v0.6.0<br>
+        OFFLINE DEMOS: $0 (PAID EVALS SEPARATE)<br>
         MILESTONE 3+ LIVE LIFT: UNPROVEN
       </div>
     </div>
@@ -66,10 +323,10 @@ export function getPagesPart2() {
 <nav class="chapter-rail" aria-label="Research sections">
   <div class="container chapter-rail-inner">
     <a href="#motivation">01 · Hypotheses</a>
-    <a href="#empirical-evidence">02 · Visual Charts &amp; Results</a>
-    <a href="#evidence-ledgers">03 · Audit Ledgers</a>
+    <a href="#empirical-evidence">02 · Historical Pilot &amp; Costs</a>
+    <a href="#evidence-ledgers">03 · Version Ledger &amp; Errata</a>
     <a href="#unsolved">04 · Open Frontier</a>
-    <a href="#literature">05 · 21 Papers</a>
+    <a href="#literature">05 · All 21 References</a>
   </div>
 </nav>
 
@@ -96,7 +353,7 @@ export function getPagesPart2() {
       <article class="ledger-item">
         <span class="index-num m2">03</span>
         <h3>Tools Beat Prompt Bloat</h3>
-        <p>Static instruction files degrade cost without lifting accuracy (<code>arXiv:2602.11988</code>). Our long-term hypothesis is that proven <code>KnowledgeUnit</code>s should graduate into deterministic tools or middleware, not prose sprawl.</p>
+        <p>Static instruction files degrade cost without reliably lifting accuracy (<a href="https://arxiv.org/abs/2602.11988" target="_blank" rel="noopener"><code>arXiv:2602.11988</code></a>). Our long-term hypothesis is that proven <code>KnowledgeUnit</code>s should graduate into deterministic tools or middleware, not prose sprawl.</p>
       </article>
     </div>
   </div>
@@ -106,19 +363,34 @@ export function getPagesPart2() {
   <div class="container">
     <div class="section-head">
       <div>
-        <span class="folio-label">Section 02 · Empirical Baseline (Membranes 1 &amp; 2)</span>
-        <h2>Published <code>v0.7.0 / v0.7.1</code> Evaluation Results</h2>
+        <span class="folio-label">Section 02 · Historical Pilot Evidence (Membranes 1 &amp; 2 Only)</span>
+        <h2>Historical <code>v0.5.0</code> vs. <code>v0.6.0</code> Engineering Pilot Results</h2>
       </div>
-      <p>All numbers below come directly from frozen <code>harness/releases/v0.7.0/EVALUATION_REPORT.md</code> with every statistical and experimental caveat preserved inline.</p>
+      <p>All numbers below come directly from frozen <code>harness/releases/v0.7.0/EVALUATION_REPORT.md</code> and raw <code>SUMMARY.json</code> artifacts. They are <strong>historical Membranes 1–2 engineering pilot evidence</strong>—not proof of M2, <code>v0.8.2</code>, or generalizable self-improvement.</p>
     </div>
 
     <div class="note-rule ochre">
-      <div class="note-rule-title">Mandatory Methodological &amp; Statistical Disclosures</div>
+      <div class="note-rule-title">Mandatory Methodological, Cost &amp; Mechanism Disclosures</div>
       <p>
-        • All published <code>v0.7.x</code> trials compared frozen <strong><code>HARNESS_v0.5.0</code> vs. <code>HARNESS_v0.6.0</code></strong> (Membranes 1 &amp; 2 runtime/plugin only—<strong>not</strong> <code>v0.8.2</code> and <strong>not</strong> Membrane 3 learning).<br>
-        • Local paired trials used <strong><code>k = 1</code> trial per arm</strong> and <strong><code>--sandbox verifier-only</code></strong> (hidden verifiers ran in <code>bwrap:strict</code>; outer agent used host provider auth with <code>0</code> provenance violations).<br>
-        • Run 1's <code>+10.0 pp</code> pass delta has exact McNemar <strong><code>p = 0.5000</code></strong> (95% CI <code>[+0.0 pp, +25.0 pp]</code>) and uncovered 3 suite bugs fixed before Run 2.<br>
-        • Terminal-Bench 3.0 is a <strong>single-arm <code>n = 5</code> pilot</strong> (no paired control). <strong>No live Milestone 3+ cross-session learning benchmark has been run yet.</strong>
+        • <strong>Historical Membranes 1–2 pilot scope:</strong> All local paired trials compared frozen
+        <strong><code>HARNESS_v0.5.0</code> vs. <code>HARNESS_v0.6.0</code></strong>—<strong>not</strong>
+        <code>HARNESS_v0.8.1</code>/<code>v0.8.2</code> and <strong>not</strong> Membrane 3 cross-session learning.<br>
+        • <strong>Experimental controls &amp; limits:</strong> Paired trials used <strong><code>k = 1</code> trial per
+        arm</strong> and <strong><code>--sandbox verifier-only</code></strong> (hidden verifiers ran in
+        <code>bwrap:strict --unshare-net</code>; outer agent used host provider credentials with <code>0</code>
+        provenance violations rather than full <code>bwrap:strict</code> outer-agent sandboxing).<br>
+        • <strong><code>ctx_lens</code> non-attribution:</strong> Both paired <code>two_membrane_v1</code> runs recorded
+        <strong><code>ctx_lens_calls = 0</code></strong> and <code>spillover_events = 0</code>. Zero paired cost or
+        token savings are attributable to <code>ctx_lens</code> folding (gains came from proactive <code>lab_exec</code>
+        filtering + frontier prefix distillation).<br>
+        • <strong>Separate offline vs. paid benchmark costs:</strong> Reproducing the 3 offline M1/M2 CLI demos
+        (<code>reproduce-demos.sh</code>) and suite validation (<code>validate-suite</code>) costs
+        <strong><code>$0</code></strong>. Running the paid historical LLM evaluations cost
+        <strong><code>$4.2082</code> (<code>~$4.21</code>)</strong> combined across both <code>two_membrane_v1</code>
+        paired runs (<code>$2.0926</code> Run 1 + <code>$2.1156</code> Run 2) and <strong><code>$5.0710</code></strong>
+        for the 5-task Terminal-Bench 3.0 Harbor pilot.<br>
+        • <strong>No live Milestone 3+ benchmark:</strong> Statistically generalizable cross-session self-improvement
+        has <strong>not</strong> been measured yet.
       </p>
     </div>
 
@@ -126,11 +398,11 @@ export function getPagesPart2() {
     <div class="chart-grid" data-reveal>
       <div class="chart-card">
         <div class="chart-head">
-          <h3>Frontier Tier · <code>gemini-4-hydrogen#high</code></h3>
-          <span class="tag tag-verified">8/8 Wins · p = 0.0078</span>
+          <h3>Historical Frontier Pilot · <code>gemini-4-hydrogen#high</code></h3>
+          <span class="tag tag-verified">8/8 Paired Wins · p = 0.0078*</span>
         </div>
         <div class="chart-bar-group">
-          <div class="chart-metric-row"><span>Total Cost (8 paired tasks)</span><span>&minus;17.1% (0.829&times;)</span></div>
+          <div class="chart-metric-row"><span>Total API Cost (8 paired tasks)</span><span>&minus;17.1% (0.829&times;)</span></div>
           <div class="chart-track">
             <div class="chart-bar base" style="width:100%;">v0.5.0 Baseline · $1.1565</div>
             <div class="chart-bar harness" style="width:82.9%;">v0.6.0 Membranes 1–2 · $0.9591</div>
@@ -143,29 +415,29 @@ export function getPagesPart2() {
             <div class="chart-bar harness" style="width:81%;">v0.6.0 Membranes 1–2 · 0.81&times;</div>
           </div>
         </div>
-        <div class="chart-note">Pass parity 8/8 (100%) both arms · k=1 · --sandbox verifier-only · ctx_lens_calls=0</div>
+        <div class="chart-note">Pass parity 8/8 (100%) both arms (McNemar pass/fail p=n/a) · *exact two-sided sign test on 8/8 paired cost &amp; token wins p=0.0078 · k=1 · verifier-only · ctx_lens_calls=0 · Run 2 API cost $2.1156</div>
       </div>
 
       <div class="chart-card">
         <div class="chart-head">
-          <h3>Scaffolded Tier · <code>gemini-3.8-flash#low</code></h3>
+          <h3>Historical Scaffolded Pilot · <code>gemini-3.8-flash#low</code></h3>
           <span class="tag tag-m3">20 Tasks · k = 1</span>
         </div>
         <div class="chart-bar-group">
-          <div class="chart-metric-row"><span>Pass Rate (McNemar p = 0.50)</span><span>+10.0 pp [0.0, +25.0]</span></div>
+          <div class="chart-metric-row"><span>Pass Rate (McNemar p = 0.5000)</span><span>+10.0 pp [0.0, +25.0]</span></div>
           <div class="chart-track">
             <div class="chart-bar base" style="width:75%;">v0.5.0 · 15/20 (75.0%, 1 timeout)</div>
             <div class="chart-bar harness" style="width:85%;">v0.6.0 · 17/20 (85.0%, 0 timeouts)</div>
           </div>
         </div>
         <div class="chart-bar-group">
-          <div class="chart-metric-row"><span>Total Cost &amp; Wall Time</span><span>&minus;14.5% cost · 0.84&times; wall</span></div>
+          <div class="chart-metric-row"><span>Total API Cost &amp; Wall Time</span><span>&minus;14.5% cost · 0.84&times; wall</span></div>
           <div class="chart-track">
             <div class="chart-bar base" style="width:100%;">v0.5.0 Baseline · $1.1279</div>
             <div class="chart-bar harness" style="width:85.5%;">v0.6.0 Membranes 1–2 · $0.9647</div>
           </div>
         </div>
-        <div class="chart-note">3 suite bugs fixed post-Run 1 · --sandbox verifier-only · Membranes 1–2 only</div>
+        <div class="chart-note">3 suite-authoring bugs fixed post-Run 1 · verifier-only · ctx_lens_calls=0 · Run 1 API cost $2.0926 (combined paired spend $4.2082)</div>
       </div>
     </div>
 
@@ -173,40 +445,67 @@ export function getPagesPart2() {
       <table>
         <thead>
           <tr>
-            <th>Suite · Model &amp; Tier</th>
-            <th>Scope &amp; Controls</th>
+            <th>Historical Suite · Model &amp; Tier</th>
+            <th>Scope, Controls &amp; API Cost</th>
             <th>Baseline (<code>v0.5.0</code>)</th>
             <th>Two-Membrane (<code>v0.6.0</code>)</th>
-            <th>Verified Highlights &amp; Caveats</th>
+            <th>Verified Highlights &amp; Limitations</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td><strong><code>two_membrane_v1</code></strong><br><code>google/gemini-3.8-flash#low</code> (<code>scaffolded</code>)</td>
-            <td>All 20 tasks (40 trials, <code>k = 1</code>, <code>--sandbox verifier-only</code>)</td>
-            <td><code>15/20 (75.0%)</code><br><code>$1.13 ($1.1279)</code><br><code>1</code> timeout</td>
-            <td><strong><code>17/20 (85.0%)</code></strong><br><strong><code>$0.96 ($0.9647)</code></strong><br><strong><code>0</code> timeouts</strong></td>
-            <td><code>+10.0 pp</code> (McNemar <code>p = 0.50</code>, 95% CI <code>[+0.0, +25.0 pp]</code>); <strong><code>-14.5%</code> cost</strong> (<code>0.855&times;</code>), <code>0.94&times;</code> tokens, <code>0.84&times;</code> wall time; 3 suite bugs fixed post-Run 1.</td>
+            <td>20 tasks (40 trials, <code>k = 1</code>, <code>--sandbox verifier-only</code>)<br><strong>Paid API cost: <code>$2.0926</code></strong></td>
+            <td><code>15/20 (75.0%)</code><br><code>$1.1279</code><br><code>1</code> timeout</td>
+            <td><strong><code>17/20 (85.0%)</code></strong><br><strong><code>$0.9647</code></strong><br><strong><code>0</code> timeouts</strong></td>
+            <td><code>+10.0 pp</code> (exact McNemar <code>p = 0.5000</code>, 95% CI <code>[+0.0, +25.0 pp]</code> — not statistically powered on accuracy); <strong><code>-14.5%</code> cost</strong> (<code>0.855&times;</code>), <code>0.94&times;</code> tokens, <code>0.84&times;</code> wall time; <code>ctx_lens_calls = 0</code>; 3 suite bugs fixed post-Run 1.</td>
           </tr>
           <tr>
             <td><strong><code>two_membrane_v1</code></strong><br><code>google/gemini-4-hydrogen#high</code> (<code>frontier</code>)</td>
-            <td>8 stratified tasks (16 trials, <code>k = 1</code>, <code>--sandbox verifier-only</code>)</td>
-            <td><code>8/8 (100%)</code><br><code>$1.16 ($1.1565)</code></td>
-            <td><strong><code>8/8 (100%)</code></strong><br><strong><code>$0.96 ($0.9591)</code></strong></td>
-            <td><strong><code>-17.1%</code> cost</strong> (<code>0.829&times;</code>), <strong><code>-19.0%</code> policy tokens</strong> (<code>0.81&times;</code>), <strong><code>8/8</code> paired wins</strong> (sign test <code>p = 0.0078</code>); <code>ctx_lens_calls = 0</code> (proactive <code>lab_exec</code> filtering).</td>
+            <td>8 stratified tasks (16 trials, <code>k = 1</code>, <code>--sandbox verifier-only</code>)<br><strong>Paid API cost: <code>$2.1156</code></strong><br><em>(Combined paired: <code>$4.2082</code>)</em></td>
+            <td><code>8/8 (100%)</code><br><code>$1.1565</code></td>
+            <td><strong><code>8/8 (100%)</code></strong><br><strong><code>$0.9591</code></strong></td>
+            <td>Pass parity (<code>8/8</code> both arms; McNemar pass/fail <code>p = n/a</code>); <strong><code>-17.1%</code> cost</strong> (<code>0.829&times;</code>), <strong><code>-19.0%</code> policy tokens</strong> (<code>0.81&times;</code>), <strong><code>8/8</code> paired cost &amp; token wins</strong> (exact two-sided sign test <code>p = 0.0078</code>); <strong><code>ctx_lens_calls = 0</code></strong> (driven by <code>lab_exec</code> filtering + frontier distillation).</td>
           </tr>
           <tr>
             <td><strong>Terminal-Bench 3.0</strong> (Harbor Docker)<br><code>google/gemini-4-hydrogen#high</code></td>
-            <td>5 external tasks (single-arm pilot, <code>n = 5</code>)</td>
+            <td>5 scheduled external tasks (single-arm pilot, <code>n = 5</code>, no paired control)<br><strong>Paid API cost: <code>$5.0710</code></strong></td>
+            <td>&mdash; <em>(single-arm)</em></td>
+            <td><strong><code>3/5 (60.0%)</code> scheduled</strong><br><code>3/4 (75.0%)</code> executed<br><code>3/3</code> non-filtered<br><code>$5.0710</code></td>
+            <td><strong>Primary scheduled result: <code>3/5</code></strong> (never advertised as 100%). Passed: <code>cad-model</code>, <code>hof-topology-interpenetration</code>, <code>mp-checkpoint-consolidation</code>. Failed/skipped: <code>1</code> upstream provider error (<code>ico-path-patch</code>: Gemini false-positive <code>provider.content-filter</code> on step 8, <code>$0.1080</code>) + <code>1</code> infra skip (<code>memcached-backdoor</code>: 2-vCPU runner vs <code>&gt;2</code> CPU task spec, <code>$0.00</code>). On <code>cad-model</code>, <code>ctx_lens</code> folded 5 handles (<code>~122.8K</code> heuristic tok freed) and restored <code>1</code> handle (<code>t15</code>).</td>
+          </tr>
+          <tr>
+            <td><strong>Offline CLI Demos &amp; Suite Validation</strong><br><code>HARNESS_v0.8.2</code></td>
+            <td><code>reproduce-demos.sh</code> + <code>run-benchmark.py validate-suite</code><br><strong>Offline cost: <code>$0</code></strong></td>
             <td>&mdash;</td>
-            <td><strong><code>3/4 (75.0%)</code></strong> executed<br>(<code>3/5</code> incl. 2-CPU skip; <code>$5.07</code>)</td>
-            <td>Zero <code>/app</code> clobber (<code>XDG_CONFIG_HOME</code> staging); autonomous <code>ctx_lens</code> fold (<strong><code>~122.8K</code> tok freed</strong>) + verbatim restore on 35-step <code>terminal-bench/cad-model</code>.</td>
+            <td>3/3 M1–M2 CLI demos<br>20/20 starter-fail checks</td>
+            <td>Deterministic local execution with zero LLM API spend—strictly separate from the paid historical LLM benchmark runs above.</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    ${codeBlock("Reproduce a paired ablation on HARNESS_v0.8.2 locally (archived v0.5.0/v0.6.0 live in private R&D archive)", `python3 -B scripts/run-benchmark.py run \\
+    <div class="note-rule" style="margin-top:20px;">
+      <div class="note-rule-title"><code>ctx_lens</code> Evidence Assessment (Demonstrated Mechanism vs. Unproven Benchmark Lift)</div>
+      <p>
+        • <strong>Paired <code>two_membrane_v1</code> runs:</strong> <code>ctx_lens_calls = 0</code> across all 56 trials;
+        benchmark cost/token improvements are <strong>not</strong> attributable to <code>ctx_lens</code>.<br>
+        • <strong><code>terminal-bench/cad-model</code> live demonstration (<code>EVALUATION_REPORT.md</code> §5):</strong>
+        The model autonomously folded 5 handles (<code>t10, t11, t15, t16, t17</code>), reporting
+        <code>~122.8K</code> estimated tokens freed (computed by the plugin's <code>ceil(chars/4) - 40</code> heuristic,
+        not exact tokenizer counts), and later restored <strong>1</strong> handle (<code>t15</code>). Exact total
+        pre-fold/post-fold context sizes (e.g., <code>164K</code> / <code>41.2K</code> used in our interactive simulator)
+        are <strong>not</strong> recorded in <code>EVALUATION_REPORT.md</code>, the remaining 4 handles were not
+        restored during that run, and the raw Harbor artifact zip is archived privately (SHA-256 recorded in
+        <code>EVALUATION_REPORT.md</code>). Because of this, we avoid unqualified "100% lossless" claims and describe
+        <code>ctx_lens</code> accurately as a <strong>unit-tested, live-demonstrated non-destructive folding mechanism</strong>
+        whose persisted session DB remains unmodified until OpenCode compaction.
+      </p>
+    </div>
+
+    ${codeBlock("Reproduce a paired ablation on HARNESS_v0.8.2 locally (incurs LLM provider API cost; validate-suite alone is $0)", `python3 -B scripts/run-benchmark.py validate-suite --check-starter-fails  # $0 offline check
+
+python3 -B scripts/run-benchmark.py run \\
   --run-id rep-v082-ablation \\
   --arm control=harness/baseline/HARNESS_v0.8.2:strip_plugin \\
   --arm v0.8.2=harness/baseline/HARNESS_v0.8.2 \\
@@ -219,30 +518,92 @@ export function getPagesPart2() {
   <div class="container">
     <div class="section-head">
       <div>
-        <span class="folio-label">Section 03 · Immutable Provenance</span>
-        <h2>Preserved Release Evidence Ledgers</h2>
+        <span class="folio-label">Section 03 · Version-Specific Ledger &amp; Immutable Provenance</span>
+        <h2>Verification Statistics Across Releases &amp; Preserved Ledgers</h2>
       </div>
-      <p>Historical audit artifacts remain preserved byte-for-byte in the repository so claims can be checked directly against primary evidence.</p>
+      <p>Metrics differ cleanly across frozen milestones and are never collapsed into a single figure. Preserved milestone evidence files remain untouched byte-for-byte; known prose errata are documented externally.</p>
+    </div>
+
+    <div class="table-wrap" style="margin-bottom:24px;">
+      <table>
+        <thead>
+          <tr>
+            <th>Verification Metric</th>
+            <th>M2 / <code>HARNESS_v0.8.1</code><br><span class="mono" style="font-size:0.72rem;">Private R&amp;D Archive</span></th>
+            <th>Public Release / <code>HARNESS_v0.8.2</code><br><span class="mono" style="font-size:0.72rem;">Git Tag <code>v0.8.2</code></span></th>
+            <th>Current <code>main</code><br><span class="mono" style="font-size:0.72rem;">Post-<code>v0.8.2</code> Mode B &amp; Evidence Pass</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Automated Tests (16 modules)</strong></td>
+            <td><code>350</code> <em>(incl. <code>18</code> methods in <code>test_meta_harness_m2_v08.py</code>)</em></td>
+            <td><code>353</code> <em>(incl. <code>20</code> methods in <code>test_meta_harness_m2_v08.py</code>)</em></td>
+            <td><code>357</code> <em>(<code>+4</code> Mode B live preflight, identity &amp; spoof-resistance tests)</em></td>
+          </tr>
+          <tr>
+            <td><strong>Permission Rules (<code>opencode.jsonc</code>)</strong></td>
+            <td><code>859</code> (+ <code>164</code> V2 hard policies)</td>
+            <td><code>855</code> (+ <code>175</code> V2 hard policies)</td>
+            <td><code>855</code> (+ <code>175</code> V2 hard policies; <code>0</code> active payload drift)</td>
+          </tr>
+          <tr>
+            <td><strong>Immutable Baselines</strong></td>
+            <td><code>16</code> (<code>HARNESS_v0.1.0</code>–<code>v0.8.1</code>)</td>
+            <td><code>17</code> cumulative in private R&amp;D archive (<code>1</code> portable <code>HARNESS_v0.8.2</code> in public repo)</td>
+            <td><code>17</code> cumulative (<code>1</code> portable <code>HARNESS_v0.8.2</code> in public repo, untouched)</td>
+          </tr>
+          <tr>
+            <td><strong>Integrity-Verified Scripts</strong></td>
+            <td><code>41</code></td>
+            <td><code>42</code> (added <code>bootstrap-workspace.py</code>)</td>
+            <td><code>42</code> (re-hashed in <code>scripts.json</code> after Mode B preflight fix)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note-rule ochre" style="margin-bottom:24px;">
+      <div class="note-rule-title">Non-Mutating Errata for Frozen <code>M2_RELEASE_EVIDENCE.md</code> &amp; Governed <code>RESEARCH_BASIS.md</code></div>
+      <p>
+        • <strong><code>harness/releases/v0.8.1/M2_RELEASE_EVIDENCE.md</code></strong> (SHA-256
+        <code>bec289d6c1714115502d7037c10207871db8e613f63de10ee79cb43e21c72bf6</code>) is pinned in milestone witness
+        records and preserved byte-for-byte. Three documented errata apply: (1) lines 51 &amp; 85 state <code>17</code>
+        M2 test suites where the actual count at <code>HARNESS_v0.8.1</code> freeze was <code>18</code> test methods;
+        (2) line 77 cites <code>scripts/mh_diagnose.py:794–833</code> where the actual
+        <code>_python_c_calls_test_runner</code> function spans lines <code>812–870</code> (and its surrounding AST
+        helper block spans lines <code>786–870</code>; note frozen <code>PUBLIC_RELEASE_EVIDENCE.md:47</code> also
+        miscited line 76 / <code>786–854</code>); (3) Section 3's "9 iterative independent adversarial audit rounds"
+        were <strong>author-run adversarial review rounds</strong> using parallel reviewer agents, regression testing,
+        and live OpenCode <code>v2.4.5</code> exploit testing—not unaffiliated external audits.<br>
+        • <strong>Governed <code>HARNESS_v0.8.2</code> docs (<code>RESEARCH_BASIS.md</code> &amp;
+        <code>harness/README.md</code>):</strong> Kept untouched to preserve zero active-payload drift against
+        <code>HARNESS_v0.8.2</code>. Verified venue, author, date-range (<code>2025–2026</code>), and claim-precision
+        updates for <code>RESEARCH_BASIS.md</code> and provenance wording errata for <code>harness/README.md:29,61</code>
+        are recorded in
+        <a href="${REPO}/blob/main/docs/PUBLIC_EVIDENCE_AND_CLAIM_LEDGER.md" rel="noopener"><code>docs/PUBLIC_EVIDENCE_AND_CLAIM_LEDGER.md</code></a>
+        and queued for a future human-authorized <code>HARNESS_v0.8.3</code> baseline.
+      </p>
     </div>
 
     <div class="ledger-3">
       <article class="ledger-item">
         <span class="tag tag-verified">Unmodified Anchor</span>
-        <h3 style="margin-top:10px;">Milestone 2 Audit Ledger</h3>
-        <p>Complete 9-round adversarial security &amp; diagnosis audit record for frozen <code>HARNESS_v0.8.1</code> (preserved verbatim).</p>
+        <h3 style="margin-top:10px;">Milestone 2 Review Ledger</h3>
+        <p>Complete 9-round author-run adversarial review &amp; diagnosis record for frozen <code>HARNESS_v0.8.1</code> (preserved verbatim; see errata above).</p>
         <p><a href="${REPO}/blob/main/harness/releases/v0.8.1/M2_RELEASE_EVIDENCE.md" rel="noopener">M2_RELEASE_EVIDENCE.md &rarr;</a></p>
       </article>
       <article class="ledger-item">
         <span class="tag tag-m1">v0.8.2 Public Release</span>
         <h3 style="margin-top:10px;">Public Release Evidence</h3>
-        <p>External-user security upgrades, historical baseline disposition, Apache-2.0 IP compliance validation, and M2 errata.</p>
+        <p>External-user security upgrades, historical baseline disposition, Apache-2.0 IP compliance validation, and M2 errata (preserved verbatim).</p>
         <p><a href="${REPO}/blob/main/harness/releases/v0.8.2/PUBLIC_RELEASE_EVIDENCE.md" rel="noopener">PUBLIC_RELEASE_EVIDENCE.md &rarr;</a></p>
       </article>
       <article class="ledger-item">
-        <span class="tag tag-m2">v0.7.0 / v0.7.1 Evals</span>
-        <h3 style="margin-top:10px;">Empirical Evaluation Report</h3>
-        <p>Full per-task breakdowns, Wilson CIs, paired bootstrap stats, and Terminal-Bench 3.0 pilot traces.</p>
-        <p><a href="${REPO}/blob/main/harness/releases/v0.7.0/EVALUATION_REPORT.md" rel="noopener">EVALUATION_REPORT.md &rarr;</a></p>
+        <span class="tag tag-m2">Evidence Errata &amp; Claim Ledger</span>
+        <h3 style="margin-top:10px;">Claim Ledger &amp; Errata</h3>
+        <p>Complete claim-to-source ledger, version statistics, 21-citation verification report, Mode B reproduction/fix, and <code>v0.7.0</code> evaluation pointer.</p>
+        <p><a href="${REPO}/blob/main/docs/PUBLIC_EVIDENCE_AND_CLAIM_LEDGER.md" rel="noopener">PUBLIC_EVIDENCE_AND_CLAIM_LEDGER.md &rarr;</a> · <a href="${REPO}/blob/main/harness/releases/v0.7.0/EVALUATION_REPORT.md" rel="noopener">EVALUATION_REPORT.md &rarr;</a></p>
       </article>
     </div>
   </div>
@@ -287,8 +648,8 @@ export function getPagesPart2() {
   <div class="container">
     <div class="section-head">
       <div>
-        <span class="folio-label">Section 05 · Literature Basis</span>
-        <h2>Audited Papers Mapped to <em>v0.8.2 Mechanisms</em></h2>
+        <span class="folio-label">Section 05 · Verified Literature Basis (2025–2026)</span>
+        <h2>All 21 Verified References Mapped to <em>v0.8.2 Mechanisms</em></h2>
       </div>
       <div class="tab-strip" role="group" aria-label="Filter research papers">
         <button type="button" class="tab-btn" data-paper-filter="all" aria-pressed="true">All (${PAPERS.length})</button>
@@ -299,13 +660,21 @@ export function getPagesPart2() {
       </div>
     </div>
 
+    <p style="font-size:0.88rem;color:var(--text-secondary);margin-top:0;margin-bottom:16px;">
+      Every reference below (21 numbered entries covering 29 canonical arXiv papers and published DOIs, all dated
+      <strong>2025–2026</strong>) was verified directly against arXiv metadata, conference proceedings, and paper text.
+      Status badges distinguish <strong>peer-reviewed conference papers</strong>, <strong>workshop papers</strong>,
+      <strong>arXiv preprints</strong>, and <strong>work under review</strong>. Published external findings motivate
+      design choices—they do <em>not</em> prove this workspace reproduces those numbers.
+    </p>
+
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Ref</th><th>Paper &amp; Citation</th><th>Direct Architectural Effect in <code>v0.8.2</code></th></tr></thead>
+        <thead><tr><th>Ref</th><th>Paper, Venue Status &amp; Canonical Links</th><th>Verified Claim &amp; Architectural Effect in <code>v0.8.2</code></th></tr></thead>
         <tbody>${paperRows}</tbody>
       </table>
     </div>
-    <p><a href="${REPO}/blob/main/RESEARCH_BASIS.md" rel="noopener">Read the complete 21-paper RESEARCH_BASIS.md &rarr;</a></p>
+    <p><a href="${REPO}/blob/main/RESEARCH_BASIS.md" rel="noopener">Read frozen HARNESS_v0.8.2 RESEARCH_BASIS.md &rarr;</a> · <a href="${REPO}/blob/main/docs/PUBLIC_EVIDENCE_AND_CLAIM_LEDGER.md" rel="noopener">Read full citation verification &amp; errata report &rarr;</a></p>
   </div>
 </section>
 `
@@ -318,11 +687,11 @@ export function getPagesPart2() {
       file: "security.html",
       navLabel: "Security",
       title: "Security & Honest Threat Model — OpenCode Meta-Harness (v0.8.2)",
-      description: "Three-membrane threat model (local_same_uid_ed25519), Linux bwrap:strict isolation, OpenCode V2 hard policies, known non-blocking P2 limitations, and private vulnerability disclosure.",
+      description: "Three-membrane threat model (local_same_uid_ed25519), Linux bwrap:strict isolation, OpenCode V2 hard policies, author-run adversarial review provenance, Mode B preflight behavior, and private vulnerability disclosure.",
       searchEntries: [
         { title: "Honest Threat Model (local_same_uid_ed25519)", snippet: "OS-enforced vs policy-enforced vs cryptographic tamper-evidence vs explicit non-claims.", anchor: "#threat-model", keywords: "security threat model local_same_uid_ed25519 bwrap" },
-        { title: "v0.8.2 Security Hardening", snippet: "Fail-closed dynamic contributor guard, root-.git push block, GIT_CEILING_DIRECTORIES, safe-fetch HOME guard.", anchor: "#v082-hardening", keywords: "local-contributor.json git push safe-fetch anti-tofu" },
-        { title: "Documented Non-Blocking Limitations", snippet: "Transparent P2 items and architectural findings disclosed openly.", anchor: "#limitations", keywords: "limitations p2 MEM_ID_RE AST" },
+        { title: "v0.8.2 Hardening & Mode B Publishing Security", snippet: "Fail-closed dynamic contributor guard, Mode B --live --command ask-gate fix, plugin-unloaded and non-interactive behavior.", anchor: "#v082-hardening", keywords: "local-contributor.json git push safe-fetch anti-tofu mode b ask non-interactive" },
+        { title: "Author-Run Review Provenance & Known Limitations", snippet: "Distinguishing 9 author-run adversarial review rounds from external audits; documented P2 limits and v0.8.3 candidates.", anchor: "#limitations", keywords: "limitations p2 MEM_ID_RE AST author-run review provenance" },
         { title: "Private Vulnerability Reporting", snippet: "GitHub Private Vulnerability Reporting and 72h / 7d response targets.", anchor: "#disclosure", keywords: "disclosure vulnerability advisory SECURITY.md" }
       ],
       body: `
@@ -333,14 +702,14 @@ export function getPagesPart2() {
         <span class="folio-label">Security Architecture · local_same_uid_ed25519</span>
         <h1>Defense in Depth With <em>Explicit Non-Claims</em></h1>
         <p class="lead">
-          Security credibility depends as much on stating what a system <em>does not</em> defend against as on proving
-          what it enforces. Below are our exact kernel, policy, and cryptographic bounds.
+          Security credibility depends as much on stating what a system <em>does not</em> defend against—and how it was
+          actually assessed—as on proving what it enforces. Below are our exact kernel, policy, and cryptographic bounds.
         </p>
       </div>
       <div class="banner-meta">
-        ADVERSARIAL AUDITS: 9 ROUNDS<br>
-        CRITICAL/HIGH (P0/P1): 0<br>
-        REGRESSION SUITE: 353 TESTS<br>
+        AUTHOR-RUN REVIEWS: 9 ROUNDS<br>
+        EXTERNAL AUDIT: NOT YET CONDUCTED<br>
+        TESTS: 357 (353 AT v0.8.2 TAG)<br>
         DISCLOSURE: PRIVATE ADVISORY
       </div>
     </div>
@@ -389,15 +758,15 @@ export function getPagesPart2() {
             <span class="tag tag-m1">Deny</span>
           </button>
           <button type="button" class="wall-cmd-btn" data-wall-probe="selfpr" aria-pressed="false">
-            <code>gh pr create --repo HimanshuPathak2725/opencode-meta-harness</code>
+            <code>gh pr create --draft --repo &lt;you&gt;/repo --base main --head &lt;you&gt;:fix/1 ...</code>
             <span class="tag tag-m1">Deny</span>
           </button>
           <button type="button" class="wall-cmd-btn" data-wall-probe="draftpr" aria-pressed="false">
-            <code>gh pr create --repo upstream/pkg --draft</code>
+            <code>gh pr create --draft --repo upstream/pkg --base main --head &lt;you&gt;:fix/1 ...</code>
             <span class="tag tag-m3">Ask</span>
           </button>
           <button type="button" class="wall-cmd-btn" data-wall-probe="labexec" aria-pressed="false">
-            <code>python3 -B scripts/lab.py exec -- python3 -c "print(1+1)"</code>
+            <code>python3 scripts/lab.py exec --lang python --code-b64 cHJpbnQoMSsxKQ==</code>
             <span class="tag tag-m2">Allow</span>
           </button>
         </div>
@@ -427,7 +796,7 @@ export function getPagesPart2() {
   <div class="container">
     <div class="section-head">
       <div>
-        <span class="folio-label">Section 01 · Control Layers</span>
+        <span class="folio-label">Section 02 · Control Layers</span>
         <h2>What Is Enforced vs. Out of Scope</h2>
       </div>
       <p>Three independent control layers enforce separation even when a language model is compromised by untrusted repository text.</p>
@@ -466,13 +835,25 @@ export function getPagesPart2() {
     </div>
 
     <div class="note-rule" style="margin-top:26px;">
-      <div class="note-rule-title">Explicit Non-Claims (local_same_uid_ed25519 Boundary)</div>
+      <div class="note-rule-title">Explicit Non-Claims &amp; Runtime Mode Disclosures (<code>local_same_uid_ed25519</code>)</div>
       <p>
         • <strong>Same-UID host shell compromise:</strong> Local Ed25519 private keys live outside the workspace in
         <code>0700/0600</code> directories masked in <code>bwrap</code> and hard-denied in OpenCode, <strong>but share
         the host Linux UID</strong>. An arbitrary host command manually approved by a human outside <code>bwrap</code>
         can bypass same-UID permissions or roll back an entire local directory to an earlier validly signed snapshot.
         Closing this boundary requires a separate OS service user and remote C2SP transparency cosigning (future work).<br>
+        • <strong>Plugin-unloaded &amp; non-interactive Mode B boundaries (including open <code>HARNESS_v0.8.3</code>
+        security disclosure):</strong> If <code>.opencode/plugins/harness-kernel/index.ts</code> is unloaded, static
+        <code>.opencode/opencode.jsonc</code> evaluates all 4 bounded publishing operations to <code>ask</code> (zero
+        auto-<code>allow</code>), and non-interactive <code>opencode run</code> without <code>--auto</code> fails closed
+        on <code>ask</code> prompts. <strong>Important warning on <code>opencode run --auto</code>:</strong> author-run
+        adversarial review of frozen <code>HARNESS_v0.8.2</code> identified two P1 governed-payload defects:
+        POSIX/Bash backslash-newline (<code>\&lt;LF&gt;</code>) line continuation splits tokens across both
+        <code>harness-kernel/index.ts</code> and <code>opencode.jsonc</code> rules/<code>policies</code>, and
+        stdin-piped shells (<code>printf ... | bash</code>) bypass <code>harness-kernel</code>—downgrading hard denies
+        to <code>ask</code> (which <code>--auto</code> auto-approves). <strong>Do not run
+        <code>opencode run --auto</code> against untrusted repositories or with active GitHub credentials</strong> until
+        a human-authorized <code>HARNESS_v0.8.3</code> governed-payload security release closes these gaps.<br>
         • <strong>Pre-bootstrap TOFU window:</strong> Maintainer <code>*.pub</code> keys are intentionally absent from
         the public repo. Humans <strong>must</strong> run <code>python3 -B scripts/bootstrap-workspace.py</code> before
         starting any agent session (<code>scripts/check-session-preflight.py</code> fails closed until all 3 keys exist).
@@ -485,17 +866,18 @@ export function getPagesPart2() {
   <div class="container">
     <div class="section-head">
       <div>
-        <span class="folio-label">Section 02 · HARNESS_v0.8.2 Upgrades</span>
+        <span class="folio-label">Section 03 · HARNESS_v0.8.2 Upgrades &amp; Mode B Preflight Remediation</span>
         <h2>External-User Security Hardening</h2>
       </div>
-      <p>Every upgrade below was verified across 9 independent adversarial audits (0 P0 / 0 P1) and automated permission &amp; security regression tests before cutting <code>v0.8.2</code>.</p>
+      <p>Verified through <strong>nine author-run adversarial review rounds</strong> incorporating parallel reviewer agents, automated regression testing (<code>357</code> tests on <code>main</code>; <code>353</code> at <code>v0.8.2</code> tag; <code>350</code> at <code>v0.8.1</code> M2 freeze), and live OpenCode <code>v2.4.5</code> exploit verification. <strong>No unaffiliated external third-party security audit has been conducted yet.</strong></p>
     </div>
 
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Boundary</th><th>Hardening Implemented in <code>v0.8.2</code></th></tr></thead>
+        <thead><tr><th>Boundary</th><th>Hardening Implemented (<code>v0.8.2</code> + Post-<code>v0.8.2</code> Mode B Preflight Fix)</th></tr></thead>
         <tbody>
           <tr><td><strong>External-User Publishing</strong></td><td>Eliminated hardcoded author identity; dynamic fail-closed lookup in gitignored, edit/shell-denied <code>harness/policy/local-contributor.json</code>; case-folded self-repo denial &amp; <code>--head</code> validation for every adopter.</td></tr>
+          <tr><td><strong>Mode B Live Preflight (<code>check-publish-preflight.py</code>)</strong></td><td>Remediated on <code>main</code>: unified canonical argv parser prevents option-value target/base spoofing (<code>--body "--repo=..."</code>); <code>--live --command</code> probes GitHub on explicit <code>ask</code>-gated rules and fails closed if probing did not run; removed ambient <code>_gh_login()</code> fallback; blocked unbraced <code>$VAR</code>/<code>{}</code>/TAB and missing/<code>*.key</code> <code>--body-file</code>; preserves <code>effect="ask"</code> across <code>--command</code> and <code>--check-repo</code>.</td></tr>
           <tr><td><strong>Root-<code>.git</code> Safety</strong></td><td>Blocked <code>git push</code> outside <code>worktrees/&lt;owner&gt;__&lt;repo&gt;/&lt;slug&gt;</code> in <code>harness-kernel</code> and static <code>opencode.jsonc</code>; added <code>GIT_CEILING_DIRECTORIES</code> + fail-closed checks in <code>lab.py git</code>.</td></tr>
           <tr><td><strong>Repo-Name Isolation</strong></td><td>Replaced overbroad <code>*meta-harness*</code> globs with path-bounded Membrane 3 state rules so clones named <code>opencode-meta-harness</code> work seamlessly while <code>~/.local/state/meta-harness/</code> remains hard-denied.</td></tr>
           <tr><td><strong>Safe Egress (<code>safe-fetch.py</code>)</strong></td><td>Refuses <code>--out</code> inside <code>$HOME</code> or dotfiles even when <code>$HOME</code> resides under <code>/tmp/opencode</code> (blocking <code>.gitconfig</code> clobber before any network call).</td></tr>
@@ -510,17 +892,30 @@ export function getPagesPart2() {
   <div class="container">
     <div class="section-head">
       <div>
-        <span class="folio-label">Section 03 · Open Disclosures</span>
-        <h2>Known Non-Blocking P2 Limitations &amp; Responsible Disclosure</h2>
+        <span class="folio-label">Section 04 · Assessment Provenance &amp; Open Disclosures</span>
+        <h2>Review Provenance, Known Limitations &amp; Responsible Disclosure</h2>
       </div>
-      <p>Documented transparently from <code>M2_RELEASE_EVIDENCE.md</code> §4 and independent launch audits.</p>
+      <p>Documented transparently from <code>M2_RELEASE_EVIDENCE.md</code> §4, author-run adversarial review rounds, and our post-release Mode B review.</p>
+    </div>
+
+    <div class="table-wrap" style="margin-bottom:20px;">
+      <table>
+        <thead><tr><th>Assessment Category</th><th>Conducted?</th><th>Scope &amp; Evidence</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Author-run adversarial testing</strong></td><td>Yes (9 rounds)</td><td>Author-directed exploit generation and remediation across <code>v0.8.1</code> M2 freeze and <code>v0.8.2</code> portability pass.</td></tr>
+          <tr><td><strong>Parallel reviewer agents</strong></td><td>Yes</td><td>Parallel <code>adversarial-reviewer</code> and <code>test-auditor</code> agent passes challenging sandbox, plugin, diagnosis, and Mode B paths.</td></tr>
+          <tr><td><strong>Live empirical exploit verification</strong></td><td>Yes</td><td>Isolated <code>/tmp/opencode/</code> reproduction against live OpenCode <code>v2.4.5</code> (and isolated fake-<code>gh</code> Mode B preflight tests).</td></tr>
+          <tr><td><strong>External independent security audit</strong></td><td><strong>No</strong></td><td>No unaffiliated external third-party auditor has audited this repository yet. External scrutiny is welcomed via <a href="#disclosure">Private Vulnerability Reporting</a>.</td></tr>
+        </tbody>
+      </table>
     </div>
 
     <ul>
+      <li><strong>[P1 · Governed <code>HARNESS_v0.8.3</code> security candidates]</strong> (1) POSIX/Bash backslash-newline (<code>\&lt;LF&gt;</code>) line continuation splits tokens in frozen <code>HARNESS_v0.8.2</code> <code>.opencode/plugins/harness-kernel/index.ts</code> and <code>.opencode/opencode.jsonc</code> rules/<code>policies</code>, and (2) stdin-piped shells (<code>| bash</code> / <code>| sh</code>) bypass <code>harness-kernel</code>—downgrading hard denies to <code>ask</code> (unsafe under <code>opencode run --auto</code>). Requires a human-authorized <code>HARNESS_v0.8.3</code> governed-payload release to strip/reject <code>\&lt;LF&gt;</code> and harden stdin-piped shells in <code>harness-kernel</code> plus targeted <code>shell:*\\\n*</code> / <code>shell:*\\\r\n*</code> denies in V2 <code>policies</code>.</li>
+      <li><strong>[P2 · Governed <code>HARNESS_v0.8.3</code> candidates]</strong> <code>harness-kernel/index.ts</code> gaps: <code>assertSafeGitPushArgs</code> contributor/self-repo check (mitigated today by static <code>ask</code>, fail-closed <code>check-publish-preflight.py</code>, and <code>install-worktree-guard.py</code>), requiring <code>--clone=false</code>/<code>--remote=false</code> on <code>gh repo fork</code>, bundled <code>-wF.env</code> on <code>gh pr comment</code>, <code>gh alias set</code>, and <code>-Ximporttime</code>/<code>-Wmodule</code> before <code>python3 -m</code>; plus plugin-unloaded <code>opencode.jsonc</code> pattern gaps (attached <code>git -C</code>/<code>-c</code>, <code>--draft=0</code>, <code>bash -c</code> policy patterns, and <code>*$*</code> trailing denies).</li>
       <li><code>scripts/lab.py:60</code>: unused <code>MEM_ID_RE</code> regex constant (dead code; zero runtime impact).</li>
-      <li><code>.opencode/plugins/harness-kernel/index.ts</code>: minor flag-scan edge case when <code>-Ximporttime</code> or <code>-Wmodule</code> precedes <code>-m</code> on <code>ask</code>-gated <code>python3</code>.</li>
-      <li><code>scripts/mh_diagnose.py</code>: contrived static dead-code AST duals (e.g., <code>if []:</code>, unconsumed generators) in <code>_python_c_calls_test_runner</code>.</li>
-      <li>See <a href="./roadmap.html#maintenance">Near-Term Maintenance (<code>v0.8.3</code> candidates)</a> and <a href="${REPO}/blob/main/SECURITY.md" rel="noopener">SECURITY.md</a> for full details.</li>
+      <li><code>scripts/mh_diagnose.py</code>: contrived static dead-code AST duals (e.g., <code>if []:</code>, unconsumed generators) in <code>_python_c_calls_test_runner</code> (lines <code>812–870</code>, helper block <code>786–870</code>; note erratum for frozen <code>M2_RELEASE_EVIDENCE.md:77</code>).</li>
+      <li>See <a href="./roadmap.html#maintenance">Near-Term Maintenance &amp; <code>HARNESS_v0.8.3</code> Candidates</a>, <a href="${REPO}/blob/main/docs/PUBLIC_EVIDENCE_AND_CLAIM_LEDGER.md" rel="noopener">PUBLIC_EVIDENCE_AND_CLAIM_LEDGER.md</a>, and <a href="${REPO}/blob/main/SECURITY.md" rel="noopener">SECURITY.md</a> for full details.</li>
     </ul>
 
     <div class="note-rule verified" id="disclosure">
@@ -673,7 +1068,7 @@ export function getPagesPart2() {
   <div class="container">
     <div class="section-head">
       <div>
-        <span class="folio-label">Section 02 · Copyable Commands</span>
+        <span class="folio-label">Section 03 · Copyable Commands</span>
         <h2>8-Step Fork-First Contribution Workflow</h2>
       </div>
       <p>Disable direct pushes to <code>upstream</code> immediately after cloning your fork, and mirror <code>.github/workflows/ci.yml</code> locally before pushing.</p>
@@ -736,7 +1131,7 @@ gh pr create --repo HimanshuPathak2725/opencode-meta-harness --base main --head 
   <div class="container">
     <div class="section-head">
       <div>
-        <span class="folio-label">Section 03 · Four Tracks</span>
+        <span class="folio-label">Section 04 · Four Tracks</span>
         <h2>Engineering, Research, Benchmarks &amp; Critique</h2>
       </div>
       <p>Code is only one track. Rigorous negative results, benchmark replications, and threat-model critiques are first-class contributions.</p>
@@ -771,7 +1166,7 @@ gh pr create --repo HimanshuPathak2725/opencode-meta-harness --base main --head 
   <div class="container">
     <div class="section-head">
       <div>
-        <span class="folio-label">Section 04 · Governance</span>
+        <span class="folio-label">Section 05 · Governance</span>
         <h2>Branch Rulesets &amp; Non-Vanity Health Signals</h2>
       </div>
       <p>GitHub Stars and Forks measure approximate passive interest—never security assurance or scientific truth.</p>
@@ -812,7 +1207,7 @@ gh pr create --repo HimanshuPathak2725/opencode-meta-harness --base main --head 
       description: "Transparent timeline distinguishing shipped milestones (v0.8.0, v0.8.1, v0.8.2), active maintenance candidates, and future Milestone 3+ research.",
       searchEntries: [
         { title: "Shipped Milestones (v0.8.0, v0.8.1, v0.8.2)", snippet: "Milestone 1 capture, Milestone 2 offline diagnosis & retrieval, and v0.8.2 public portability.", anchor: "#shipped", keywords: "roadmap shipped v0.8.0 v0.8.1 v0.8.2 milestone 1 milestone 2" },
-        { title: "Near-Term Maintenance (v0.8.3 Candidates)", snippet: "Concrete audit findings queued cleanly without mutating frozen v0.8.2.", anchor: "#maintenance", keywords: "maintenance p2 check-publish-preflight create-snapshot" },
+        { title: "Near-Term Maintenance & HARNESS_v0.8.3 Candidates", snippet: "Author-run review items and governed v0.8.3 security/doc candidates queued cleanly without mutating frozen v0.8.2.", anchor: "#maintenance", keywords: "maintenance p1 p2 v0.8.3 harness-kernel line-continuation create-snapshot" },
         { title: "Open Research Agenda (Milestone 3+)", snippet: "Live knowledge application, counterfactual attribution, capability distillation, separate-UID trust.", anchor: "#milestone-3", keywords: "milestone 3 future research roadmap" }
       ],
       body: `
@@ -849,10 +1244,10 @@ gh pr create --repo HimanshuPathak2725/opencode-meta-harness --base main --head 
   <div class="container">
     <div class="section-head">
       <div>
-        <span class="folio-label">Solid Strata · Completed &amp; Independently Verified</span>
+        <span class="folio-label">Solid Strata · Completed &amp; Regression-Verified</span>
         <h2>Shipped Milestones</h2>
       </div>
-      <p>Every stratum below is frozen, cryptographically hashed, and backed by <code>353</code> automated tests.</p>
+      <p>Every stratum below is frozen, cryptographically hashed, and verified by automated regression tests (<code>350</code> at <code>v0.8.1</code>, <code>353</code> at <code>v0.8.2</code> tag, <code>357</code> on current <code>main</code>).</p>
     </div>
 
     <div class="strata-timeline">
@@ -876,7 +1271,7 @@ gh pr create --repo HimanshuPathak2725/opencode-meta-harness --base main --head 
           <li>Deterministic offline diagnosis &amp; anti-contaminated <code>KnowledgeUnit</code> lifecycle (<code>mh_diagnose.py</code>).</li>
           <li>Read-only, negation-aware <code>mh_retrieve --m2-safe</code> tool.</li>
           <li>Kernel-overlaid allowlist-only sanitized <code>lab.py git</code> &amp; zero-trust shell/git/gh guards.</li>
-          <li>9 independent adversarial audit rounds (<code>0 P0</code>, <code>0 P1</code>).</li>
+          <li>Nine author-run adversarial review rounds incorporating parallel reviewer agents, regression testing (<code>350</code> tests, <code>859</code> permission rules, <code>164</code> V2 hard policies, <code>41</code> scripts, <code>16</code> baselines), and live exploit verification (<code>0 P0 / 0 P1</code>).</li>
         </ul>
       </article>
 
@@ -885,9 +1280,9 @@ gh pr create --repo HimanshuPathak2725/opencode-meta-harness --base main --head 
         <span class="tag tag-m1">Current Release · v0.8.2</span>
         <h3 style="margin-top:10px;">Public Release Portability &amp; Security</h3>
         <ul>
-          <li>Identity-agnostic <code>opencode.jsonc</code> (<code>ask</code>-default publishing) + fail-closed dynamic <code>local-contributor.json</code> guard.</li>
+          <li>Identity-agnostic <code>opencode.jsonc</code> (<code>855</code> permission rules, <code>175</code> V2 hard policies, <code>ask</code>-default publishing) + fail-closed dynamic <code>local-contributor.json</code> guard.</li>
           <li>Root-<code>.git</code> push confinement &amp; <code>GIT_CEILING_DIRECTORIES</code>.</li>
-          <li>One-command <code>bootstrap-workspace.py</code>, atomic key-init, Apache-2.0 license, CI, <code>353</code> tests.</li>
+          <li>One-command <code>bootstrap-workspace.py</code> (<code>42</code> verified scripts), atomic key-init, Apache-2.0 license, CI, <code>353</code> tests at <code>v0.8.2</code> tag (<code>357</code> on <code>main</code> after Mode B preflight hardening).</li>
         </ul>
       </article>
     </div>
@@ -901,31 +1296,31 @@ gh pr create --repo HimanshuPathak2725/opencode-meta-harness --base main --head 
     <div class="section-head">
       <div>
         <span class="folio-label">Section 02 · Engineering Queue</span>
-        <h2>Near-Term Maintenance (<code>v0.8.3</code> Candidates)</h2>
+        <h2>Near-Term Maintenance &amp; <code>HARNESS_v0.8.3</code> Candidates</h2>
       </div>
-      <p>Concrete rough edges and inconsistencies discovered transparently during our own independent audits—queued cleanly rather than hidden.</p>
+      <p>Concrete rough edges and governed-payload items surfaced by author-run adversarial review rounds—tracked transparently without mutating frozen <code>HARNESS_v0.8.2</code>.</p>
     </div>
 
     <div class="index-rows">
       <div class="index-row">
-        <div class="index-row-id">FIX · 01</div>
-        <div class="index-row-title"><code>check-publish-preflight.py:280</code></div>
-        <div class="index-row-body"><p>Update <code>--live --command</code> gate from <code>pre_eff == "allow"</code> to <code>pre_eff in {"allow", "ask"}</code> matching <code>v0.8.2</code>'s safer <code>ask</code>-default publishing rules.</p></div>
+        <div class="index-row-id">DONE · MAIN</div>
+        <div class="index-row-title"><code>check-publish-preflight.py</code> &amp; Mode B Preflight</div>
+        <div class="index-row-body"><p><strong>Remediated on <code>main</code> (non-governed scripts; 0 drift vs. <code>HARNESS_v0.8.2</code>):</strong> unified canonical argv parsing (eliminating option-value <code>--repo</code>/<code>--base</code> probe spoofing), fixed <code>--live --command</code> probing for <code>ask</code>-gated explicit publishing rules with fail-closed <code>require_live_platform</code>, removed ambient <code>_gh_login()</code> fallback, enforced fail-closed <code>--check-repo</code>, blocked unbraced <code>$VAR</code>/<code>{}</code>/TAB and missing/<code>*.key</code> <code>--body-file</code>, preserved <code>effect="ask"</code>, and added 4 regression tests (<code>357</code> total).</p></div>
       </div>
       <div class="index-row">
-        <div class="index-row-id">FIX · 02</div>
-        <div class="index-row-title"><code>create-snapshot.py:129</code></div>
-        <div class="index-row-body"><p>Auto-discover <code>baseline_common.latest_snapshot(root)</code> as the default <code>--from-manifest</code> instead of archived <code>HARNESS_v0.1.0</code>.</p></div>
+        <div class="index-row-id">v0.8.3 · P1</div>
+        <div class="index-row-title"><code>harness-kernel/index.ts</code> &amp; <code>opencode.jsonc</code> (Governed Security Release)</div>
+        <div class="index-row-body"><p>Requires human-authorized <code>HARNESS_v0.8.3</code> snapshot: <strong>[P1]</strong> strip/reject POSIX/Bash <code>\&lt;LF&gt;</code> line continuations and harden stdin-piped shells (<code>| bash</code> / <code>| sh</code>) in <code>harness-kernel</code> plus targeted <code>shell:*\\\n*</code> / <code>shell:*\\\r\n*</code> denies in V2 <code>policies</code>; <strong>[P2]</strong> add <code>loadConfiguredForkOwner</code> + self-repo worktree check to <code>assertSafeGitPushArgs</code>, require <code>--clone=false</code>/<code>--remote=false</code> on <code>gh repo fork</code>, harden bundled <code>-wF.env</code>, <code>gh alias set</code>, attached <code>git -C</code>/<code>-c</code>, <code>--draft=0</code>, <code>*$*</code> trailing denies, <code>FRONTIER_DISTILLED_SYSTEM</code> wording (line 119), and the <code>python3 -m</code> scan edge case.</p></div>
       </div>
       <div class="index-row">
-        <div class="index-row-id">FIX · 03</div>
-        <div class="index-row-title"><code>harness-kernel/index.ts:119</code></div>
-        <div class="index-row-body"><p>Update <code>FRONTIER_DISTILLED_SYSTEM</code> wording from "Two-Membrane" to "Three-Membrane", list <code>mh_retrieve</code> alongside <code>lab_exec</code>/<code>ctx_lens</code>, and close the P2 <code>python3 -m</code> flag scan edge case.</p></div>
+        <div class="index-row-id">v0.8.3 · GOV</div>
+        <div class="index-row-title"><code>RESEARCH_BASIS.md</code> &amp; <code>harness/README.md</code> (Governed Docs)</div>
+        <div class="index-row-body"><p>Requires human-authorized <code>HARNESS_v0.8.3</code> snapshot: sync governed <code>RESEARCH_BASIS.md</code> with the verified <code>2025–2026</code> date range, peer-reviewed venues/DOIs, and AgentCap/Hodoscope precision notes, plus align <code>harness/README.md:29,61</code> review provenance wording (all documented today in <a href="./research.html#literature"><code>research.html</code></a> and <code>docs/PUBLIC_EVIDENCE_AND_CLAIM_LEDGER.md</code>).</p></div>
       </div>
       <div class="index-row">
-        <div class="index-row-id">FIX · 04</div>
-        <div class="index-row-title"><code>verify-workspace.sh</code>, <code>mh_state.py</code> &amp; <code>pyproject.toml</code></div>
-        <div class="index-row-body"><p>Separate optional <code>--require-eval-vault</code> from <code>--strict</code>, align <code>META_HARNESS_STATE_DIR</code> verifier-pin semantics, surface <code>diagnoses</code>/<code>knowledge</code> counts in human-readable <code>verify</code>, and resolve Python <code>&gt;=3.12</code> extra constraint for optional <code>[harbor]</code> in <code>uv</code> resolvers.</p></div>
+        <div class="index-row-id">v0.8.3 · CLI</div>
+        <div class="index-row-title"><code>create-snapshot.py</code>, <code>verify-workspace.sh</code>, <code>mh_state.py</code> &amp; <code>pyproject.toml</code></div>
+        <div class="index-row-body"><p>Auto-discover <code>baseline_common.latest_snapshot(root)</code> in <code>create-snapshot.py:129</code>, separate optional <code>--require-eval-vault</code> from <code>--strict</code>, align <code>META_HARNESS_STATE_DIR</code> verifier-pin semantics, surface <code>diagnoses</code>/<code>knowledge</code> counts in human-readable <code>verify</code>, and resolve Python <code>&gt;=3.12</code> extra constraint for optional <code>[harbor]</code> in <code>uv</code> resolvers.</p></div>
       </div>
     </div>
   </div>

@@ -57,72 +57,13 @@ def _git_remotes(worktree: Path) -> dict[str, str]:
     return remotes
 
 
-def _gh_login() -> str | None:
-    proc = subprocess.run(
-        ["gh", "api", "user", "--jq", ".login"],
-        text=True,
-        capture_output=True,
-        timeout=15,
-        check=False,
-    )
-    if proc.returncode != 0:
-        return None
-    login = proc.stdout.strip()
-    return login or None
-
-
 def _extract_command_target(
     command: str,
     root: Path,
     worktree: Path | None,
 ) -> tuple[str | None, str | None, str | None, Path | None]:
-    """Best-effort parse of (upstream_repo, base_branch, pr_number, target_worktree)
-    from a candidate command so live platform probes can run before evaluation."""
-    try:
-        toks = shlex.split(command)
-    except ValueError:
-        return None, None, None, worktree
-    if not toks:
-        return None, None, None, worktree
-
-    if toks[0] == "git":
-        wt = worktree
-        if len(toks) >= 3 and toks[1] == "-C":
-            raw_c = Path(toks[2])
-            wt = raw_c if raw_c.is_absolute() else root / raw_c
-        if wt is not None and wt.is_dir() and not wt.is_symlink():
-            try:
-                rel = wt.resolve().relative_to((root / "worktrees").resolve())
-                if len(rel.parts) == 2 and "__" in rel.parts[0]:
-                    owner, repo = rel.parts[0].split("__", 1)
-                    if owner and repo:
-                        return f"{owner}/{repo}", None, None, wt
-            except ValueError:
-                pass
-        return None, None, None, wt
-
-    if toks[:3] == ["gh", "repo", "fork"] and len(toks) >= 4:
-        return toks[3], None, None, worktree
-
-    if toks[:3] == ["gh", "pr", "create"]:
-        repo_val: str | None = None
-        base_val: str | None = None
-        for idx, tok in enumerate(toks[3:], 3):
-            if tok == "--repo" and idx + 1 < len(toks):
-                repo_val = toks[idx + 1]
-            elif tok == "--base" and idx + 1 < len(toks):
-                base_val = toks[idx + 1]
-        return repo_val, base_val, None, worktree
-
-    if toks[:3] == ["gh", "pr", "edit"] and len(toks) >= 4:
-        pr_num = toks[3] if toks[3].isdigit() else None
-        repo_val = None
-        for idx, tok in enumerate(toks[4:], 4):
-            if tok == "--repo" and idx + 1 < len(toks):
-                repo_val = toks[idx + 1]
-        return repo_val, None, pr_num, worktree
-
-    return None, None, None, worktree
+    """Delegate target extraction to the single canonical argv parser in permission_policy."""
+    return permission_policy.extract_publish_command_target(command, root, worktree)
 
 
 def _emit_decision(decision: Any, *, as_json: bool) -> int:
@@ -131,7 +72,8 @@ def _emit_decision(decision: Any, *, as_json: bool) -> int:
         return 0 if decision.allowed else 1
 
     if decision.allowed:
-        print(f"ALLOWED [{decision.category} / {decision.code}]: {decision.reason}")
+        gate = " (HUMAN APPROVAL REQUIRED: ask)" if decision.effect == "ask" else ""
+        print(f"ALLOWED{gate} [{decision.category} / {decision.code}]: {decision.reason}")
         for adv in decision.advisories:
             print(f"ADVISORY: {adv}")
         return 0
@@ -153,7 +95,7 @@ def _emit_decision(decision: Any, *, as_json: bool) -> int:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--root", default=None, help="Workspace root.")
     parser.add_argument("--worktree", default=None, help="Target worktree directory.")
     parser.add_argument(
@@ -267,34 +209,53 @@ def main() -> int:
     )
 
     platform = platform_override
-    fork_owner = args.fork_owner
-    if platform is None and not offline_fixture_mode and target_repo:
-        # Only probe GitHub when the command passes OpenCode syntax/permission/policy gates
-        # to avoid unnecessary network calls on obviously denied commands.
+    # Resolve contributor identity strictly from explicit --fork-owner or configured
+    # harness/policy/local-contributor.json (fail-closed; never silently adopt ambient `gh` login).
+    if args.fork_owner is not None:
+        fork_owner = publish_capabilities.normalize_valid_fork_owner(args.fork_owner)
+        if fork_owner is None:
+            decision = permission_policy.PublishDecision(
+                False,
+                "deny",
+                "capability_policy",
+                f"invalid or placeholder --fork-owner {args.fork_owner!r} (fail-closed)",
+                category=publish_capabilities.CATEGORY_LOCAL_PREREQUISITE,
+                code="LOCAL_CONTRIBUTOR_UNCONFIGURED",
+                remediation="Pass a valid GitHub username or configure harness/policy/local-contributor.json via scripts/bootstrap-workspace.py --github-user <handle>.",
+                repository=target_repo,
+            )
+            return _emit_decision(decision, as_json=args.json)
+    else:
+        fork_owner = publish_capabilities.default_fork_owner(root)
+
+    if platform is None and not offline_fixture_mode and target_repo and fork_owner:
+        # Only probe GitHub when the command passes OpenCode syntax, explicit publishing-rule,
+        # and hard-policy gates (supporting both `ask`-default and `allow` standing rules)
+        # to avoid unnecessary network calls on denied, self-repo, or non-publishing commands.
         pre_eff = permission_policy.effective_runtime_effect(rules, "shell", args.command)
         hard_eff = (
             permission_policy.effective_runtime_effect(policies, "tool.use", f"shell:{args.command}")
             if policies
             else None
         )
-        if pre_eff == "allow" and hard_eff != "deny":
-            if "/" in target_repo and all(p not in {"", ".", ".."} for p in target_repo.split("/", 1)):
-                expected_owner = fork_owner or publish_capabilities.default_fork_owner(root)
+        if (
+            not permission_policy.has_shell_metachars(args.command)
+            and pre_eff in {"allow", "ask"}
+            and permission_policy.matches_explicit_publish_rule(rules, args.command)
+            and hard_eff != "deny"
+        ):
+            parts = target_repo.split("/", 1)
+            if (
+                len(parts) == 2
+                and all(p not in {"", ".", ".."} for p in parts)
+                and parts[0].lower() != fork_owner.lower()
+            ):
                 platform = publish_capabilities.probe_github_platform(
                     target_repo,
-                    fork_owner=expected_owner,
+                    fork_owner=fork_owner,
                     base_branch=base_branch,
                     pr_number=pr_number,
                 )
-                if fork_owner is None and platform.get("auth", {}).get("login"):
-                    fork_owner = platform["auth"]["login"]
-
-    if fork_owner is None:
-        fork_owner = (
-            publish_capabilities.default_fork_owner(root)
-            if offline_fixture_mode
-            else (_gh_login() or publish_capabilities.default_fork_owner(root))
-        )
 
     decision = permission_policy.evaluate_contribution_command(
         args.command,
@@ -310,6 +271,7 @@ def main() -> int:
         contribution_dir=contrib_dir,
         check_worktree_hygiene=not args.skip_worktree_hygiene,
         require_active_contribution=(False if args.no_require_active else None),
+        require_live_platform=not offline_fixture_mode,
     )
     return _emit_decision(decision, as_json=args.json)
 

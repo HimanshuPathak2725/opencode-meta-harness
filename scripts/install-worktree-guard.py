@@ -189,14 +189,19 @@ def main() -> int:
         if args.root
         else Path(__file__).resolve().parent.parent
     )
-    fork_owner = (
-        args.fork_owner.strip()
-        if isinstance(args.fork_owner, str) and args.fork_owner.strip()
-        else publish_capabilities.default_fork_owner(root)
-    )
+    if args.fork_owner is not None:
+        fork_owner = publish_capabilities.normalize_valid_fork_owner(args.fork_owner)
+        if not fork_owner:
+            print(
+                f"ERROR: invalid or placeholder --fork-owner {args.fork_owner!r}",
+                file=sys.stderr,
+            )
+            return 2
+    else:
+        fork_owner = publish_capabilities.default_fork_owner(root)
     if not fork_owner:
         print(
-            "ERROR: missing --fork-owner and no contributor_fork_owner in policy-source.json",
+            "ERROR: missing --fork-owner and no contributor_fork_owner configured in local-contributor.json or policy-source.json",
             file=sys.stderr,
         )
         return 2

@@ -26,11 +26,12 @@ python3 -B scripts/run-benchmark.py run \
   --trials 1 --order interleaved --resume
 ```
 
-## Running Public Terminal-Bench / SWE-bench Pro via Harbor (Docker or Free GitHub Actions)
+## Running Public Terminal-Bench / SWE-bench Pro via Harbor (Docker or GitHub Actions Runners)
 
 See [`github-actions-harbor-eval.yml.example`](github-actions-harbor-eval.yml.example) for a
-ready-to-use GitHub Actions workflow (Docker pre-installed on `ubuntu-latest`), or run
-directly on any Docker host:
+ready-to-use GitHub Actions workflow (Docker pre-installed on `ubuntu-latest`; GitHub Actions
+runners are free for public repositories, while LLM provider API token costs still apply — e.g.,
+`$5.0710` for the historical 5-task Terminal-Bench 3.0 pilot), or run directly on any Docker host:
 
 ```bash
 # Terminal-Bench 3.0 with frozen HARNESS_v0.8.2
