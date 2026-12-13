@@ -4,7 +4,7 @@
 
 | Version | Supported |
 |---|---|
-| `0.8.x` (`HARNESS_v0.8.2`+) | Yes |
+| `0.8.x` (`HARNESS_v0.8.3` active; `HARNESS_v0.8.2` preserved rollback) | Yes |
 | `< 0.8.2` (historical pre-public baselines) | Archived |
 
 ## Reporting a Vulnerability
@@ -71,34 +71,42 @@ We treat bypasses of any of the following boundaries as security vulnerabilities
   starting any agent session so local keys are generated and pinned under human
   control (`scripts/check-session-preflight.py` fails closed if any of the three
   `.pub` keys is missing).
-- **Plugin-unloaded & non-interactive Mode B publishing boundaries (including open
-  `HARNESS_v0.8.3` security disclosure):** When
-  `.opencode/plugins/harness-kernel/index.ts` is unloaded, static
-  `.opencode/opencode.jsonc` evaluates all bounded publishing commands to `ask`
-  (zero auto-`allow`), and non-interactive `opencode run` without `--auto`
-  fails closed on `ask` prompts. **Important warning on `opencode run --auto`:**
-  author-run adversarial review of frozen `HARNESS_v0.8.2` demonstrated two
-  **P1 governed-payload parser/guard defects**: (1) POSIX/Bash backslash-newline
-  (`\<LF>`) line continuation splits tokens across both
-  `.opencode/plugins/harness-kernel/index.ts` and `.opencode/opencode.jsonc`
-  `permissions`/`policies`/`agents.plan`, downgrading hard denies to `ask`
-  (which `--auto` auto-approves), and (2) stdin-piped shell execution
-  (`printf ... | bash`) bypasses `harness-kernel` and downgrades to `ask`.
-  **Do not run `opencode run --auto` against untrusted repositories or with
-  active GitHub credentials** until a human-authorized `HARNESS_v0.8.3`
-  governed-payload security release closes these gaps (alongside documented P2
-  `harness-kernel` and plugin-unloaded `opencode.jsonc` items:
-  `assertSafeGitPushArgs` contributor/self-repo check, requiring
-  `--clone=false`/`--remote=false` on `gh repo fork`, bundled `-wF.env`,
-  `gh alias set`, attached `git -C`/`-c`, `--draft=0`, and `*$*` trailing
-  denies).
+- **Plugin-unloaded & non-interactive Mode B publishing boundaries (hardened in
+  `HARNESS_v0.8.3`):** When `.opencode/plugins/harness-kernel/index.ts` is
+  unloaded, static `.opencode/opencode.jsonc` evaluates all bounded publishing
+  commands to `ask` (zero auto-`allow`), and non-interactive `opencode run`
+  without `--auto` fails closed on `ask` prompts. `HARNESS_v0.8.3` closes both
+  P1 governed-payload defects discovered in frozen `HARNESS_v0.8.2` —
+  (1) POSIX/Bash backslash-newline (`\<LF>`, `\<CRLF>`) line continuations
+  normalized and mid-token blocked in `harness-kernel/index.ts` (tracking both
+  single and double quotes), and (2) piped/bare/stdin/heredoc/`-s`/`source`/
+  `exec <`/`xargs`/ANSI-C `<<<` subshell execution across `harness-kernel` and
+  OpenCode V2 `policies` — alongside all documented P2 `harness-kernel` and
+  plugin-unloaded `opencode.jsonc` items (`assertSafeGitPushArgs` +
+  `assertSafeGitDirChain` contributor/self-repo/gitdir binding, requiring
+  `--clone=false`/`--remote=false` on `gh repo fork`, `gh repo` mutating
+  subcommands, `gh alias`, proper pflag parsing + `-F -` rejection on `gh pr` /
+  `gh issue`, `python3 -X`/`-W` & `$VAR`/brace `-m` scanning, attached
+  `git -C`/`-c`, `+` force refspecs, `--no-pager`, `-P`, `--git-dir=`/
+  `--work-tree=`, `--draft=*`, `-d*`, `--attach`, attached short flags, wrapped
+  `?*gh ...`, and `*$*` trailing denies; `894` perms / `244` V2 policies).
+  **Residual caution on `opencode run --auto`:** even on `HARNESS_v0.8.3`,
+  `--auto` auto-approves `ask`-level rules (including bounded publishing rules
+  if `local-contributor.json` is configured, and non-denied host commands
+  outside `bwrap`; plugin-unloaded sessions also lack `harness-kernel`'s `\<LF>`
+  normalizer because OpenCode's wildcard matcher normalizes `\` to `/`), so do
+  **not** run `opencode run --auto` against untrusted repositories or with
+  active GitHub credentials.
 - **Assessment provenance (not an external third-party audit):** Security
-  hardening through `v0.8.2` was verified via **nine author-run adversarial
-  review rounds** incorporating parallel reviewer agents, automated regression
-  testing (`357` tests on `main`; `353` at `v0.8.2` tag; `350` at `v0.8.1` M2
-  freeze), and live OpenCode `v2.4.5` exploit verification. **No unaffiliated
-  external third-party security audit has been conducted yet.**
-- **Documented non-blocking P2 limitations & errata:** See
+  hardening through `v0.8.3` was verified via **author-run adversarial review
+  rounds** (9 rounds through `v0.8.2` plus post-`v0.8.2` Mode B and `v0.8.3`
+  security review passes) incorporating parallel reviewer agents, automated
+  regression testing (`360` tests on `v0.8.3`; `357` on post-`v0.8.2` PR #2;
+  `353` at `v0.8.2` tag; `350` at `v0.8.1` M2 freeze), and live OpenCode
+  `v2.4.5` exploit verification. **No unaffiliated external third-party security
+  audit has been conducted yet.**
+- **Documented non-blocking limitations & release evidence:** See
+  [harness/releases/v0.8.3/RELEASE_EVIDENCE.md](harness/releases/v0.8.3/RELEASE_EVIDENCE.md),
   [docs/PUBLIC_EVIDENCE_AND_CLAIM_LEDGER.md](docs/PUBLIC_EVIDENCE_AND_CLAIM_LEDGER.md),
   [harness/releases/v0.8.1/M2_RELEASE_EVIDENCE.md](harness/releases/v0.8.1/M2_RELEASE_EVIDENCE.md)
   Section 4, and [harness/releases/v0.8.2/PUBLIC_RELEASE_EVIDENCE.md](harness/releases/v0.8.2/PUBLIC_RELEASE_EVIDENCE.md).

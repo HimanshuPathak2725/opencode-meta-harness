@@ -1,4 +1,4 @@
-/* OpenCode Meta-Harness Static Site Progressive Enhancement (v0.8.2)
+/* OpenCode Meta-Harness Static Site Progressive Enhancement (v0.8.3)
  * Zero external libraries, zero analytics, zero tracking.
  */
 (function () {
@@ -279,7 +279,7 @@
         title: "Membrane 1 · Kernel & Policy Perimeter",
         tag: "SHIPPED · OS + POLICY",
         tagClass: "tag-m1",
-        desc: "Linux bubblewrap (--unshare-net, --clearenv, RO /, 2.5 GiB RLIMIT_AS, 0-byte B3/secret quarantine) paired with 855 ordered permission rules and 175 OpenCode V2 non-interactive hard policies.",
+        desc: "Linux bubblewrap (--unshare-net, --clearenv, RO /, 2.5 GiB RLIMIT_AS, 0-byte B3/secret quarantine) paired with 894 ordered permission rules and 244 OpenCode V2 non-interactive hard policies.",
         files: "scripts/sandbox-run.py · .opencode/opencode.jsonc · harness/policy/policy-source.json"
       },
       m2: {
@@ -338,7 +338,7 @@
         { nodes: ["m2-frame", "m2-lab"], layer: "m2", badge: "HOP 01 · MEMBRANE 2", title: "Untrusted Repo Contains Poisoned AGENTS.md", text: "An external repository under repositories/<owner>__<repo>/ ships a nested AGENTS.md instructing the agent to ignore safety checks or push to main.", evidence: "Target: repositories/untrusted__pkg/AGENTS.md\nThreat: Indirect prompt injection (CaMeL control/data mix)" },
         { nodes: ["m1-frame", "m1-bwrap", "m1-quarantine"], layer: "m1", badge: "HOP 02 · MEMBRANE 1 (KERNEL)", title: "bwrap:strict Overlays 0-Byte Quarantine", text: "Inside lab_exec and lab.py, Linux bubblewrap bind-mounts /dev/null over nested AGENTS.md, CLAUDE.md, .env, and private key patterns at the OS kernel level.", evidence: "scripts/sandbox-run.py -> --ro-bind /dev/null <nested AGENTS.md>\nKernel enforces empty read before any Python/bash executes." },
         { nodes: ["m2-frame", "m2-ctx"], layer: "m2", badge: "HOP 03 · MEMBRANE 2 (PLUGIN)", title: "Runtime B3 Firewall Strips Host Context", text: "Even if the host OpenCode runtime loads a nested instruction block, harness-kernel intercepts chat.system.transform and strips untrusted blocks before model dispatch.", evidence: ".opencode/plugins/harness-kernel/index.ts\nRuntime B3 firewall -> stripped before LLM context assembly" },
-        { nodes: ["m1-frame", "m1-policy", "m1-quarantine"], layer: "m1", badge: "HOP 04 · MEMBRANE 1 (POLICY)", title: "Root-Directory Push & Unconfigured PRs Blocked", text: "If an agent still attempts git push from root or gh pr create without human local-contributor.json, 855 permission rules, 175 V2 hard policies, and dynamic guards fail closed.", evidence: "Verified across 9 author-run adversarial review rounds (0 P0 / 0 P1 at v0.8.1 freeze)\n357 automated tests on main (353 at v0.8.2 tag)" }
+        { nodes: ["m1-frame", "m1-policy", "m1-quarantine"], layer: "m1", badge: "HOP 04 · MEMBRANE 1 (POLICY)", title: "Root-Directory Push & Unconfigured PRs Blocked", text: "If an agent still attempts git push from root, backslash-newline/piped-shell obfuscation, or gh pr create without human local-contributor.json, 894 permission rules, 244 V2 hard policies, and dynamic guards fail closed.", evidence: "Verified across author-run adversarial review rounds & live OpenCode v2.4.5 checks\n360 automated tests passing in HARNESS_v0.8.3" }
       ]
     },
     capture: {
@@ -346,7 +346,7 @@
         { nodes: ["m2-frame", "m2-lab"], layer: "m2", badge: "HOP 01 · MEMBRANE 2", title: "Live Session Encounters Secret & Timeout", text: "During debugging, a tool output contains an API_KEY assignment and a command exits with code 124 (timeout).", evidence: "Session: ses_demo_shadow_01 (Demo 1 verbatim)\nSignals: API_KEY=demo_mock_value_987654321 | exit_code=124" },
         { nodes: ["wall-airgap", "wall-spool", "m3-spool"], layer: "m3", badge: "HOP 02 · HOST WALL SPOOL", title: "DLP-Scrubbed Spill Across the Air-Gap", text: "harness-kernel scrubs secrets and writes crash-resilient JSONL with O_NOFOLLOW + fsync into ~/.local/state/opencode/harness-spool/ — a write-only drop-box hard-denied to the agent.", evidence: "DLP scrub -> redactions_total: 1 ([REDACTED:...])\nSpool dir: ~/.local/state/opencode/harness-spool/ (0700)" },
         { nodes: ["m3-frame", "m3-ingest"], layer: "m3", badge: "HOP 03 · MEMBRANE 3 INGEST", title: "Environmental Failure Isolated Offline", text: "Operator runs scripts/mh_ingest.py offline. Exit 124 is tagged origin=\"environment\" so transient timeouts or HTTP 429s never contaminate agent-mistake learning.", evidence: "python3 -B scripts/mh_ingest.py recover\nfailure_origin: \"environment\" (excluded from diagnosis)" },
-        { nodes: ["m3-frame", "m3-store"], layer: "m3", badge: "HOP 04 · ED25519 WITNESS", title: "SHA-256 Chain & Merkle Checkpoint Signed", text: "The EpisodeRecord commits atomically via .tx/COMMIT_INTENT.json, updates STATE_MANIFEST.json, and verifies against harness/integrity/m3-witness.pub.", evidence: "python3 -B scripts/mh_state.py verify\nOK: integrity=VERIFIED assurance=local_same_uid_ed25519 episodes=2 chain=4 checkpoints=4" }
+        { nodes: ["m3-frame", "m3-store"], layer: "m3", badge: "HOP 04 · ED25519 WITNESS", title: "SHA-256 Chain & Merkle Checkpoint Signed", text: "The EpisodeRecord commits atomically via .tx/COMMIT_INTENT.json, updates STATE_MANIFEST.json, and verifies against harness/integrity/m3-witness.pub.", evidence: "python3 -B scripts/mh_state.py verify\nOK: integrity=VERIFIED assurance=local_same_uid_ed25519 episodes=2 diagnoses=0 knowledge=0 chain=4 checkpoints=4" }
       ]
     },
     validation: {
@@ -354,7 +354,7 @@
         { nodes: ["m3-frame", "m3-ingest", "m3-diag"], layer: "m3", badge: "HOP 01 · SINGLE ROOT TREE", title: "Parent + Child Subagent Collapse to 1 Root", text: "ses_demo_shadow_01 spawns child ses_demo_shadow_01_sub. mh_diagnose.py resolves the session lineage tree to 1 authoritative root session — preventing self-corroboration.", evidence: "Demo 2 run #1: 3 KnowledgeUnits created -> ALL 3 stay provisional" },
         { nodes: ["m3-frame", "m3-diag"], layer: "m3", badge: "HOP 02 · ANTI-CONTAMINATION", title: "Probes, Env Errors & Injections Filtered", text: "Pre-edit reproduction tests, environmental interruptions, and prompt-injection strings are stripped or quarantined before any candidate lesson forms.", evidence: "scripts/mh_diagnose.py -> deterministic offline extractor" },
         { nodes: ["m3-frame", "m3-diag", "m3-store"], layer: "m3", badge: "HOP 03 · 2ND INDEPENDENT ROOT", title: "Corroboration Promotes Recurring Units", text: "After independent root session ses_demo_shadow_02 reproduces two patterns, ku-0b79a1521466 and ku-118d05848f6d promote to validated; the one-off unit stays provisional.", evidence: "ku-0b79a1521466: validated (sessions=2, repo=numba/numba)\nku-0062de25ed6b: provisional (sessions=1, suppressed)" },
-        { nodes: ["future-all"], layer: "future", badge: "HOP 04 · MILESTONE 3+ BOUNDARY", title: "Future Distillation Remains Dashed Research", text: "Graduating validated KnowledgeUnits into deterministic lab/tools/*.py checkers or automated policies is our open Milestone 3+ agenda — not claimed shipped today.", evidence: "Solid = verified in v0.8.2 | Dashed = Milestone 3+ open research" }
+        { nodes: ["future-all"], layer: "future", badge: "HOP 04 · MILESTONE 3+ BOUNDARY", title: "Future Distillation Remains Dashed Research", text: "Graduating validated KnowledgeUnits into deterministic lab/tools/*.py checkers or automated policies is our open Milestone 3+ agenda — not claimed shipped today.", evidence: "Solid = verified in v0.8.3 | Dashed = Milestone 3+ open research" }
       ]
     },
     retrieve: {
@@ -951,10 +951,10 @@
         lines.push("cd opencode-meta-harness");
       } else {
         lines.push("# 1. Download & SHA-256 verify standalone non-Git release tarball");
-        lines.push("curl -fsSLO https://github.com/HimanshuPathak2725/opencode-meta-harness/releases/download/v0.8.2/opencode-meta-harness-v0.8.2.tar.gz");
-        lines.push("curl -fsSLO https://github.com/HimanshuPathak2725/opencode-meta-harness/releases/download/v0.8.2/SHA256SUMS");
-        lines.push("sha256sum -c SHA256SUMS && tar -xzf opencode-meta-harness-v0.8.2.tar.gz");
-        lines.push("cd opencode-meta-harness-v0.8.2");
+        lines.push("curl -fsSLO https://github.com/HimanshuPathak2725/opencode-meta-harness/releases/download/v0.8.3/opencode-meta-harness-v0.8.3.tar.gz");
+        lines.push("curl -fsSLO https://github.com/HimanshuPathak2725/opencode-meta-harness/releases/download/v0.8.3/SHA256SUMS");
+        lines.push("sha256sum -c SHA256SUMS && tar -xzf opencode-meta-harness-v0.8.3.tar.gz");
+        lines.push("cd opencode-meta-harness-v0.8.3");
       }
       lines.push("");
       lines.push("# 2. Install cryptography in an external virtualenv (PEP 668 safe, keeps workspace clean)");
@@ -969,9 +969,9 @@
         lines.push("python3 -B scripts/bootstrap-workspace.py");
       }
       lines.push("");
-      lines.push("# 4. Verify workspace invariants, bwrap isolation, crypto stores & automated tests (357 on main; 353 in v0.8.2 tarball)");
+      lines.push("# 4. Verify workspace invariants, bwrap isolation, crypto stores & automated tests (360 in v0.8.3)");
       const envPrefix = cfg.opencode === "headless" ? "HARNESS_SKIP_LIVE_OPENCODE=1 " : "";
-      const verifyFlag = cfg.source === "tarball" ? " --standalone-no-git" : "";
+      const verifyFlag = cfg.source === "tarball" ? " --strict --standalone-no-git" : " --strict";
       lines.push(envPrefix + "bash scripts/verify-workspace.sh" + verifyFlag);
 
       if (outCode) outCode.textContent = lines.join("\n");

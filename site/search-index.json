@@ -23,16 +23,16 @@
   {
     "page": "Home",
     "title": "Verified $0 Offline CLI Terminal Cinema",
-    "snippet": "Switch between all three real offline demonstrations executed against HARNESS_v0.8.2 at $0 API cost.",
+    "snippet": "Switch between all three real offline demonstrations executed against HARNESS_v0.8.3 at $0 API cost.",
     "url": "./index.html#demos-cinema",
     "keywords": "demo 1 demo 2 demo 3 reproduce-demos.sh offline"
   },
   {
     "page": "Home",
     "title": "Empirical Proof & Caveats",
-    "snippet": "357 automated tests (353 at v0.8.2 tag), 9 author-run adversarial review rounds, -17.1% historical Membranes 1-2 pilot, $0 offline CLI demos.",
+    "snippet": "360 automated tests (v0.8.3), author-run adversarial review rounds, -17.1% historical Membranes 1-2 pilot, $0 offline CLI demos.",
     "url": "./index.html#proof",
-    "keywords": "353 357 tests benchmarks evidence honesty reviews"
+    "keywords": "353 357 360 tests benchmarks evidence honesty reviews"
   },
   {
     "page": "Architecture",
@@ -149,9 +149,9 @@
   {
     "page": "Research",
     "title": "Version-Specific Verification Ledger & Preserved Evidence",
-    "snippet": "HARNESS_v0.8.1 (350/859/16/41) vs HARNESS_v0.8.2 (353/855/17/42) vs main (357 tests), M2 errata, and claim ledger.",
+    "snippet": "HARNESS_v0.8.1 (350/859/16/41) vs HARNESS_v0.8.2 (353/855/17/42) vs PR #2 (357) vs HARNESS_v0.8.3 (360/894/18/42), M2 errata, and claim ledger.",
     "url": "./research.html#evidence-ledgers",
-    "keywords": "M2_RELEASE_EVIDENCE PUBLIC_RELEASE_EVIDENCE EVALUATION_REPORT errata ledger 350 353 357 859 855"
+    "keywords": "M2_RELEASE_EVIDENCE PUBLIC_RELEASE_EVIDENCE RELEASE_EVIDENCE EVALUATION_REPORT errata ledger 350 353 357 360 859 855 894"
   },
   {
     "page": "Research",
@@ -176,17 +176,17 @@
   },
   {
     "page": "Security",
-    "title": "v0.8.2 Hardening & Mode B Publishing Security",
-    "snippet": "Fail-closed dynamic contributor guard, Mode B --live --command ask-gate fix, plugin-unloaded and non-interactive behavior.",
+    "title": "v0.8.3 & Mode B Publishing Security Hardening",
+    "snippet": "P1 line-continuation & piped-shell hardening, P2 plugin/policy fixes, fail-closed dynamic contributor guard, Mode B --live --command ask-gate fix.",
     "url": "./security.html#v082-hardening",
-    "keywords": "local-contributor.json git push safe-fetch anti-tofu mode b ask non-interactive"
+    "keywords": "v0.8.3 local-contributor.json git push safe-fetch anti-tofu mode b ask non-interactive"
   },
   {
     "page": "Security",
     "title": "Author-Run Review Provenance & Known Limitations",
-    "snippet": "Distinguishing 9 author-run adversarial review rounds from external audits; documented P2 limits and v0.8.3 candidates.",
+    "snippet": "Distinguishing author-run adversarial review rounds from external audits; residual boundaries and private vulnerability reporting.",
     "url": "./security.html#limitations",
-    "keywords": "limitations p2 MEM_ID_RE AST author-run review provenance"
+    "keywords": "limitations author-run review provenance disclosure"
   },
   {
     "page": "Security",
@@ -225,15 +225,15 @@
   },
   {
     "page": "Roadmap",
-    "title": "Shipped Milestones (v0.8.0, v0.8.1, v0.8.2)",
-    "snippet": "Milestone 1 capture, Milestone 2 offline diagnosis & retrieval, and v0.8.2 public portability.",
+    "title": "Shipped Milestones (v0.8.0–v0.8.3)",
+    "snippet": "Milestone 1 capture, Milestone 2 offline diagnosis & retrieval, v0.8.2 public portability, and v0.8.3 P1/P2 security & maintenance.",
     "url": "./roadmap.html#shipped",
-    "keywords": "roadmap shipped v0.8.0 v0.8.1 v0.8.2 milestone 1 milestone 2"
+    "keywords": "roadmap shipped v0.8.0 v0.8.1 v0.8.2 v0.8.3 milestone 1 milestone 2"
   },
   {
     "page": "Roadmap",
-    "title": "Near-Term Maintenance & HARNESS_v0.8.3 Candidates",
-    "snippet": "Author-run review items and governed v0.8.3 security/doc candidates queued cleanly without mutating frozen v0.8.2.",
+    "title": "Completed Hardening & Maintenance Ledger (PR #2 & v0.8.3)",
+    "snippet": "All Mode B preflight, P1/P2 governed security, citation sync, and CLI maintenance items shipped cleanly atop preserved v0.8.2.",
     "url": "./roadmap.html#maintenance",
     "keywords": "maintenance p1 p2 v0.8.3 harness-kernel line-continuation create-snapshot"
   },

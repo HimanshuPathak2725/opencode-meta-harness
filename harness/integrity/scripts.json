@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "harness_version": "0.8.2",
-  "generated_at": "2026-12-13T17:24:36Z",
+  "harness_version": "0.8.3",
+  "generated_at": "2026-12-13T18:52:47Z",
   "source": "scripts/*.py and scripts/*.sh",
   "scripts": [
     {
@@ -48,8 +48,8 @@
     },
     {
       "path": "scripts/check-baseline.py",
-      "sha256": "495e9754055ea60d7eecf642475b08a5479264400e453f0abe92bfa122d25258",
-      "bytes": 1764,
+      "sha256": "64b201f2b44d8200a2f8ee850f4d048cf4002af2222fa84fdf00f06fcd70f39f",
+      "bytes": 2057,
       "executable": true,
       "entrypoint": true
     },
@@ -104,8 +104,8 @@
     },
     {
       "path": "scripts/create-snapshot.py",
-      "sha256": "c07a91550b0bd4cd98e21a931c4051b7262071af24b1ddd43f571174ca49b007",
-      "bytes": 19657,
+      "sha256": "beccaca4727627bb8bbe0831e5356ebc28d4f11e8752ce064a854aac97cefde9",
+      "bytes": 19967,
       "executable": true,
       "entrypoint": true
     },
@@ -146,15 +146,15 @@
     },
     {
       "path": "scripts/lab.py",
-      "sha256": "0cc0cba88b0cce72be164ff12d39d10216b04e38345584cb21d597c470cd1bd3",
-      "bytes": 93080,
+      "sha256": "30ca77ae4c1feab071089317dddafaedf92310e04a134aacfd7fc19108d2c30e",
+      "bytes": 93026,
       "executable": true,
       "entrypoint": true
     },
     {
       "path": "scripts/mh_diagnose.py",
-      "sha256": "92a4ae7da5de34fbcd6fffe0693d50c84400e767ed034520c66ec371e335808a",
-      "bytes": 115399,
+      "sha256": "7100bdae8ee6dc3e6186ed7816fecaa3ad7cbabc822940ea2e24a1c29fb34b31",
+      "bytes": 121439,
       "executable": true,
       "entrypoint": true
     },
@@ -174,14 +174,14 @@
     },
     {
       "path": "scripts/mh_state.py",
-      "sha256": "89d8ac5a0247df1d421fa193e4ca7eacfb63cf7f00f38aab10ceedf13d06a01d",
-      "bytes": 73645,
+      "sha256": "56d288d64978c4b18f72a14880ce1cf9807bed7e1509b88d15fc2824d1b9ee3c",
+      "bytes": 73753,
       "executable": true,
       "entrypoint": true
     },
     {
       "path": "scripts/new-contribution.sh",
-      "sha256": "68f3b6e9de3926d0014805c14328b184fc092c8a20bc44999905d9364e5355bb",
+      "sha256": "d26fe58e92c2f797dfd9811914abe283b3bfb8276208555db677f4768af221f6",
       "bytes": 6832,
       "executable": true,
       "entrypoint": true
@@ -202,8 +202,8 @@
     },
     {
       "path": "scripts/publish_capabilities.py",
-      "sha256": "0e7fc2f4d6d39e90d15056f47bef1b067dfcd686318a76ecf45880f1d8af27be",
-      "bytes": 84511,
+      "sha256": "dac6f0939d748c3c393bb140724523f8a7937b6b40e29977c32f7a4c8c4f05bf",
+      "bytes": 85610,
       "executable": false,
       "entrypoint": false
     },
@@ -272,8 +272,8 @@
     },
     {
       "path": "scripts/update-script-integrity.py",
-      "sha256": "24d6db96b91f5311f4a0dcf32288dc1270d66459e63edd5bfa4b91c0eca84062",
-      "bytes": 4593,
+      "sha256": "628f90d580b542299d91c5fc8dc723fff319433e82a536c3cb6778f9e96feb41",
+      "bytes": 4774,
       "executable": true,
       "entrypoint": true
     },
@@ -286,8 +286,8 @@
     },
     {
       "path": "scripts/verify-workspace.sh",
-      "sha256": "1b8550ba474f3cf3e22f555e10cd9099eaebe45293a2e3ac6b0f3998498214ee",
-      "bytes": 16289,
+      "sha256": "b7edd8cb0405c713413147239ca8f81da69457e3073b10ee606b03892776d5c4",
+      "bytes": 16532,
       "executable": true,
       "entrypoint": true
     },

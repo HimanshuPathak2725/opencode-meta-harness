@@ -14,7 +14,7 @@ signals of passive interest — never required gates and never telemetry.
 ## 1. Separate Journeys (Use vs. Follow vs. Contribute)
 
 - **Use the harness:** Clone `https://github.com/HimanshuPathak2725/opencode-meta-harness.git`
-  or download and verify `opencode-meta-harness-v0.8.2.tar.gz` + `SHA256SUMS`
+  or download and verify `opencode-meta-harness-v0.8.3.tar.gz` + `SHA256SUMS`
   from Releases. No fork or login required.
 - **Follow updates (optional):** Star the repository, Watch -> Releases only,
   subscribe to `releases.atom`, or cite via [CITATION.cff](CITATION.cff).
@@ -69,7 +69,7 @@ python3 -B scripts/bootstrap-workspace.py
 | `harness/policy/policy-source.json` or `.opencode/opencode.jsonc` | Run `python3 -B scripts/sync-permissions.py --apply` then `--check` |
 | `benchmarks/<suite>/` | Re-pin `SUITE.json` via `python3 -B scripts/run-benchmark.py pin-suite` and run `validate-suite --check-starter-fails` |
 | `site/` | Rebuild and verify via `node site/build.mjs --check` |
-| **Governed Payload** (`.opencode/**`, `AGENTS.md`, `ARCHITECTURE.md`, `WORKFLOW.md`, `AGENT_ROUTING.md`, `EVOLUTION_PROTOCOL.md`, `RESEARCH_BASIS.md`, `templates/**`, `evaluations/protocols/**`) | **Never edit `harness/baseline/HARNESS_v0.8.2/` in place.** Open a **Draft PR** with your minimal diff + tests so the maintainer coordinates the authorized successor snapshot without colliding across PRs. |
+| **Governed Payload** (`.opencode/**`, `AGENTS.md`, `ARCHITECTURE.md`, `WORKFLOW.md`, `AGENT_ROUTING.md`, `EVOLUTION_PROTOCOL.md`, `RESEARCH_BASIS.md`, `templates/**`, `evaluations/protocols/**`) | **Never edit `harness/baseline/HARNESS_v0.8.3/` or `HARNESS_v0.8.2/` in place.** Open a **Draft PR** with your minimal diff + tests so the maintainer coordinates the authorized successor snapshot without colliding across PRs. |
 | Non-governed docs/tests (`README.md`, `CONTRIBUTING.md`, `SECURITY.md`, `docs/**`, `tests/**`, `.github/**`) | No manifest or snapshot update needed; `check-workspace.py` verifies all relative Markdown links. |
 
 ### Step 5 — Run the Complete Verification Checklist (Mirrors `.github/workflows/ci.yml`)
@@ -82,6 +82,8 @@ python3 -B scripts/sync-permissions.py --check
 python3 -B scripts/check-scripts.py
 python3 -B scripts/check-baseline.py --snapshot harness/baseline/HARNESS_v0.8.2
 (cd harness/baseline/HARNESS_v0.8.2 && sha256sum --quiet -c SHA256SUMS)
+python3 -B scripts/check-baseline.py --snapshot harness/baseline/HARNESS_v0.8.3
+(cd harness/baseline/HARNESS_v0.8.3 && sha256sum --quiet -c SHA256SUMS)
 python3 -B scripts/check-active-drift.py
 python3 -B scripts/validate-history.py
 python3 -B scripts/index-history.py --check

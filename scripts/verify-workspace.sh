@@ -11,15 +11,18 @@ export PYTHONDONTWRITEBYTECODE=1
 cd "$ROOT" || exit 1
 
 STRICT_MODE=0
+REQUIRE_EVAL_VAULT=0
 STANDALONE_NO_GIT=0
 for arg in "$@"; do
   case "$arg" in
     --strict) STRICT_MODE=1 ;;
+    --require-eval-vault) REQUIRE_EVAL_VAULT=1 ;;
     --standalone-no-git) STANDALONE_NO_GIT=1 ;;
     -h|--help)
-      printf 'Usage: %s [--strict] [--standalone-no-git]\n' "$0"
-      printf '  --strict            Require initialized local Ed25519 keys, M3 store, and witness.\n'
-      printf '  --standalone-no-git Fail if .git exists at workspace root.\n'
+      printf 'Usage: %s [--strict] [--require-eval-vault] [--standalone-no-git]\n' "$0"
+      printf '  --strict              Require initialized local Ed25519 keys, M3 store, and witness.\n'
+      printf '  --require-eval-vault  Also require the optional external B4 holdout eval vault.\n'
+      printf '  --standalone-no-git   Fail if .git exists at workspace root.\n'
       printf '  HARNESS_SKIP_LIVE_OPENCODE=1 skips live OpenCode daemon checks.\n'
       exit 0
       ;;
@@ -443,8 +446,8 @@ run_check "derived history index is current" \
 
 section "Evaluation isolation"
 EVAL_VAULT="$HOME/.local/state/oss-contribution-harness/eval-vault"
-if (( STRICT_MODE == 0 )) && [[ ! -d "$EVAL_VAULT" ]]; then
-  skip "optional external B4 eval vault not configured on this host"
+if (( REQUIRE_EVAL_VAULT == 0 )) && [[ ! -d "$EVAL_VAULT" ]]; then
+  skip "optional external B4 eval vault not configured on this host (pass --require-eval-vault to enforce)"
 else
   run_check "external B4 eval vault isolation and SHA-256 pins" \
     python3 -B "$ROOT/scripts/eval-harness.py" check-vault

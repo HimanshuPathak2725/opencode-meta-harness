@@ -19,7 +19,7 @@
   <!-- TOP BAND: IMPLEMENTED (Solid) -->
   <rect x="22" y="48" width="916" height="128" rx="6" fill="#E5F0EB" fill-opacity="0.45" stroke="#1E6B53" stroke-width="2"/>
   <rect x="36" y="58" width="290" height="22" rx="11" fill="#E5F0EB" stroke="#5B9481"/>
-  <text x="181" y="73" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#185643">IMPLEMENTED TODAY · HARNESS_v0.8.2 (M1 + M2)</text>
+  <text x="181" y="73" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#185643">IMPLEMENTED TODAY · HARNESS_v0.8.3 (M1 + M2)</text>
 
   <rect x="38" y="94" width="194" height="66" rx="5" fill="#FBF9F4" stroke="#185643" stroke-width="1.5"/>
   <text x="50" y="116" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#141311">1. Isolated Execution</text>

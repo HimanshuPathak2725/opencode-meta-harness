@@ -1777,7 +1777,8 @@ def main(argv: list[str] | None = None) -> int:
                 tag = "OK" if res["ok"] else "FAIL"
                 print(
                     f"{tag}: integrity={res['integrity']} assurance={res['assurance']} "
-                    f"episodes={res.get('episode_count', 0)} chain={res.get('chain_length', 0)} "
+                    f"episodes={res.get('episode_count', 0)} diagnoses={res.get('diagnosis_count', 0)} "
+                    f"knowledge={res.get('knowledge_count', 0)} chain={res.get('chain_length', 0)} "
                     f"checkpoints={res.get('checkpoint_count', 0)}"
                 )
                 for err in res.get("errors") or []:

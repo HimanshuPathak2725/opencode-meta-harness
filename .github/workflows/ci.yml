@@ -42,6 +42,8 @@ jobs:
           python3 -B scripts/check-scripts.py
           python3 -B scripts/check-baseline.py --snapshot harness/baseline/HARNESS_v0.8.2
           (cd harness/baseline/HARNESS_v0.8.2 && sha256sum --quiet -c SHA256SUMS)
+          python3 -B scripts/check-baseline.py --snapshot harness/baseline/HARNESS_v0.8.3
+          (cd harness/baseline/HARNESS_v0.8.3 && sha256sum --quiet -c SHA256SUMS)
           python3 -B scripts/check-active-drift.py
           python3 -B scripts/validate-history.py
           python3 -B scripts/index-history.py --check
@@ -56,4 +58,4 @@ jobs:
           mkdir -p /tmp/opencode/ci-workspace /tmp/ci-home
           git archive HEAD | tar -x -C /tmp/opencode/ci-workspace
           HOME=/tmp/ci-home python3 -B /tmp/opencode/ci-workspace/scripts/bootstrap-workspace.py --root /tmp/opencode/ci-workspace --github-user ci-tester
-          HOME=/tmp/ci-home bash /tmp/opencode/ci-workspace/scripts/verify-workspace.sh --standalone-no-git
+          HOME=/tmp/ci-home bash /tmp/opencode/ci-workspace/scripts/verify-workspace.sh --strict --standalone-no-git

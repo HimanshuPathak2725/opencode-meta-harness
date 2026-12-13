@@ -2,7 +2,92 @@
 
 All notable releases of `opencode-meta-harness` are documented in this file.
 
-## [Unreleased] — Public Credibility, Evidence Alignment & Mode B Preflight Remediation
+## [0.8.3] - 2026-12-13 — Governed Security Hardening, Citation Sync & Maintenance Release (`HARNESS_v0.8.3`)
+
+Built cleanly as a human-authorized successor baseline snapshot (`HARNESS_v0.8.3`,
+46 governed payload files) atop preserved immutable `HARNESS_v0.8.2` (untouched
+byte-for-byte), `M2_RELEASE_EVIDENCE.md`, `PUBLIC_RELEASE_EVIDENCE.md`, and
+`EVALUATION_REPORT.md`.
+
+### P1 & P2 Governed Shell, Plugin & Policy Hardening
+- **P1 Backslash-newline (`\<LF>`, `\<CRLF>`) & piped/bare/stdin subshell hardening
+  (`.opencode/plugins/harness-kernel/index.ts`, `harness/policy/policy-source.json`,
+  `.opencode/opencode.jsonc`):**
+  - Added `preprocessBashLineContinuations()` tracking both `inSingle` and
+    `inDouble` quote states to normalize POSIX/Bash backslash-newline line
+    continuations outside single quotes prior to tokenization and fail closed on
+    mid-token line-continuation obfuscation (e.g., `g\<LF>h`, `g\<LF>it`,
+    `.en\<LF>v`, `mh_\<LF>retrieve`, even after double-quoted apostrophes like
+    `"don't"`), while preserving legitimate multiline commands and single-quoted
+    literals.
+  - Added piped, bare stdin-reading, redirected, heredoc, `-s`, `source`/`.`,
+    `exec <`, `xargs`, and ANSI-C `<<<` subshell guards (`| bash`, `| (bash)`,
+    `| { true; bash; }`, `| env -S bash`, `| taskset 1 bash`, `| chrt -o 0 bash`,
+    `bash < ...`, `bash << ...`, `bash <&3`, `exec < ...`, `source <(...)`,
+    `bash --rcfile ... -s`, `xargs sh -c`, `bash <<<$'...'`) in
+    `assertSafeShellCommand()`.
+  - Added scanner-compatible OpenCode V2 non-interactive hard `policies` denying
+    bare shells (`shell:bash`, `shell:sh`, `shell:*/bash`, `shell:*/sh`, etc.),
+    `-s`/`--stdin`/`<` invocations, and space-bounded piped shells
+    (`shell:*| bash *`, `shell:*| sh *`, `shell:*| env bash *`, `shell:*| env sh *`,
+    `shell:*| */bash *`, `shell:*| */sh *`) with zero false positives on
+    `ls /tmp/\nls /var`, `| sha256sum`, `| shuf`, `bash scripts/verify-workspace.sh`,
+    and `python3 \<LF>  -m unittest`.
+- **P2 `harness-kernel/index.ts` & plugin-unloaded `opencode.jsonc` hardening:**
+  - Added `loadConfiguredForkOwner()`, case-folded self-repo worktree checks,
+    and `.git` gitfile-to-repository-slug binding inside `assertSafeGitPushArgs()`
+    and `assertSafeGitDirChain()`.
+  - Required `--clone=false` or `--remote=false` on `gh repo fork`, blocked
+    `gh repo -*` and mutating `sync`/`unarchive`/`autolink`/`set-default`/`clone`,
+    and blocked `gh alias` in both `harness-kernel` and static rules.
+  - Replaced naive short-flag scans on `gh pr comment` / `gh issue comment` /
+    `gh issue create` with `assertSafeGhCommentOrIssueArgs()` (stepping over
+    value-taking flags, closing `-b --attach --attach` / `-b -F -F` desyncs,
+    rejecting stdin `-F -`, and eliminating false positives on `-Rowner/repo` /
+    `-b"fix workflow"` / `-Fworktrees/...`).
+  - Hardened `python3 -m` scanning against bundled `-X`/`-W` flags and `$VAR`/
+    `{a,b}` split module names, and fixed `isDirectLabPyScriptExec` for
+    `python3 -X utf8 scripts/lab.py git status`.
+  - Hardened static `opencode.jsonc`, `policy-source.json`, `publish_capabilities.py`,
+    and `agents.plan` against `/usr/bin/git push`, attached `git -C`/`-c`, `+`
+    force refspecs & `:` refspecs, `origin`/`upstream`, `-P`, `--no-pager`,
+    `--git-dir=`/`--work-tree=`, `gh pr create --draft=*`/`-d*`/`--attach*` &
+    attached short flags, `gh pr edit` attached short flags + `--attach`,
+    wrapped `?*gh ...`, and `*$*` variable expansion (`894` ordered permission
+    rules + `244` V2 hard policies across all 6 synced surfaces).
+  - Updated `FRONTIER_DISTILLED_SYSTEM` wording to `"Three-Membrane"` + `mh_retrieve`.
+
+### Governed Documentation & Non-Governed Maintenance
+- **Governed docs synced (`RESEARCH_BASIS.md`, `harness/README.md`, `AGENTS.md`,
+  `AGENT_ROUTING.md`, `ARCHITECTURE.md`, `WORKFLOW.md`):** Updated `RESEARCH_BASIS.md`
+  with the verified `2025–2026` range, published venues/DOIs (COLM/ICLR/EMNLP/
+  NeurIPS/IEEE SaTML/IEEE SCAM/IEEE BCCA/ACM LMPL/REALM/MemAgents), and
+  AgentCap, Hodoscope, and Harness-RSI companion-repo precision notes; aligned
+  `harness/README.md` review provenance wording.
+- **Non-governed CLI & static-analysis maintenance:**
+  - `scripts/create-snapshot.py`, `scripts/check-baseline.py`, &
+    `scripts/update-script-integrity.py`: defaulted `--from-manifest`,
+    `--snapshot`, and `--harness-version` to `baseline_common.latest_snapshot(root)`.
+  - `scripts/verify-workspace.sh`: separated optional external B4 eval vault
+    enforcement into `--require-eval-vault` so `--strict` passes cleanly on
+    bootstrapped external workspaces and CI (`--strict --standalone-no-git`).
+  - `scripts/mh_state.py`: surfaced `diagnoses=` and `knowledge=` counts in
+    human-readable `verify` / `status` output.
+  - `scripts/lab.py`: removed unused `MEM_ID_RE` constant.
+  - `scripts/mh_diagnose.py`: closed static dead-code AST duals (`if []:`,
+    `if [*[]]:`, `if {**{}}:`, `if set():`, `if +0:`, `if 0 or 0:`, empty
+    `range(...)`, `for _ in set():`, comprehension `if False`, unconsumed
+    `GeneratorExp`, uncalled `TextTestRunner()`) while preserving live calls
+    inside conditions/iterables/variable-bound `TextTestRunner().run(...)`.
+  - `pyproject.toml`: bumped to `0.8.3` and gated optional `harbor>=0.28.0` on
+    `python_version >= '3.12'`.
+- **Verification & release evidence:** Added `3` new regression test methods
+  (`360` total across 16 modules, up from `357`), cut immutable
+  `harness/baseline/HARNESS_v0.8.3/` (`0` drift; `HARNESS_v0.8.2` preserved
+  byte-for-byte), re-hashed all `42` scripts in `harness/integrity/scripts.json`,
+  and added [`harness/releases/v0.8.3/RELEASE_EVIDENCE.md`](harness/releases/v0.8.3/RELEASE_EVIDENCE.md).
+
+## [0.8.2-post] — Public Credibility, Evidence Alignment & Mode B Preflight Remediation (PR #2)
 
 Preserves frozen `HARNESS_v0.8.2` (46 governed payload files, tag `v0.8.2`),
 `M2_RELEASE_EVIDENCE.md`, `PUBLIC_RELEASE_EVIDENCE.md`, and

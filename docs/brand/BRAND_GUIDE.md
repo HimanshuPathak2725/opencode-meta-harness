@@ -1,4 +1,4 @@
-# OpenCode Meta-Harness — Brand & Visual Identity Monograph (`HARNESS_v0.8.2`)
+# OpenCode Meta-Harness — Brand & Visual Identity Monograph (`HARNESS_v0.8.3`)
 
 > **Design Position:** OpenCode Meta-Harness is a serious Linux-isolated
 > autonomous engineering harness and reproducible cross-session learning
@@ -48,7 +48,7 @@ Bartosz Ciechanowski, Typst, Swiss exhibition catalogs):
 - **Moodboard & Craft Inspiration:** Oxide Computer telemetry consoles; Teenage Engineering monochrome field manuals; Sun Microsystems architectural handbooks.
 - **Typography:** Single-family mechanical discipline (`IBM Plex Mono` / `JetBrains Mono`) with oversized uppercase tabular numerals and strict 8px rules.
 - **Color System:** Industrial Bone `#F3F3F0` + Pitch Ink `#0E0E0E` + single Phosphor Amber `#C86A00` / Signal Crimson `#C1121F`; matte Graphite `#0D0D0D` dark mode (zero navy/cyan).
-- **Hero Composition:** Full-bleed split policy-debugger bench where the entire first viewport evaluates shell commands against Membrane 1's `855` rules alongside a stark oversized monospace header.
+- **Hero Composition:** Full-bleed split policy-debugger bench where the entire first viewport evaluates shell commands against Membrane 1's `894` rules alongside a stark oversized monospace header.
 - **Interaction Concepts:** Interactive shell-rule checker, raw JSONL Merkle-chain hex stepper, Vim-style keyboard navigation (`j`/`k`/`g`).
 - **Assessment:** Compelling for kernel security auditors, and we adopted its tabular rigor and live packet tracing — but pure monospace minimalism under-serves ML researchers and cross-disciplinary readers looking for clear architectural narrative.
 
@@ -93,7 +93,7 @@ Bartosz Ciechanowski, Typst, Swiss exhibition catalogs):
 | Drafting Slate / Plate | `#4B525A` / `#FBF9F4` | **7.52:1 (AAA)** | `#9EA5AE` / `#191815` | **7.14:1 (AAA)** |
 
 ### 3.3 Diagram Grammar & Anti-`M3`-Collision Terminology
-- **Solid border:** Implemented and verified in `HARNESS_v0.8.2` (`357` tests on `main` / `353` at `v0.8.2` tag; `9` author-run adversarial review rounds).
+- **Solid border:** Implemented and verified in `HARNESS_v0.8.3` (`360` tests in `v0.8.3` / `357` in PR #2 / `353` at `v0.8.2` tag; author-run adversarial review rounds).
 - **Dashed Drafting Slate (`#4B525A`) border:** Reserved **exclusively** for unimplemented **Milestone 3+ (Future Research)**.
 - **Strict naming separation:** Never use bare `M3`. Write **Membrane 3** / **Trusted Learning Store** (`~/.local/state/meta-harness/`) for the implemented storage architecture, and **Milestone 3+ (Future Research)** for unproven live self-improvement. Preserve code-frozen identifiers (`m3-witness.pub`, `meta-harness/m3-state/v1`, `two_membrane_v1`) with an explicit bridge note.
 

@@ -19,7 +19,7 @@ on:
       snapshot_dir:
         description: "Frozen harness baseline snapshot directory"
         required: true
-        default: "harness/baseline/HARNESS_v0.8.2"
+        default: "harness/baseline/HARNESS_v0.8.3"
       model:
         description: "Fixed provider/model ID (e.g. google/gemini-2.5-pro)"
         required: true

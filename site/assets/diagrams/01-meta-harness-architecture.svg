@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none" role="img" aria-labelledby="d1-title d1-desc">
-  <title id="d1-title">OpenCode Meta-Harness — Complete Three-Membrane Architecture (v0.8.2)</title>
+  <title id="d1-title">OpenCode Meta-Harness — Complete Three-Membrane Architecture (v0.8.3)</title>
   <desc id="d1-desc">Master architecture diagram showing Membrane 1 hard kernel and policy perimeter enclosing Membrane 2 fluid cognitive interior, separated by the Host Wall air-gap from Membrane 3 Trusted Learning Store built in Milestones 1 and 2, with a dashed Future Milestone 3+ research loop below.</desc>
   <defs>
     <marker id="d1-arr-m3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
@@ -20,7 +20,7 @@
   <rect class="svg-outer-frame" x="1" y="1" width="958" height="538" rx="4" fill="var(--bg-surface, #FBF9F4)" stroke="var(--border-subtle, #D6CFC0)" stroke-width="1.2"/>
 
   <!-- Plate header -->
-  <text x="24" y="30" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="var(--text-muted, #5E594F)">FIG. 1 · THREE-MEMBRANE META-HARNESS ARCHITECTURE (HARNESS_v0.8.2)</text>
+  <text x="24" y="30" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="var(--text-muted, #5E594F)">FIG. 1 · THREE-MEMBRANE META-HARNESS ARCHITECTURE (HARNESS_v0.8.3)</text>
   <rect x="658" y="14" width="132" height="22" rx="3" fill="var(--m2-bg, #E5F0EB)" stroke="var(--m2-border, #5B9481)"/>
   <text x="724" y="29" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="600" fill="var(--m2-ink, #144A39)">SOLID = SHIPPED</text>
   <rect x="798" y="14" width="138" height="22" rx="3" fill="var(--future-bg, #ECEAE4)" stroke="var(--future-border, #7D848D)" stroke-dasharray="4 3"/>
@@ -43,7 +43,7 @@
   <g data-trace-node="m1-policy">
     <rect x="276" y="96" width="232" height="46" rx="3" fill="var(--bg-surface, #FBF9F4)" stroke="var(--m1-border, #CC7A68)" stroke-width="1.35"/>
     <text x="288" y="115" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="var(--m1-ink, #9B2710)">OpenCode V2 Hard Policies</text>
-    <text x="288" y="132" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10" fill="var(--text-secondary, #3F3C36)">855 perms · 175 policies · fail-closed PRs</text>
+    <text x="288" y="132" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10" fill="var(--text-secondary, #3F3C36)">894 perms · 244 policies · fail-closed PRs</text>
   </g>
 
   <g data-trace-node="m1-quarantine">

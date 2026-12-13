@@ -218,7 +218,7 @@ class TestPillar2And3HarnessKernelPolicyAndPlugin(unittest.TestCase):
     def test_single_source_policy_parity_and_v06_plugin_permissions(self) -> None:
         res = run_script("sync-permissions.py", "--check")
         self.assertEqual(res.returncode, 0, res.stderr + res.stdout)
-        self.assertIn("policy v0.8.2", res.stdout)
+        self.assertIn("policy v0.8.3", res.stdout)
 
         from tests import parse_agent_permissions, permission_policy
 

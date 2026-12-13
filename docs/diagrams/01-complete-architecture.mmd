@@ -1,11 +1,11 @@
-%% OpenCode Meta-Harness (v0.8.2) — Complete Three-Membrane Architecture
-%% Solid edges = implemented & verified (Milestones 1 & 2, HARNESS_v0.8.2)
+%% OpenCode Meta-Harness (v0.8.3) — Complete Three-Membrane Architecture
+%% Solid edges = implemented & verified (Milestones 1 & 2, HARNESS_v0.8.3)
 %% Dashed edges = proposed future research (Milestone 3+, explicitly unclaimed)
 
 flowchart TB
     subgraph M1["MEMBRANE 1 — Hard Kernel, Policy & Cryptographic Perimeter (Implemented)"]
         direction TB
-        POL["OpenCode V2 Hard Policies + policy-source.json (v0.8.2)\nZero-trust shell/git/gh guards · Fail-closed local-contributor.json"]
+        POL["OpenCode V2 Hard Policies + policy-source.json (v0.8.3)\nZero-trust shell/git/gh guards · Fail-closed local-contributor.json"]
         B3["Runtime B3 Nested-Instruction Firewall\nStrips untrusted AGENTS.md / CLAUDE.md before model dispatch"]
         BWRAP["Linux bwrap:strict Kernel Isolation\n--unshare-net · --clearenv · RO / · 2.5 GiB RLIMIT_AS\n0-byte B3 & secret quarantine · kernel-overlaid .git/config"]
 

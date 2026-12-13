@@ -57,7 +57,6 @@ SCHEMA_VERSION = "1.0.0"
 
 SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{0,79}$")
 TOOL_NAME_RE = re.compile(r"^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$")
-MEM_ID_RE = re.compile(r"^mem-[0-9]{8}-[a-f0-9]{8}$")
 
 MEMORY_KINDS = (
     "invariant",

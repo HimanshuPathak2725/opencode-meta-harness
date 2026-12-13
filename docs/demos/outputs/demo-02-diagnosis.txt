@@ -96,4 +96,4 @@ $ python3 -B scripts/mh_diagnose.py --json list --status validated
 ]
 
 $ python3 -B scripts/mh_state.py verify
-OK: integrity=VERIFIED assurance=local_same_uid_ed25519 episodes=3 chain=14 checkpoints=14
+OK: integrity=VERIFIED assurance=local_same_uid_ed25519 episodes=3 diagnoses=3 knowledge=3 chain=14 checkpoints=14

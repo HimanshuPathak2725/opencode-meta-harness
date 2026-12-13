@@ -1,4 +1,4 @@
-# Public Credibility, Evidence Errata & Claim Ledger (`HARNESS_v0.8.2` + Post-`v0.8.2` `main`)
+# Public Credibility, Evidence Errata & Claim Ledger (`HARNESS_v0.8.3`)
 
 This document serves as the canonical public source-of-truth ledger reconciling
 every significant numerical, security, benchmark, architectural, and literature
@@ -15,13 +15,13 @@ artifacts (`HARNESS_v0.8.0`, `HARNESS_v0.8.1`, `HARNESS_v0.8.2`,
 Metrics reflect distinct frozen releases and must always be cited with their
 relevant version and verification context:
 
-| Metric | M2 / `HARNESS_v0.8.1` *(Private R&D Archive)* | Public Release / `HARNESS_v0.8.2` *(Tag `v0.8.2`)* | Current `main` *(Post-`v0.8.2` Mode B & Evidence Pass)* |
-|---|---:|---:|---:|
-| **Automated tests (16 modules)** | `350` *(incl. `18` methods in `test_meta_harness_m2_v08.py`)* | `353` *(incl. `20` methods in `test_meta_harness_m2_v08.py`)* | `357` *(+4 Mode B live preflight, identity & spoof-resistance tests)* |
-| **Permission rules (`opencode.jsonc`)** | `859` *(+ `164` V2 hard policies)* | `855` *(+ `175` V2 hard policies)* | `855` *(+ `175` V2 hard policies; `0` drift vs. `HARNESS_v0.8.2`)* |
-| **Immutable baselines** | `16` (`HARNESS_v0.1.0`–`HARNESS_v0.8.1`) | `17` cumulative in private R&D archive (`1` portable `HARNESS_v0.8.2` in public repo) | `17` cumulative (`1` portable `HARNESS_v0.8.2` in public repo, untouched) |
-| **Integrity-verified scripts** | `41` | `42` *(added `scripts/bootstrap-workspace.py`)* | `42` *(re-hashed in `harness/integrity/scripts.json` after Mode B preflight hardening)* |
-| **Governed payload files** | `46` | `46` | `46` *(unchanged byte-for-byte against `HARNESS_v0.8.2`)* |
+| Metric | M2 / `HARNESS_v0.8.1` *(Archive)* | Public Release / `HARNESS_v0.8.2` *(Tag `v0.8.2`)* | PR #2 *(Mode B & Evidence Pass)* | Current / `HARNESS_v0.8.3` *(Security & Maintenance)* |
+|---|---:|---:|---:|---:|
+| **Automated tests (16 modules)** | `350` *(incl. `18` M2 methods)* | `353` *(incl. `20` M2 methods)* | `357` *(+4 Mode B live preflight tests)* | `360` *(incl. `23` M2 methods; +P1/P2 & maintenance tests)* |
+| **Permission rules (`opencode.jsonc`)** | `859` *(+ `164` V2 hard policies)* | `855` *(+ `175` V2 hard policies)* | `855` *(+ `175` V2 policies; `0` drift vs `v0.8.2`)* | `894` *(+ `244` V2 hard policies; `0` drift vs `v0.8.3`)* |
+| **Immutable baselines** | `16` (`HARNESS_v0.1.0`–`v0.8.1`) | `17` cumulative (`1` portable `v0.8.2` public) | `17` cumulative (`1` portable `v0.8.2` public) | `18` cumulative (`2` public: `v0.8.2` + `v0.8.3`) |
+| **Integrity-verified scripts** | `41` | `42` *(added `bootstrap-workspace.py`)* | `42` *(re-hashed after Mode B fix)* | `42` *(re-hashed for `v0.8.3`, `harness_version="0.8.3"`)* |
+| **Governed payload files** | `46` | `46` | `46` *(0 drift vs `v0.8.2`)* | `46` *(`8` updated vs `v0.8.2`; `0` drift vs `v0.8.3`)* |
 
 ---
 
@@ -37,12 +37,14 @@ milestone history and witness records), alongside untouched
    `HARNESS_v0.8.1` freeze was **`18`** `test_*` methods (expanded to `20` in
    `HARNESS_v0.8.2`).
 2. **AST function line span (`M2_RELEASE_EVIDENCE.md` line 77):** Prose cites
-   `scripts/mh_diagnose.py:794–833`; in actual source (`scripts/mh_diagnose.py`),
-   `_python_c_calls_test_runner` spans lines **`812–870`**, and its surrounding
+   `scripts/mh_diagnose.py:794–833`; at `HARNESS_v0.8.1`/`v0.8.2`,
+   `_python_c_calls_test_runner` spanned lines **`812–870`**, and its surrounding
    static AST helper block (`_is_statically_falsy`, `_is_statically_truthy`,
-   `_is_empty_literal_iter`, `_python_c_calls_test_runner`) spans lines
-   **`786–870`**. *(Note: frozen `PUBLIC_RELEASE_EVIDENCE.md` line 47 miscited
-   this as line 76 / lines `786–854`.)*
+   `_is_empty_literal_iter`, `_python_c_calls_test_runner`) spanned lines
+   **`786–870`** *(expanded in `v0.8.3` to lines **`909–1020`** and helper block
+   **`786–1020`** after closing static dead-code AST duals; note frozen
+   `PUBLIC_RELEASE_EVIDENCE.md` line 47 miscited the `v0.8.1` span as line 76 /
+   lines `786–854`)*.
 3. **Review provenance (`M2_RELEASE_EVIDENCE.md` Section 3):** The heading
    *"Independent Adversarial Audit Ledger"* and prose *"9 iterative independent
    adversarial audit & remediation rounds"* describe **nine author-run
@@ -50,20 +52,20 @@ milestone history and witness records), alongside untouched
    testing, and live OpenCode `v2.4.5` exploit verification** — not unaffiliated
    external third-party security audits.
 
-### 2.2 Frozen Governed `RESEARCH_BASIS.md` & `harness/README.md` (`HARNESS_v0.8.2` Payload)
-Both `RESEARCH_BASIS.md` and `harness/README.md` are part of the 46 governed
-payload files pinned in `harness/baseline/HARNESS_v0.8.2/MANIFEST.json` (kept
-untouched until a human-authorized `HARNESS_v0.8.3` baseline snapshot so
-`check-active-drift.py` remains clean):
-1. **`harness/README.md` (lines 29 & 61):** Refers to `M2_RELEASE_EVIDENCE.md`
-   as `"9-round adversarial audit ledger"` / `"Milestone 1+2 audit and
-   verification ledger"`. Clarified as 9 author-run adversarial review rounds
-   (queued for `HARNESS_v0.8.3`).
-2. **`RESEARCH_BASIS.md` date range:** All 29 cited papers date from
-   **`2025–2026`** (earliest: `arXiv:2503.18813`, 2025-03-24), not `2024–2026`.
+### 2.2 Historical `HARNESS_v0.8.2` Governed Docs (`RESEARCH_BASIS.md` & `harness/README.md`) — Resolved in `HARNESS_v0.8.3`
+Preserved `harness/baseline/HARNESS_v0.8.2/` retains its original SHA-256-sealed
+copies of `RESEARCH_BASIS.md` and `harness/README.md`; all items below are now
+**resolved in active `HARNESS_v0.8.3`** (and reflected on
+[`site/research.html`](../site/research.html)):
+1. **`harness/README.md`:** Aligned `M2_RELEASE_EVIDENCE.md` wording to
+   `"9-round author-run adversarial review ledger"` in `HARNESS_v0.8.3` (frozen
+   `HARNESS_v0.8.2` copy retained `"9-round adversarial audit ledger"`).
+2. **`RESEARCH_BASIS.md` date range:** Updated to **`2025–2026`** in
+   `HARNESS_v0.8.3` (all 29 cited papers date from `2025–2026`, earliest:
+   `arXiv:2503.18813`, 2025-03-24; frozen `HARNESS_v0.8.2` copy said `2024–2026`).
 3. **`RESEARCH_BASIS.md` published venue, companion-repo & claim-precision updates**
-   (already live on [`site/research.html`](../site/research.html) and queued for
-   `HARNESS_v0.8.3`):
+   (synced in active `HARNESS_v0.8.3` `RESEARCH_BASIS.md` and on
+   [`site/research.html`](../site/research.html)):
    - #1 `Meta-Harness` (`arXiv:2603.28052`): published at **COLM 2026**.
    - #3 `Self-Evolving Agent Harness` (`arXiv:2610.18813`): the 4-dimension
      grading (`Selection, Activation, Attribution, Improvement`) lives in the
@@ -103,22 +105,21 @@ untouched until a human-authorized `HARNESS_v0.8.3` baseline snapshot so
      native agents (not universal 0% ASR + full task utility across every model).
 
 ### 2.3 `benchmarks/two_membrane_v1/SUITE.json` Re-Pin Note & `PUBLIC_RELEASE_EVIDENCE.md` Clarification
-- Updating `benchmarks/two_membrane_v1/README.md` to separate `$0` offline
-  `validate-suite` checks from paid LLM API trials required re-pinning
+- Updating `benchmarks/two_membrane_v1/README.md` (cost clarification in PR #2
+  and `HARNESS_v0.8.3` default command example in `v0.8.3`) required re-pinning
   `benchmarks/two_membrane_v1/SUITE.json` via `scripts/run-benchmark.py pin-suite`
-  (superseding the `v0.8.2` `README.md` hash `d5b40ea1...`, which itself had
-  already updated the `v0.7.0` Run 2 `README.md` reference to `HARNESS_v0.8.2`).
-  All **20 task definitions and 138 task/verifier file hashes remain 100%
-  byte-for-byte identical** to the historical `v0.7.0` Run 2 suite
-  (`ca9e0a24cc39d3db...`).
+  (`README.md` hash `00f3cec4...`). All **20 task definitions and 138
+  task/verifier file hashes remain 100% byte-for-byte identical** to the
+  historical `v0.7.0` Run 2 suite (`ca9e0a24cc39d3db...`).
 - Frozen `harness/releases/v0.8.2/PUBLIC_RELEASE_EVIDENCE.md` lines 19–20 state
   that the dynamic contributor guard fails closed across `gh repo fork`,
   `gh pr create`, `gh pr edit`, and `git push`. In `HARNESS_v0.8.2`, that
-  fail-closed behavior holds in `scripts/check-publish-preflight.py`,
+  fail-closed behavior held in `scripts/check-publish-preflight.py`,
   `scripts/permission_policy.py`, and `scripts/install-worktree-guard.py` (with
-  static `ask` in `opencode.jsonc`), while `assertSafeGitPushArgs` in
-  `.opencode/plugins/harness-kernel/index.ts` does not yet perform its own
-  `loadConfiguredForkOwner` / self-repo check (queued for `HARNESS_v0.8.3`).
+  static `ask` in `opencode.jsonc`); in **`HARNESS_v0.8.3`**,
+  `assertSafeGitPushArgs` in `.opencode/plugins/harness-kernel/index.ts` now
+  also directly enforces `loadConfiguredForkOwner()` + case-folded self-repo
+  worktree denial.
 
 ---
 
@@ -130,7 +131,7 @@ pilot evidence** (`HARNESS_v0.5.0` vs. `HARNESS_v0.6.0`), not proof of M2,
 
 | Evaluation / Activity | Scope & Controls | Result | Cost |
 |---|---|---|---|
-| **Offline M1/M2 CLI Demos** (`docs/demos/reproduce-demos.sh`) | 3 deterministic offline CLI scripts on `HARNESS_v0.8.2` | 3/3 demos verified | **`$0`** (offline) |
+| **Offline M1/M2 CLI Demos** (`docs/demos/reproduce-demos.sh`) | 3 deterministic offline CLI scripts on `HARNESS_v0.8.3` | 3/3 demos verified | **`$0`** (offline) |
 | **Suite Validation** (`run-benchmark.py validate-suite --check-starter-fails`) | 20 tasks in `benchmarks/two_membrane_v1/` inside `bwrap:strict` | 20/20 starter-fail verified | **`$0`** (offline) |
 | **Historical `two_membrane_v1` Run 1** (`google/gemini-3.8-flash#low`, `scaffolded`) | 20 tasks × 2 arms × `k=1` (40 trials), `--sandbox verifier-only` | `17/20 (85.0%)` vs. `15/20 (75.0%)`; `+10.0 pp` (exact McNemar `p=0.5000`, 95% CI `[0.0, +25.0 pp]`); `-14.5%` cost (`$0.9647` vs. `$1.1279`); `0.94×` tokens; `0.84×` wall; `ctx_lens_calls=0`; 3 suite bugs fixed post-Run 1 | **`$2.0926`** paid API |
 | **Historical `two_membrane_v1` Run 2** (`google/gemini-4-hydrogen#high`, `frontier`) | 8 tasks × 2 arms × `k=1` (16 trials), `--sandbox verifier-only` | `8/8 (100%)` pass parity (McNemar pass/fail `p=n/a`); `-17.1%` cost (`$0.9591` vs. `$1.1565`, `0.829×`); `-19.0%` policy tokens (`0.81×`); `8/8` paired cost & token wins (**exact two-sided sign test `p=0.0078`**); `ctx_lens_calls=0` | **`$2.1156`** paid API *(combined paired: **`$4.2082`**)* |
@@ -163,19 +164,19 @@ pilot evidence** (`HARNESS_v0.5.0` vs. `HARNESS_v0.6.0`), not proof of M2,
 
 | Claim | Source of truth | Version | Public location | Verification status |
 |---|---|---|---|---|
-| Automated regression test count (`350` -> `353` -> `357`) | `python3 -B -m unittest discover -s tests -t .`; `M2_RELEASE_EVIDENCE.md`; `PUBLIC_RELEASE_EVIDENCE.md` | `v0.8.1` (`350`), `v0.8.2` (`353`), `main` (`357`) | `README.md`, `site/index.html`, `site/research.html`, `site/security.html`, `site/get-started.html`, `site/roadmap.html`, `tests/README.md`, `site/assets/brand/social-preview.{svg,png}`, `site/assets/diagrams/08-contributor-journey.svg` | **Verified** (`357/357` passing on `main`) |
-| Permission rules & OpenCode V2 hard policies (`859/164` -> `855/175`) | `.opencode/opencode.jsonc`, `harness/policy/policy-source.json`, `scripts/sync-permissions.py --check` | `v0.8.1` (`859/164`), `v0.8.2` & `main` (`855/175`) | `README.md`, `site/index.html`, `site/architecture.html`, `site/research.html`, `site/security.html`, `site/roadmap.html` | **Verified** (exact parity across all 6 surfaces) |
-| Immutable baselines (`16` -> `17` cumulative / `1` portable public) | `harness/baseline/HARNESS_v0.8.2/MANIFEST.json`, `PUBLIC_RELEASE_EVIDENCE.md` §2 | `v0.8.1` (`16`), `v0.8.2` & `main` (`17` archive / `1` public) | `README.md`, `site/research.html`, `site/roadmap.html`, `harness/README.md` | **Verified** (`check-baseline.py` + `SHA256SUMS` + `check-active-drift.py`) |
-| Integrity-verified scripts (`41` -> `42`) | `harness/integrity/scripts.json`, `scripts/check-scripts.py` | `v0.8.1` (`41`), `v0.8.2` & `main` (`42`) | `README.md`, `site/research.html`, `site/get-started.html`, `site/roadmap.html` | **Verified** (`42/42` SHA-256 + mode checks pass) |
-| Nine author-run adversarial review rounds (`0 P0 / 0 P1` at `v0.8.1` freeze; no external audit yet) | `M2_RELEASE_EVIDENCE.md` §3 + Errata §2.1 above | `v0.8.1`–`main` | `README.md`, `SECURITY.md`, `CHANGELOG.md`, `site/index.html`, `site/security.html`, `site/research.html`, `site/roadmap.html`, `site/assets/js/site.js`, `site/assets/brand/social-preview.{svg,png}`, `docs/brand/BRAND_GUIDE.md` | **Corrected & verified** (distinguishes author-run reviews from external audits) |
-| Three shipped architectural membranes + one proposed future research frontier (Milestone 3+) | `ARCHITECTURE.md`, `HARNESS_v0.8.2/MANIFEST.json`, `EVOLUTION_PROTOCOL.md` | `v0.8.2` & `main` | `README.md`, `site/index.html`, `site/architecture.html`, `site/roadmap.html`, `site/assets/brand/social-preview.{svg,png}` | **Corrected & verified** ("Three Shipped Membranes. One Open Research Frontier.") |
+| Automated regression test count (`350` -> `353` -> `357` -> `360`) | `python3 -B -m unittest discover -s tests -t .`; `M2_RELEASE_EVIDENCE.md`; `PUBLIC_RELEASE_EVIDENCE.md`; `v0.8.3/RELEASE_EVIDENCE.md` | `v0.8.1` (`350`), `v0.8.2` (`353`), PR #2 (`357`), `v0.8.3` (`360`) | `README.md`, `site/index.html`, `site/research.html`, `site/security.html`, `site/get-started.html`, `site/roadmap.html`, `tests/README.md`, `site/assets/brand/social-preview.{svg,png}`, `site/assets/diagrams/08-contributor-journey.svg` | **Verified** (`360/360` passing on `v0.8.3`) |
+| Permission rules & OpenCode V2 hard policies (`859/164` -> `855/175` -> `894/244`) | `.opencode/opencode.jsonc`, `harness/policy/policy-source.json`, `scripts/sync-permissions.py --check` | `v0.8.1` (`859/164`), `v0.8.2` (`855/175`), `v0.8.3` (`894/244`) | `README.md`, `site/index.html`, `site/architecture.html`, `site/research.html`, `site/security.html`, `site/roadmap.html` | **Verified** (exact parity across all 6 surfaces) |
+| Immutable baselines (`16` -> `17` -> `18` cumulative / `2` portable public) | `harness/baseline/HARNESS_v0.8.{2,3}/MANIFEST.json`, `v0.8.3/RELEASE_EVIDENCE.md` | `v0.8.1` (`16`), `v0.8.2` (`17`/`1`), `v0.8.3` (`18` archive / `2` public) | `README.md`, `site/research.html`, `site/roadmap.html`, `harness/README.md` | **Verified** (`check-baseline.py` + `SHA256SUMS` + `check-active-drift.py`) |
+| Integrity-verified scripts (`41` -> `42`) | `harness/integrity/scripts.json`, `scripts/check-scripts.py` | `v0.8.1` (`41`), `v0.8.2`–`v0.8.3` (`42`) | `README.md`, `site/research.html`, `site/get-started.html`, `site/roadmap.html` | **Verified** (`42/42` SHA-256 + mode checks pass) |
+| Author-run adversarial review rounds (no external third-party audit yet) | `M2_RELEASE_EVIDENCE.md` §3 + Errata §2.1 + `v0.8.3/RELEASE_EVIDENCE.md` | `v0.8.1`–`v0.8.3` | `README.md`, `SECURITY.md`, `CHANGELOG.md`, `site/index.html`, `site/security.html`, `site/research.html`, `site/roadmap.html`, `site/assets/js/site.js`, `site/assets/brand/social-preview.{svg,png}`, `docs/brand/BRAND_GUIDE.md` | **Corrected & verified** (distinguishes author-run reviews from external audits) |
+| Three shipped architectural membranes + one proposed future research frontier (Milestone 3+) | `ARCHITECTURE.md`, `HARNESS_v0.8.3/MANIFEST.json`, `EVOLUTION_PROTOCOL.md` | `v0.8.2`–`v0.8.3` | `README.md`, `site/index.html`, `site/architecture.html`, `site/roadmap.html`, `site/assets/brand/social-preview.{svg,png}` | **Corrected & verified** ("Three Shipped Membranes. One Open Research Frontier.") |
 | Historical `two_membrane_v1` frontier pilot (`-17.1%` cost, `-19.0%` tokens, `8/8` paired cost & token wins, exact two-sided sign test `p=0.0078`, `k=1`, `verifier-only`, `ctx_lens_calls=0`, `$2.1156`) | `harness/releases/v0.7.0/EVALUATION_REPORT.md` §4 & raw `evaluations/runs/v070-frontier-gemini4-hydrogen-high/SUMMARY.json` | `v0.5.0` vs. `v0.6.0` (reported in `v0.7.0`) | `README.md`, `site/index.html`, `site/research.html` | **Verified & caveated** (framed as historical Membranes 1–2 pilot only) |
 | Historical `two_membrane_v1` scaffolded pilot (`17/20` vs `15/20`, exact McNemar `p=0.5000`, `-14.5%` cost, `ctx_lens_calls=0`, `$2.0926`, 3 suite bugs fixed post-Run 1) | `harness/releases/v0.7.0/EVALUATION_REPORT.md` §3 & raw `evaluations/runs/v070-full-gemini38-flash-low/SUMMARY.json` | `v0.5.0` vs. `v0.6.0` (reported in `v0.7.0`) | `README.md`, `site/research.html` | **Verified & caveated** |
 | Historical Terminal-Bench 3.0 pilot (`3/5` scheduled primary, `3/4` executed, `3/3` non-filtered, 1 provider content-filter error, 1 2-vCPU infra skip, `$5.0710`) | `harness/releases/v0.7.0/EVALUATION_REPORT.md` §5 | `v0.6.0` payload (reported in `v0.7.1`) | `README.md`, `site/index.html`, `site/research.html` | **Corrected & verified** (`3/5` primary; never advertised as 100%) |
-| Separate offline demo / suite-validation cost (`$0`) vs. paid historical LLM benchmark costs (`$4.2082` + `$5.0710`) | `docs/demos/reproduce-demos.sh`, `EVALUATION_REPORT.md` §§1,3,4,5 | `v0.7.0`/`v0.7.1` (paid) & `v0.8.2` (offline `$0`) | `README.md`, `benchmarks/README.md`, `benchmarks/two_membrane_v1/README.md`, `benchmarks/harbor_adapter/README.md`, `site/index.html`, `site/research.html`, `site/get-started.html`, `site/assets/brand/social-preview.{svg,png}` | **Corrected & verified** |
-| `ctx_lens` non-destructive folding mechanism (`cad-model`: 5 handles folded, `~122.8K` heuristic tok freed, 1 handle `t15` restored; `ctx_lens_calls=0` in paired runs; no unqualified "100% lossless") | `.opencode/plugins/harness-kernel/index.ts`, `tests/test_two_membrane_v06.py`, `EVALUATION_REPORT.md` §5 | `v0.6.0`–`v0.8.2` | `README.md`, `site/index.html`, `site/architecture.html`, `site/research.html`, `site/assets/js/site.js` | **Corrected & verified** |
-| All 21 research references (29 arXiv/DOI papers, 36 clickable links incl. Harness-RSI companion repo, `2025–2026`, venue vs. preprint status) | Live arXiv API/HTML, ACL Anthology, IEEE/ACM DOIs, COLM/ICLR/EMNLP/NeurIPS proceedings, Harness-RSI companion repo | Verified 2026-12-13 | `site/research.html` (all 21 clickable rows), `docs/PUBLIC_EVIDENCE_AND_CLAIM_LEDGER.md` | **Verified** (`29/29` papers + companion repo confirmed; `RESEARCH_BASIS.md` errata queued for `v0.8.3`) |
-| Mode B publishing-path security & preflight (`--live --command` `ask` probing, canonical parser, fail-closed unconfigured/mismatched/self-repo identity, `effect="ask"`, `--body-file` hardening, plus open P1 `\<LF>` governed `v0.8.3` disclosure) | `scripts/check-publish-preflight.py`, `scripts/permission_policy.py`, `scripts/publish_capabilities.py`, `scripts/install-worktree-guard.py`, `tests/test_capability_publishing.py`, `opencode debug agents` | Preflight remediated on `main`; governed `\<LF>` + plugin gaps queued for `v0.8.3` | `README.md`, `SECURITY.md`, `CHANGELOG.md`, `site/security.html`, `site/roadmap.html` | **Reproduced, remediated (non-governed) & disclosed (governed `v0.8.3`)** |
+| Separate offline demo / suite-validation cost (`$0`) vs. paid historical LLM benchmark costs (`$4.2082` + `$5.0710`) | `docs/demos/reproduce-demos.sh`, `EVALUATION_REPORT.md` §§1,3,4,5 | `v0.7.0`/`v0.7.1` (paid) & `v0.8.2`–`v0.8.3` (offline `$0`) | `README.md`, `benchmarks/README.md`, `benchmarks/two_membrane_v1/README.md`, `benchmarks/harbor_adapter/README.md`, `site/index.html`, `site/research.html`, `site/get-started.html`, `site/assets/brand/social-preview.{svg,png}` | **Corrected & verified** |
+| `ctx_lens` non-destructive folding mechanism (`cad-model`: 5 handles folded, `~122.8K` heuristic tok freed, 1 handle `t15` restored; `ctx_lens_calls=0` in paired runs; no unqualified "100% lossless") | `.opencode/plugins/harness-kernel/index.ts`, `tests/test_two_membrane_v06.py`, `EVALUATION_REPORT.md` §5 | `v0.6.0`–`v0.8.3` | `README.md`, `site/index.html`, `site/architecture.html`, `site/research.html`, `site/assets/js/site.js` | **Corrected & verified** |
+| All 21 research references (29 arXiv/DOI papers, 36 clickable links incl. Harness-RSI companion repo, `2025–2026`, venue vs. preprint status) | Live arXiv API/HTML, ACL Anthology, IEEE/ACM DOIs, COLM/ICLR/EMNLP/NeurIPS proceedings, Harness-RSI companion repo | Verified 2026-12-13; synced in `v0.8.3` | `RESEARCH_BASIS.md`, `site/research.html`, `docs/PUBLIC_EVIDENCE_AND_CLAIM_LEDGER.md` | **Verified & synced** (`29/29` papers + companion repo confirmed) |
+| Mode B publishing-path & governed `v0.8.3` shell/plugin/policy security (PR #2 preflight remediation + `v0.8.3` P1 `\<LF>`/`| bash` & P2 hardening) | `scripts/check-publish-preflight.py`, `.opencode/plugins/harness-kernel/index.ts`, `.opencode/opencode.jsonc`, `tests/test_capability_publishing.py`, `tests/test_meta_harness_m2_v08.py` | PR #2 (non-governed) + `HARNESS_v0.8.3` (governed) | `README.md`, `SECURITY.md`, `CHANGELOG.md`, `harness/releases/v0.8.3/RELEASE_EVIDENCE.md`, `site/security.html`, `site/roadmap.html` | **Remediated & regression-verified** (`360/360` tests) |
 
 ---
 
@@ -194,14 +195,15 @@ pilot evidence** (`HARNESS_v0.5.0` vs. `HARNESS_v0.6.0`), not proof of M2,
 4. **Shell-expansion metacharacters, nonexistent/`*.key` `--body-file`, and `effect="ask"` reporting (`scripts/permission_policy.py`, `scripts/publish_capabilities.py`):**
    - *Fix:* Added `"$"`, `"{"`, `"}"`, `"\t"` to `_SHELL_METACHAR_TOKENS`; required `--body-file` to exist as a regular non-symlink file and rejected `.key`/`.pem`/`.p12`/`.pfx`/`id_rsa`/`id_ed25519`; required `body_has_disclosure is True` for mandatory AI disclosure; preserved `effect="ask"` across both `--command` and `--check-repo`.
 
-### Separate Governed-Payload `HARNESS_v0.8.3` Security & Maintenance Release Candidates (Require Human-Authorized Snapshot)
-Modifying any of the 46 governed payload files requires a human-authorized
-successor baseline snapshot (`HARNESS_v0.8.3`) under
-[`EVOLUTION_PROTOCOL.md`](../EVOLUTION_PROTOCOL.md):
-1. **[P1 · Security] `.opencode/plugins/harness-kernel/index.ts` & `.opencode/opencode.jsonc` (`harness/policy/policy-source.json`):**
-   - POSIX/GNU Bash backslash-newline (`\<LF>`) line continuation splits tokens across `harness-kernel` and static `opencode.jsonc` `permissions`/`policies`/`agents.plan`, and stdin-piped shells (`| bash`, `| sh`) bypass `harness-kernel`, downgrading hard denies to `ask` (unsafe under `opencode run --auto`). Fix by stripping/rejecting `\\\r?\n` outside single quotes prior to tokenization and hardening stdin-piped shells in `harness-kernel`, plus targeted `shell:*\\\n*` / `shell:*\\\r\n*` handling in V2 `policies`.
-2. **[P2 · Security] `.opencode/plugins/harness-kernel/index.ts` & `.opencode/opencode.jsonc`:**
-   - Add `loadConfiguredForkOwner(resolvedRoot)` and case-folded self-repo worktree checks inside `assertSafeGitPushArgs`; require `--clone=false`/`--remote=false` on `gh repo fork`; harden bundled `-wF.env` on `gh pr comment`, `gh alias set`, and the `python3 -m` flag-scan edge case; update `FRONTIER_DISTILLED_SYSTEM` wording (line 119) to `"Three-Membrane"` + `mh_retrieve`.
-   - Harden plugin-unloaded `opencode.jsonc` / `policy-source.json` against attached `git -C`/`-c`, `--no-pager`/`--git-dir=`, `gh pr create --draft=0`/`-revil`, `bash -c "gh ..."`, and `*$*` trailing denies.
-3. **[Docs · Governed] `RESEARCH_BASIS.md` & `harness/README.md`:** Sync the verified `2025–2026` range, published venues/DOIs, AgentCap/Hodoscope/Harness-RSI notes, and `harness/README.md:29,61` review provenance wording from Section 2.2 above.
-4. **[CLI · Non-Governed Maintenance]:** `create-snapshot.py:129` `latest_snapshot` default, `verify-workspace.sh` `--require-eval-vault` separation, `mh_state.py` human-readable verify counts, and `pyproject.toml` `[harbor]` extra Python constraint.
+### Governed-Payload `HARNESS_v0.8.3` Security & Maintenance Release (Implemented & Verified)
+All four `HARNESS_v0.8.3` release tracks are now implemented under human
+authorization in immutable snapshot `harness/baseline/HARNESS_v0.8.3/`
+(preserving `HARNESS_v0.8.2` untouched; see
+[`harness/releases/v0.8.3/RELEASE_EVIDENCE.md`](../harness/releases/v0.8.3/RELEASE_EVIDENCE.md)):
+1. **[DONE · P1 Security] `.opencode/plugins/harness-kernel/index.ts` & `.opencode/opencode.jsonc` (`harness/policy/policy-source.json`):**
+   - Added `preprocessBashLineContinuations()` (tracking both single and double quotes, normalizing `\<LF>`/`\<CRLF>` outside single quotes, and failing closed on mid-token line-continuation obfuscation) and piped/bare/stdin/heredoc/`-s`/`source`/`exec <`/`xargs`/ANSI-C `<<<` subshell guards in `harness-kernel`, plus scanner-compatible bare/piped/stdin shell hard denies in OpenCode V2 `policies` (with zero false positives on `ls /tmp/\nls /var`, `| sha256sum`, `| shuf`, `bash scripts/verify-workspace.sh`, or `python3 \<LF>  -m unittest`).
+2. **[DONE · P2 Security] `.opencode/plugins/harness-kernel/index.ts` & `.opencode/opencode.jsonc`:**
+   - Added `loadConfiguredForkOwner(resolvedRoot)`, case-folded self-repo worktree checks, and `.git` gitfile-to-repository-slug binding inside `assertSafeGitPushArgs`/`assertSafeGitDirChain`; required `--clone=false`/`--remote=false` on `gh repo fork`; blocked `gh repo` mutating subcommands (`sync`/`unarchive`/`autolink`/`set-default`/`clone`), `gh alias`, flag-value desyncs (`-b --attach --attach`, `-b -F -F`), stdin `-F -`, bundled `-wF.env`/`-iF.env`, and `python3 -X`/`-W` & `$VAR`/brace `-m` bypasses; updated `FRONTIER_DISTILLED_SYSTEM` wording to `"Three-Membrane"` + `mh_retrieve`.
+   - Hardened plugin-unloaded `opencode.jsonc`, `policy-source.json`, `publish_capabilities.py`, and `agents.plan` against `/usr/bin/git push`, attached `git -C`/`-c`, `+` force refspecs & `:` refspecs, `origin`/`upstream`, `-P`/`--no-pager`/`--git-dir=`/`--work-tree=`, `gh pr create --draft=*`/`-d*`/`--attach*` & attached short flags, `gh pr edit` attached short flags + `--attach`, wrapped `?*gh ...`, and `*$*` trailing denies (`894` perms / `244` V2 policies).
+3. **[DONE · Governed Docs] `RESEARCH_BASIS.md`, `harness/README.md`, `AGENTS.md`, `AGENT_ROUTING.md`, `ARCHITECTURE.md`, `WORKFLOW.md`:** Synced the verified `2025–2026` range, published venues/DOIs, AgentCap/Hodoscope/Harness-RSI notes, and `harness/README.md` review provenance wording.
+4. **[DONE · Non-Governed Maintenance]:** `create-snapshot.py`, `check-baseline.py`, & `update-script-integrity.py` `latest_snapshot` defaults, `verify-workspace.sh` `--require-eval-vault` separation, `mh_state.py` `diagnoses=`/`knowledge=` human-readable verify counts, `lab.py` unused `MEM_ID_RE` removal, `mh_diagnose.py` AST dead-code dual closure, and `pyproject.toml` `0.8.3` + `harbor` `python_version >= '3.12'` marker.

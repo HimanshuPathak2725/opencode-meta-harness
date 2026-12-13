@@ -101,7 +101,7 @@ fi
 TASK_ID="${REPO_KEY}-${DIR_KEY}"
 CREATED_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 if [[ -z "${HARNESS_VERSION:-}" ]]; then
-  HARNESS_VERSION="$(python3 -B - "$ROOT" <<'PY' 2>/dev/null || echo "0.8.2"
+  HARNESS_VERSION="$(python3 -B - "$ROOT" <<'PY' 2>/dev/null || echo "0.8.3"
 import sys
 from pathlib import Path
 root = Path(sys.argv[1])
@@ -111,7 +111,7 @@ latest = baseline_common.latest_snapshot(root)
 if latest and latest.get("version"):
     print(latest["version"])
 else:
-    print("0.8.2")
+    print("0.8.3")
 PY
 )"
 fi

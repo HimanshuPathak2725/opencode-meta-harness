@@ -19,13 +19,13 @@ export function getPagesPart1(inlineSvgs) {
       file: "index.html",
       navLabel: "Home",
       title: "OpenCode Meta-Harness — Isolated to Execute. Built to Earn Its Memory.",
-      description: "A Three-Membrane Linux-isolated autonomous engineering harness and open cross-session learning research platform for OpenCode V2 (HARNESS_v0.8.2, Apache-2.0).",
+      description: "A Three-Membrane Linux-isolated autonomous engineering harness and open cross-session learning research platform for OpenCode V2 (HARNESS_v0.8.3, Apache-2.0).",
       searchEntries: [
         { title: "Interactive Host-Wall Monolith Slider", snippet: "Slide the Signal Vermilion middle bar between Membranes 1-2 Interior Workshop and Membrane 3 Brick Archive.", anchor: "#plate-00", keywords: "host wall slider monolith workshop brick membrane" },
         { title: "Three Shipped Membranes & Open Frontier", snippet: "Membranes 1-3 (implemented & verified) clearly separated from Milestone 3+ (proposed future research).", anchor: "#architecture-story", keywords: "bwrap ctx_lens host wall ed25519 milestone 3 blueprint membranes" },
         { title: "Three Threats, Zero Prompt Trust", snippet: "Visual fail-closed proof for poisoned AGENTS.md, leaked API keys + timeouts, and single-session flukes.", anchor: "#fail-closed", keywords: "prompt injection dlp provisional --m2-safe b3 firewall" },
-        { title: "Verified $0 Offline CLI Terminal Cinema", snippet: "Switch between all three real offline demonstrations executed against HARNESS_v0.8.2 at $0 API cost.", anchor: "#demos-cinema", keywords: "demo 1 demo 2 demo 3 reproduce-demos.sh offline" },
-        { title: "Empirical Proof & Caveats", snippet: "357 automated tests (353 at v0.8.2 tag), 9 author-run adversarial review rounds, -17.1% historical Membranes 1-2 pilot, $0 offline CLI demos.", anchor: "#proof", keywords: "353 357 tests benchmarks evidence honesty reviews" }
+        { title: "Verified $0 Offline CLI Terminal Cinema", snippet: "Switch between all three real offline demonstrations executed against HARNESS_v0.8.3 at $0 API cost.", anchor: "#demos-cinema", keywords: "demo 1 demo 2 demo 3 reproduce-demos.sh offline" },
+        { title: "Empirical Proof & Caveats", snippet: "360 automated tests (v0.8.3), author-run adversarial review rounds, -17.1% historical Membranes 1-2 pilot, $0 offline CLI demos.", anchor: "#proof", keywords: "353 357 360 tests benchmarks evidence honesty reviews" }
       ],
       body: `
 <!-- ACT I: QUIET MONUMENTAL HERO -->
@@ -33,7 +33,7 @@ export function getPagesPart1(inlineSvgs) {
   <div class="container">
     <div class="atelier-grid">
       <div class="atelier-copy">
-        <span class="folio-label">HARNESS_v0.8.2 · OpenCode V2 · Apache-2.0</span>
+        <span class="folio-label">HARNESS_v0.8.3 · OpenCode V2 · Apache-2.0</span>
         <h1 class="atelier-headline">
           Isolated to execute.<br>
           <em>Built to earn its memory.</em>
@@ -104,7 +104,7 @@ export function getPagesPart1(inlineSvgs) {
             <div class="cutaway-stack">
               <button type="button" class="cutaway-zone z-m1" data-cutaway-zone="m1" aria-pressed="true">
                 <span class="cutaway-title">Membrane 1 · Perimeter</span>
-                <span class="cutaway-desc"><code>bwrap:strict</code> cage + 855 perms &amp; 175 V2 hard policies.</span>
+                <span class="cutaway-desc"><code>bwrap:strict</code> cage + 894 perms &amp; 244 V2 hard policies.</span>
               </button>
               <button type="button" class="cutaway-zone z-m2" data-cutaway-zone="m2" aria-pressed="false">
                 <span class="cutaway-title">Membrane 2 · Workshop</span>
@@ -128,7 +128,7 @@ export function getPagesPart1(inlineSvgs) {
               <strong class="cutaway-readout-title" data-zone-title>Membrane 1 · Kernel &amp; Policy Perimeter</strong>
               <span class="tag tag-m1" data-zone-tag>SHIPPED · OS + POLICY</span>
             </div>
-            <p data-zone-desc>Linux bubblewrap (--unshare-net, --clearenv, RO /, 2.5 GiB RLIMIT_AS, 0-byte B3/secret quarantine) paired with 855 ordered permission rules and 175 OpenCode V2 non-interactive hard policies.</p>
+            <p data-zone-desc>Linux bubblewrap (--unshare-net, --clearenv, RO /, 2.5 GiB RLIMIT_AS, 0-byte B3/secret quarantine) paired with 894 ordered permission rules and 244 OpenCode V2 non-interactive hard policies.</p>
             <code data-zone-files>scripts/sandbox-run.py · .opencode/opencode.jsonc · harness/policy/policy-source.json</code>
           </div>
         </div>
@@ -166,8 +166,8 @@ export function getPagesPart1(inlineSvgs) {
           <p>
             Sandboxed tools (<code>lab_exec</code>, <code>lab.py</code>, <code>sandbox-run.py</code>) execute inside
             Linux <code>bwrap:strict</code> with zero network, read-only host <code>/</code>, and 0-byte quarantine
-            over secrets and nested <code>AGENTS.md</code>. Host OpenCode sessions enforce <code>855</code> permission
-            rules and <code>175</code> non-interactive V2 hard policies.
+            over secrets and nested <code>AGENTS.md</code>. Host OpenCode sessions enforce <code>894</code> permission
+            rules and <code>244</code> non-interactive V2 hard policies.
           </p>
           <p class="beat-meta">Status: Implemented &amp; verified · scripts/sandbox-run.py · .opencode/opencode.jsonc</p>
         </article>
@@ -198,7 +198,7 @@ export function getPagesPart1(inlineSvgs) {
           <p class="beat-meta">Status: Implemented &amp; offline-verified · mh_ingest.py · mh_diagnose.py · mh_retrieve --m2-safe</p>
         </article>
 
-        <div class="story-frontier-sep">Above: Three Shipped Membranes (v0.8.2) &mdash; Below: Proposed Future Research (Unimplemented)</div>
+        <div class="story-frontier-sep">Above: Three Shipped Membranes (v0.8.3) &mdash; Below: Proposed Future Research (Unimplemented)</div>
 
         <article class="story-beat story-beat-future" data-story-beat="3">
           <span class="beat-num future">&rarr;</span>
@@ -296,7 +296,7 @@ export function getPagesPart1(inlineSvgs) {
             </div>
             <div class="st-tel-row" data-tel-beat="3">
               <span class="mono" style="color:var(--future-ink);">MILESTONE 3+</span>
-              <span class="mono">Solid = verified v0.8.2 · Dashed = counterfactuals &amp; distillation</span>
+              <span class="mono">Solid = verified v0.8.3 · Dashed = counterfactuals &amp; distillation</span>
             </div>
           </div>
         </div>
@@ -397,11 +397,11 @@ export function getPagesPart1(inlineSvgs) {
   <div class="container">
     <div class="proof-band">
       <div class="proof-cell">
-        <div class="proof-num">357</div>
-        <div class="proof-label">Automated tests (353 at v0.8.2 tag)</div>
+        <div class="proof-num">360</div>
+        <div class="proof-label">Automated tests (v0.8.3; 353 at v0.8.2)</div>
       </div>
       <div class="proof-cell">
-        <div class="proof-num">9</div>
+        <div class="proof-num">9+</div>
         <div class="proof-label">Author-run adversarial review rounds*</div>
       </div>
       <div class="proof-cell">
@@ -414,12 +414,13 @@ export function getPagesPart1(inlineSvgs) {
       </div>
     </div>
     <p class="proof-caveat">
-      *Nine author-run adversarial review rounds using parallel reviewer agents, regression testing, and live OpenCode
-      <code>v2.4.5</code> exploit verification (<code>0 P0 / 0 P1</code> at <code>v0.8.1</code> freeze; no unaffiliated
-      external security audit conducted). &dagger;Historical <code>v0.5.0</code> vs. <code>v0.6.0</code> Membranes 1–2
+      *Author-run adversarial review rounds (9 rounds through <code>v0.8.2</code> plus Mode B and <code>v0.8.3</code>
+      hardening passes) using parallel reviewer agents, regression testing, and live OpenCode
+      <code>v2.4.5</code> exploit verification (no unaffiliated external third-party security audit conducted yet).
+      &dagger;Historical <code>v0.5.0</code> vs. <code>v0.6.0</code> Membranes 1–2
       pilot (<code>8/8</code> paired cost &amp; token wins, exact two-sided sign test <code>p = 0.0078</code>,
       <code>k = 1</code>, <code>--sandbox verifier-only</code>, <code>ctx_lens_calls = 0</code>; <strong>not</strong>
-      proof of <code>v0.8.2</code> or Milestone 3+ learning). &ddagger;Offline M1/M2 demos
+      proof of <code>v0.8.3</code> or Milestone 3+ learning). &ddagger;Offline M1/M2 demos
       (<code>reproduce-demos.sh</code>) and <code>validate-suite</code> cost <code>$0</code>; running the historical
       paid LLM evaluations cost <code>$4.2082</code> (<code>~$4.21</code>) for <code>two_membrane_v1</code> and
       <code>$5.0710</code> for the Terminal-Bench 3.0 pilot (<code>3/5</code> scheduled tasks passed) &mdash;
@@ -448,7 +449,7 @@ export function getPagesPart1(inlineSvgs) {
     {
       file: "architecture.html",
       navLabel: "Architecture",
-      title: "Architecture — OpenCode Meta-Harness (HARNESS_v0.8.2)",
+      title: "Architecture — OpenCode Meta-Harness (HARNESS_v0.8.3)",
       description: "Complete Three-Membrane architecture, 4-scenario interactive packet tracer, 7 planes, 5-surface Host Wall, ctx_lens scrubber, and wrapper comparison.",
       searchEntries: [
         { title: "Interactive 4-Scenario Packet Tracer", snippet: "Step through B3 quarantine, DLP capture, 2-root validation, and negation-aware retrieval.", anchor: "#packet-tracer", keywords: "tracer b3 dlp mh_ingest mh_diagnose mh_retrieve" },
@@ -472,9 +473,9 @@ export function getPagesPart1(inlineSvgs) {
         </p>
       </div>
       <div class="banner-meta">
-        SNAPSHOT: HARNESS_v0.8.2<br>
+        SNAPSHOT: HARNESS_v0.8.3<br>
         GOVERNED PAYLOAD: 46 FILES<br>
-        RULES: 855 PERMS · 175 POLICIES<br>
+        RULES: 894 PERMS · 244 POLICIES<br>
         STORAGE WALL: 5 SURFACES
       </div>
     </div>
@@ -500,7 +501,7 @@ export function getPagesPart1(inlineSvgs) {
         <h2>Trace Four Real Paths Across <em>Three Membranes</em></h2>
       </div>
       <p>
-        Select any real scenario from <code>HARNESS_v0.8.2</code> and step hop-by-hop across individual components and
+        Select any real scenario from <code>HARNESS_v0.8.3</code> and step hop-by-hop across individual components and
         cross-boundary channels. Solid denotes verified code; dashed marks future Milestone 3+ research.
       </p>
     </div>
@@ -781,14 +782,14 @@ export function getPagesPart1(inlineSvgs) {
           <tr>
             <th>Dimension</th>
             <th>Typical Agent Wrapper / Prompt Pack</th>
-            <th>OpenCode Meta-Harness (<code>v0.8.2</code>)</th>
+            <th>OpenCode Meta-Harness (<code>v0.8.3</code>)</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td><strong>Isolation &amp; Safety</strong></td>
             <td>Prose rules ("never read <code>.env</code>") over ambient host shell authority.</td>
-            <td>Linux <code>bwrap:strict</code> namespaces, 0-byte B3/secret quarantine, sanitized <code>.git/config</code>, <code>855</code> permission rules + <code>175</code> OpenCode V2 hard <code>policies</code>.</td>
+            <td>Linux <code>bwrap:strict</code> namespaces, 0-byte B3/secret quarantine, sanitized <code>.git/config</code>, <code>894</code> permission rules + <code>244</code> OpenCode V2 hard <code>policies</code>.</td>
           </tr>
           <tr>
             <td><strong>Working Memory</strong></td>
@@ -829,13 +830,13 @@ export function getPagesPart1(inlineSvgs) {
         <tbody>
           <tr>
             <td><span class="tag tag-m1">Implemented Architecture</span></td>
-            <td>Three-Membrane layout: Linux <code>bwrap:strict</code> sandbox, <code>855</code> permission rules + <code>175</code> V2 hard policies, <code>harness-kernel</code> plugin, 5-surface Host Wall, external Ed25519 store (<code>~/.local/state/meta-harness/</code>).</td>
-            <td>Active payload pinned in <code>HARNESS_v0.8.2</code> (46 files, 0 drift); 42 scripts SHA-256 verified in <code>harness/integrity/scripts.json</code>.</td>
+            <td>Three-Membrane layout: Linux <code>bwrap:strict</code> sandbox, <code>894</code> permission rules + <code>244</code> V2 hard policies, <code>harness-kernel</code> plugin, 5-surface Host Wall, external Ed25519 store (<code>~/.local/state/meta-harness/</code>).</td>
+            <td>Active payload pinned in <code>HARNESS_v0.8.3</code> (46 files, 0 drift; <code>HARNESS_v0.8.2</code> preserved); 42 scripts SHA-256 verified in <code>harness/integrity/scripts.json</code>.</td>
           </tr>
           <tr>
             <td><span class="tag tag-verified">Verified Capabilities</span></td>
-            <td><code>lab_exec</code>/<code>lab.py</code> isolation &amp; sanitized <code>lab.py git</code>, Mode B fail-closed preflight &amp; <code>ask</code> gating, Milestone 1 DLP spool &amp; <code>mh_ingest.py</code>, Milestone 2 offline <code>mh_diagnose.py</code> &amp; read-only <code>mh_retrieve --m2-safe</code> tool contract, <code>&gt;24 KiB</code> spillover guard (unit-tested standby defense; <code>spillover_events = 0</code> in paired runs).</td>
-            <td><code>357</code> automated tests passing on <code>main</code> (<code>353</code> at <code>v0.8.2</code> tag; <code>350</code> at <code>v0.8.1</code> M2 freeze), 9 author-run adversarial review rounds with live OpenCode <code>v2.4.5</code> testing, and 3 reproducible <code>$0</code> offline CLI demos.</td>
+            <td><code>lab_exec</code>/<code>lab.py</code> isolation &amp; sanitized <code>lab.py git</code>, P1 <code>\\&lt;LF&gt;</code> &amp; piped-shell guards, Mode B fail-closed preflight &amp; <code>ask</code> gating, Milestone 1 DLP spool &amp; <code>mh_ingest.py</code>, Milestone 2 offline <code>mh_diagnose.py</code> &amp; read-only <code>mh_retrieve --m2-safe</code> tool contract, <code>&gt;24 KiB</code> spillover guard (unit-tested standby defense; <code>spillover_events = 0</code> in paired runs).</td>
+            <td><code>360</code> automated tests passing in <code>v0.8.3</code> (<code>357</code> in PR #2; <code>353</code> at <code>v0.8.2</code> tag; <code>350</code> at <code>v0.8.1</code> M2 freeze), author-run adversarial review rounds with live OpenCode <code>v2.4.5</code> testing, and 3 reproducible <code>$0</code> offline CLI demos.</td>
           </tr>
           <tr>
             <td><span class="tag tag-m3">Demonstrated (Not Benchmark-Attributed)</span></td>
@@ -862,7 +863,7 @@ export function getPagesPart1(inlineSvgs) {
         <strong>2. Frozen benchmark names (<code>two_membrane_v1</code>, <code>opencode-two-membrane-harness</code>):</strong>
         All historical <code>v0.7.x</code> trials evaluated Membranes 1 &amp; 2 only (<code>v0.5.0</code> vs.
         <code>v0.6.0</code>). Preserving those identifiers keeps empirical provenance exact and prevents historical
-        Membrane 1–2 pilot numbers from ever being conflated with <code>v0.8.2</code> or unproven Milestone 3+ live
+        Membrane 1–2 pilot numbers from ever being conflated with <code>v0.8.3</code> or unproven Milestone 3+ live
         learning.
       </p>
     </div>
@@ -877,7 +878,7 @@ export function getPagesPart1(inlineSvgs) {
     {
       file: "how-it-works.html",
       navLabel: "How It Works",
-      title: "How It Works & 3 Real CLI Demos — OpenCode Meta-Harness (v0.8.2)",
+      title: "How It Works & 3 Real CLI Demos — OpenCode Meta-Harness (v0.8.3)",
       description: "Experience lifecycle from isolated execution to validated retrieval, interactive verbatim Demo 3 sandbox, and 3 reproducible offline $0 CLI demonstrations.",
       searchEntries: [
         { title: "Stage 1: Milestone 1 Experience Capture", snippet: "DLP-scrubbed spool and environmental failure isolation.", anchor: "#lifecycle", keywords: "milestone 1 capture spool mh_ingest environment" },
@@ -1059,7 +1060,7 @@ export function getPagesPart1(inlineSvgs) {
       <p>
         Every recording and poster below is derived directly from the verbatim transcripts of
         <code>bash docs/demos/reproduce-demos.sh</code> run in a clean-room clone and fresh <code>$HOME</code> against
-        <code>HARNESS_v0.8.2</code>. Static PNG posters load first so reduced-motion visitors never download or play
+        <code>HARNESS_v0.8.3</code>. Static PNG posters load first so reduced-motion visitors never download or play
         animations automatically.
       </p>
     </div>
@@ -1190,7 +1191,7 @@ export function getPagesPart1(inlineSvgs) {
         <h1>Clean-Room Setup on <em>Linux &amp; WSL2</em></h1>
         <p class="lead">
           Clone upstream directly or unpack a SHA-256-verified standalone tarball, initialize local Ed25519 keys in one
-          command, confirm all automated tests pass (<code>357</code> on <code>main</code>; <code>353</code> in the
+          command, confirm all automated tests pass (<code>360</code> in <code>v0.8.3</code>; <code>353</code> in the
           <code>v0.8.2</code> release tarball), and pick your entry point below.
         </p>
       </div>
@@ -1292,7 +1293,7 @@ export function getPagesPart1(inlineSvgs) {
         </thead>
         <tbody>
           <tr><td><code>bubblewrap</code> (<code>bwrap</code>)</td><td>Linux userns enabled</td><td>Membrane 1 kernel namespace sandbox (<code>lab_exec</code>, <code>lab.py</code>, <code>sandbox-run.py</code>)</td></tr>
-          <tr><td>Python + <code>cryptography</code></td><td><code>&gt;= 3.11</code> · <code>cryptography &gt;= 42.0.0</code></td><td>All 42 workspace scripts, Ed25519 signing/verification, automated test suite (<code>357</code> tests on <code>main</code>; <code>353</code> at <code>v0.8.2</code> tag) <em>(Harbor extra requires Python &gt;= 3.12)</em></td></tr>
+          <tr><td>Python + <code>cryptography</code></td><td><code>&gt;= 3.11</code> · <code>cryptography &gt;= 42.0.0</code></td><td>All 42 workspace scripts, Ed25519 signing/verification, automated test suite (<code>360</code> tests in <code>v0.8.3</code>; <code>353</code> at <code>v0.8.2</code> tag) <em>(Harbor extra requires Python &gt;= 3.12)</em></td></tr>
           <tr><td>Node.js</td><td><code>&gt;= 22.18.0</code> (or <code>24+</code>)</td><td>Native TypeScript execution of <code>.opencode/plugins/harness-kernel/index.ts</code> in tests</td></tr>
           <tr><td>Git</td><td><code>&gt;= 2.35.2</code></td><td>Read-only <code>lab.py git</code>, worktrees, pre-push guards</td></tr>
           <tr><td>OpenCode V2 CLI</td><td><code>&gt;= 2.4.5</code> <em>(optional for CI/offline CLI)</em></td><td>Live interactive sessions (<code>opencode</code>)</td></tr>

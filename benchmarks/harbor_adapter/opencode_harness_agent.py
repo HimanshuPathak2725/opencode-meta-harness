@@ -18,7 +18,7 @@ Example:
     PYTHONPATH=. harbor run \\
       -d terminal-bench/terminal-bench@3.0.0 \\
       --agent-import-path benchmarks.harbor_adapter.opencode_harness_agent:OpenCodeHarnessAgent \\
-      --agent-kwarg snapshot_dir=harness/baseline/HARNESS_v0.8.2 \\
+      --agent-kwarg snapshot_dir=harness/baseline/HARNESS_v0.8.3 \\
       -m <provider>/<model> \\
       --n-concurrent 2
 """
@@ -135,7 +135,7 @@ class OpenCodeHarnessAgent(BaseInstalledAgent):
         logs_dir: Path,
         model_name: str | None = None,
         *,
-        snapshot_dir: str = "harness/baseline/HARNESS_v0.8.2",
+        snapshot_dir: str = "harness/baseline/HARNESS_v0.8.3",
         workspace_root: str | None = None,
         agent_name: str = "build",
         opencode_version: str = "latest",

@@ -1,11 +1,11 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="site/assets/brand/logo-lockup-dark.svg">
-    <img src="site/assets/brand/logo-lockup-light.svg" alt="OpenCode Meta-Harness v0.8.2" width="380">
+    <img src="site/assets/brand/logo-lockup-light.svg" alt="OpenCode Meta-Harness v0.8.3" width="380">
   </picture>
 </p>
 
-# OpenCode Meta-Harness (`v0.8.2`)
+# OpenCode Meta-Harness (`v0.8.3`)
 
 **Kernel-Isolated Autonomous Engineering. Verified Foundations for Cross-Session Learning.**
 
@@ -17,18 +17,19 @@ can accumulate trustworthy experience across independent sessions and turn
 validated knowledge into reusable capabilities without prompt bloat or memory
 poisoning.
 
-> **Epistemic honesty (`HARNESS_v0.8.2` + post-`v0.8.2` Mode B & evidence pass):**
+> **Epistemic honesty (`HARNESS_v0.8.3`):**
 > Practical autonomous engineering (**Membranes 1 & 2**) plus **Milestone 1
 > (`HARNESS_v0.8.0`)** experience capture and **Milestone 2 (`HARNESS_v0.8.1`)**
 > offline anti-contaminated diagnosis and read-only retrieval (**Membrane 3**)
-> are implemented and verified (`357` automated tests on `main` / `353` at
-> `v0.8.2` tag / `350` at `v0.8.1` M2 freeze, plus **nine author-run adversarial
-> review rounds** incorporating parallel reviewer agents, regression testing,
-> and live OpenCode `v2.4.5` exploit verification — no unaffiliated external
-> third-party security audit has been conducted yet). **Statistically
-> demonstrated, generalizable improvement in future agent performance from
-> applying accumulated knowledge live remains an open Milestone 3+ research
-> objective — never claimed complete today.**
+> are implemented and verified (`360` automated tests on `v0.8.3` / `357` in
+> PR #2 / `353` at `v0.8.2` tag / `350` at `v0.8.1` M2 freeze, plus author-run
+> adversarial review rounds — 9 rounds through `v0.8.2` plus post-`v0.8.2` Mode B
+> and `v0.8.3` hardening passes — incorporating parallel reviewer agents,
+> regression testing, and live OpenCode `v2.4.5` exploit verification; **no
+> unaffiliated external third-party security audit has been conducted yet**).
+> **Statistically demonstrated, generalizable improvement in future agent
+> performance from applying accumulated knowledge live remains an open Milestone
+> 3+ research objective — never claimed complete today.**
 >
 > *Naming note:* Cryptographic identifiers such as `m3-witness.pub` and
 > `meta-harness/m3-state/v1` denote **Membrane 3** (the implemented Trusted
@@ -100,7 +101,7 @@ mechanisms**.
 
 Every recording and transcript below was produced by executing
 [`docs/demos/reproduce-demos.sh`](docs/demos/reproduce-demos.sh) in an isolated
-clean-room clone and fresh `$HOME` against `HARNESS_v0.8.2` (zero LLM API cost;
+clean-room clone and fresh `$HOME` against `HARNESS_v0.8.3` (zero LLM API cost;
 zero fabricated output):
 
 ```bash
@@ -149,16 +150,16 @@ python3 -B scripts/bootstrap-workspace.py
 # Optional — only if opening draft PRs on external GitHub repositories:
 # python3 -B scripts/bootstrap-workspace.py --github-user <your-github-handle>
 
-# 5. Verify workspace, bwrap isolation, cryptographic integrity, and all automated tests (357 on main; 353 in v0.8.2 tarball)
-bash scripts/verify-workspace.sh
+# 5. Verify workspace, bwrap isolation, cryptographic integrity, and all automated tests (360 in v0.8.3)
+bash scripts/verify-workspace.sh --strict
 # Headless CI / without OpenCode V2 installed yet:
-# HARNESS_SKIP_LIVE_OPENCODE=1 bash scripts/verify-workspace.sh
+# HARNESS_SKIP_LIVE_OPENCODE=1 bash scripts/verify-workspace.sh --strict
 ```
 
 *(Prefer a strict non-Git runtime deployment? Download
-`opencode-meta-harness-v0.8.2.tar.gz` + `SHA256SUMS` from GitHub Releases,
+`opencode-meta-harness-v0.8.3.tar.gz` + `SHA256SUMS` from GitHub Releases,
 verify `sha256sum -c SHA256SUMS`, unpack, bootstrap, and run
-`bash scripts/verify-workspace.sh --standalone-no-git`.)*
+`bash scripts/verify-workspace.sh --strict --standalone-no-git`.)*
 
 ---
 
@@ -196,25 +197,25 @@ python3 -B scripts/mh_state.py verify          # Verify SHA-256 chain, manifest 
 ## Security & Honest Threat Model (`local_same_uid_ed25519`)
 
 - **OS-enforced:** `lab_exec`, `lab.py run/exec/git`, and `sandbox-run.py` execute in Linux `bwrap:strict` (`--unshare-net`, `--clearenv`, RO `/`, empty tmpfs `/home`, `2.5 GiB RLIMIT_AS`, 0-byte B3/secret quarantine, sanitized `.git/config` overlay, `GIT_CEILING_DIRECTORIES`).
-- **Policy & plugin-enforced:** `855` ordered permission rules, `175` OpenCode V2 non-interactive hard `policies`, and `.opencode/plugins/harness-kernel/index.ts` block secret reads, host-state access, root-directory `git push`, and unconfigured or self-repo publishing (`ask` default in `opencode.jsonc`, fail-closed dynamic check in `harness-kernel`).
+- **Policy & plugin-enforced:** `894` ordered permission rules, `244` OpenCode V2 non-interactive hard `policies`, and `.opencode/plugins/harness-kernel/index.ts` block secret reads, host-state access, POSIX `\<LF>` line-continuation & piped/stdin-subshell obfuscation, root-directory `git push`, and unconfigured or self-repo publishing (`ask` default in `opencode.jsonc`, fail-closed dynamic check in `harness-kernel`).
 - **Explicit non-claims:** Local Ed25519 private keys sit outside the workspace in `0700/0600` dirs but share the host Linux UID; they do **not** defend against a human-approved arbitrary host shell command outside `bwrap` or full-directory rollback without remote C2SP cosigning.
-- **Vulnerability disclosure:** Report exploitable bypasses privately via GitHub Security Advisories — never public issues/PRs. See [SECURITY.md](SECURITY.md) and [M2_RELEASE_EVIDENCE.md](harness/releases/v0.8.1/M2_RELEASE_EVIDENCE.md).
+- **Vulnerability disclosure:** Report exploitable bypasses privately via GitHub Security Advisories — never public issues/PRs. See [SECURITY.md](SECURITY.md), [v0.8.3 RELEASE_EVIDENCE.md](harness/releases/v0.8.3/RELEASE_EVIDENCE.md), and [M2_RELEASE_EVIDENCE.md](harness/releases/v0.8.1/M2_RELEASE_EVIDENCE.md).
 
 ---
 
 ## Research Foundations & Historical Empirical Pilot Evidence (`v0.7.x`, Membranes 1 & 2 Only)
 
 Grounded in **21 verified research references** (29 canonical arXiv/DOI papers,
-`2025–2026`, verified on [`site/research.html`](site/research.html) and in
-[docs/PUBLIC_EVIDENCE_AND_CLAIM_LEDGER.md](docs/PUBLIC_EVIDENCE_AND_CLAIM_LEDGER.md),
-extending frozen `HARNESS_v0.8.2` [RESEARCH_BASIS.md](RESEARCH_BASIS.md)) and
+`2025–2026`, synced in [RESEARCH_BASIS.md](RESEARCH_BASIS.md),
+[`site/research.html`](site/research.html), and
+[docs/PUBLIC_EVIDENCE_AND_CLAIM_LEDGER.md](docs/PUBLIC_EVIDENCE_AND_CLAIM_LEDGER.md)) and
 paired with the zero-Docker `two_membrane_v1` benchmark (`20` tasks, `139`
 SHA-256-pinned files) and Harbor v0.28+ Docker adapter:
 
 > **Mandatory methodological, cost & mechanism disclosures ([EVALUATION_REPORT.md](harness/releases/v0.7.0/EVALUATION_REPORT.md)):**
 > - **Historical Membranes 1–2 pilot only:** All `v0.7.x` paired trials compared
 >   frozen `HARNESS_v0.5.0` vs. `HARNESS_v0.6.0` (Membranes 1 & 2 engineering
->   evaluation — **not** proof of M2, `v0.8.2`, or generalizable self-improvement).
+>   evaluation — **not** proof of M2, `v0.8.3`, or generalizable self-improvement).
 > - **Controls & limits:** `k = 1` trial per arm and `--sandbox verifier-only`
 >   (hidden verifiers ran in `bwrap:strict`; outer agent used host credentials
 >   with `0` provenance violations). Run 1's `+10.0 pp` pass delta has exact
@@ -244,20 +245,20 @@ SHA-256-pinned files) and Harbor v0.28+ Docker adapter:
 
 ## Version-Specific Verification Ledger & Capability Distinction
 
-| Metric | M2 / `HARNESS_v0.8.1` *(Private R&D Archive)* | Public Release / `HARNESS_v0.8.2` *(Tag `v0.8.2`)* | Current `main` *(Post-`v0.8.2` Mode B & Evidence Pass)* |
-|---|---:|---:|---:|
-| **Automated tests (16 modules)** | `350` *(18 in `test_meta_harness_m2_v08.py`; see M2 errata)* | `353` *(20 in `test_meta_harness_m2_v08.py`)* | `357` *(+4 Mode B live preflight, identity & spoof-resistance tests)* |
-| **Permission rules (`opencode.jsonc`)** | `859` *(+ 164 V2 policies)* | `855` *(+ 175 V2 policies)* | `855` *(+ 175 V2 policies; 0 drift vs `HARNESS_v0.8.2`)* |
-| **Immutable baselines** | `16` (`HARNESS_v0.1.0`–`v0.8.1`) | `17` cumulative (`1` portable `HARNESS_v0.8.2` in public repo) | `17` cumulative (`1` portable `HARNESS_v0.8.2` in public repo) |
-| **Integrity-verified scripts** | `41` | `42` | `42` *(re-hashed after Mode B preflight fix)* |
+| Metric | M2 / `HARNESS_v0.8.1` *(Archive)* | Public Release / `HARNESS_v0.8.2` *(Tag `v0.8.2`)* | PR #2 *(Mode B & Evidence Pass)* | Current / `HARNESS_v0.8.3` *(Security & Maintenance)* |
+|---|---:|---:|---:|---:|
+| **Automated tests (16 modules)** | `350` *(18 M2 methods)* | `353` *(20 M2 methods)* | `357` *(+4 Mode B preflight)* | `360` *(23 M2 methods; +P1/P2 & maintenance)* |
+| **Permission rules (`opencode.jsonc`)** | `859` *(+ 164 V2 policies)* | `855` *(+ 175 V2 policies)* | `855` *(+ 175 V2 policies; 0 drift)* | `894` *(+ 244 V2 policies; 0 drift vs `v0.8.3`)* |
+| **Immutable baselines** | `16` (`v0.1.0`–`v0.8.1`) | `17` cumulative (`1` public) | `17` cumulative (`1` public) | `18` cumulative (`2` public: `v0.8.2` + `v0.8.3`) |
+| **Integrity-verified scripts** | `41` | `42` | `42` | `42` *(re-hashed for `v0.8.3`)* |
 
 ### Three Shipped Membranes vs. One Open Research Frontier
 
-| Evidentiary Tier | Shipped / Verified / Demonstrated Today (`v0.8.2` + `main`) | Proposed Future Research (Milestone 3+ — Not a Shipped Membrane, Not Claimed) |
+| Evidentiary Tier | Shipped / Verified / Demonstrated Today (`HARNESS_v0.8.3`) | Proposed Future Research (Milestone 3+ — Not a Shipped Membrane, Not Claimed) |
 |---|---|---|
-| **Membrane 1 · Implemented & Verified** | `bwrap:strict`, sanitized `lab.py git`, Runtime B3 firewall, `855` perms / `175` V2 policies, fail-closed `local-contributor.json` & remediated Mode B preflight (`357` tests; 9 author-run adversarial review rounds) | Separate-UID signing daemon, remote C2SP cosigning, unaffiliated external security audit |
+| **Membrane 1 · Implemented & Verified** | `bwrap:strict`, sanitized `lab.py git`, Runtime B3 firewall, `894` perms / `244` V2 hard policies, `\<LF>` & piped/stdin subshell hardening, fail-closed `local-contributor.json` & Mode B preflight (`360` tests; author-run adversarial review rounds) | Separate-UID signing daemon, remote C2SP cosigning, unaffiliated external security audit |
 | **Membrane 2 · Implemented & Demonstrated** | `lab_exec` (exercised in historical `v0.7.x` pilot); `ctx_lens` non-destructive folding & `>24 KiB` spillover (unit-tested & live-demonstrated on `cad-model`, **not** benchmark-attributed) | Multi-trial (`k >= 3`) full-`bwrap` cross-model benchmarks isolating `ctx_lens` on long-horizon tasks |
-| **Membrane 3 · Implemented & Offline-Verified (M1+M2)** | DLP capture spool, idempotent `mh_ingest.py`, offline anti-contaminated `mh_diagnose.py` (`>= 2` independent roots), Ed25519 store, read-only `mh_retrieve --m2-safe` | Policy-bounded auto-injection, counterfactual attribution, capability distillation, proven live OOD task lift |
+| **Membrane 3 · Implemented & Offline-Verified (M1+M2)** | DLP capture spool, idempotent `mh_ingest.py`, offline anti-contaminated `mh_diagnose.py` (`>= 2` independent roots, AST dead-code duals closed), Ed25519 store, read-only `mh_retrieve --m2-safe` | Policy-bounded auto-injection, counterfactual attribution, capability distillation, proven live OOD task lift |
 
 ---
 
@@ -271,14 +272,13 @@ Use the project freely without starring or forking; Star optionally on GitHub; c
 
 ## Roadmap, Limitations & Documentation Index
 
-- **Shipped:** Milestone 1 (`v0.8.0`), Milestone 2 (`v0.8.1`), Portable Public Release (`v0.8.2`, built atop untouched `HARNESS_v0.8.1`), plus post-`v0.8.2` Mode B live preflight remediation & public evidence alignment on `main` (`357` tests, `0` drift vs. `HARNESS_v0.8.2`).
-- **Governed `HARNESS_v0.8.3` security & maintenance release candidates (require human-authorized successor snapshot):** **[P1]** strip/reject POSIX/Bash `\<LF>` line continuations and harden stdin-piped shell (`| bash`) in `.opencode/plugins/harness-kernel/index.ts` + targeted `shell:*\\\n*` / `shell:*\\\r\n*` denies in `.opencode/opencode.jsonc` V2 `policies` (do not run `opencode run --auto` against untrusted repos until fixed); **[P2]** add `loadConfiguredForkOwner` + self-repo check to `assertSafeGitPushArgs`, require `--clone=false`/`--remote=false` on `gh repo fork`, close bundled `-wF.env` / `gh alias set` / attached `git -C`/`-c` / `--draft=0` / `*$*` / `FRONTIER_DISTILLED_SYSTEM` / `python3 -m` items; sync governed `RESEARCH_BASIS.md` & `harness/README.md` errata; auto-discover `latest_snapshot` in `create-snapshot.py`; separate `--require-eval-vault` from `--strict` in `verify-workspace.sh`.
-- **Open Research (Milestone 3+):** Controlled live knowledge application, counterfactual attribution, capability distillation, multi-trial cross-session benchmarks, and separate-UID / remote C2SP trust anchors.
+- **Shipped:** Milestone 1 (`v0.8.0`), Milestone 2 (`v0.8.1`), Portable Public Release (`v0.8.2`), Mode B live preflight & evidence alignment (PR #2), and Governed Security & Maintenance Release **`HARNESS_v0.8.3`** (`360` tests, `894` perms, `244` V2 hard policies, `0` drift vs. `HARNESS_v0.8.3`, preserved immutable `HARNESS_v0.8.2` untouched).
+- **Open Research (Milestone 3+):** Controlled live knowledge application, counterfactual attribution, capability distillation, multi-trial (`k >= 3`) cross-session benchmarks, separate-UID / remote C2SP trust anchors, and unaffiliated external security auditing.
 
 ### Core Documentation & Preserved Evidence
 - [AGENTS.md](AGENTS.md) · [ARCHITECTURE.md](ARCHITECTURE.md) · [WORKFLOW.md](WORKFLOW.md) · [AGENT_ROUTING.md](AGENT_ROUTING.md) · [EVOLUTION_PROTOCOL.md](EVOLUTION_PROTOCOL.md) · [RESEARCH_BASIS.md](RESEARCH_BASIS.md)
 - [SECURITY.md](SECURITY.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [CHANGELOG.md](CHANGELOG.md) · [CITATION.cff](CITATION.cff)
-- [PUBLIC_EVIDENCE_AND_CLAIM_LEDGER.md](docs/PUBLIC_EVIDENCE_AND_CLAIM_LEDGER.md) · [PUBLIC_RELEASE_EVIDENCE.md](harness/releases/v0.8.2/PUBLIC_RELEASE_EVIDENCE.md) · [M2_RELEASE_EVIDENCE.md](harness/releases/v0.8.1/M2_RELEASE_EVIDENCE.md) · [EVALUATION_REPORT.md](harness/releases/v0.7.0/EVALUATION_REPORT.md)
+- [v0.8.3 RELEASE_EVIDENCE.md](harness/releases/v0.8.3/RELEASE_EVIDENCE.md) · [PUBLIC_EVIDENCE_AND_CLAIM_LEDGER.md](docs/PUBLIC_EVIDENCE_AND_CLAIM_LEDGER.md) · [PUBLIC_RELEASE_EVIDENCE.md](harness/releases/v0.8.2/PUBLIC_RELEASE_EVIDENCE.md) · [M2_RELEASE_EVIDENCE.md](harness/releases/v0.8.1/M2_RELEASE_EVIDENCE.md) · [EVALUATION_REPORT.md](harness/releases/v0.7.0/EVALUATION_REPORT.md)
 - [Brand Guide](docs/brand/BRAND_GUIDE.md) · [Verified Demos](docs/demos/README.md) · [Static Website Source](site/index.html)
 
 ## License & Acknowledgements
