@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software or benchmark suite in your research, please cite it using the metadata below."
 type: software
 title: "opencode-meta-harness: Three-Membrane Autonomous Engineering Harness and Self-Improving Meta-Harness Research Platform"
-version: "0.8.2"
+version: "0.8.3"
 date-released: "2026-12-13"
 license: Apache-2.0
 repository-code: "https://github.com/HimanshuPathak2725/opencode-meta-harness"

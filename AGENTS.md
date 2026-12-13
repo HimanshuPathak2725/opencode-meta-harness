@@ -1,4 +1,4 @@
-# Runtime & Perimeter Contract — Three-Membrane Self-Improving Meta-Harness (v0.8.2)
+# Runtime & Perimeter Contract — Three-Membrane Self-Improving Meta-Harness (v0.8.3)
 
 Loaded by OpenCode in every session at the workspace root. **Hard kernel,
 policy, and cryptographic boundaries live at the perimeter (Membrane 1); inside

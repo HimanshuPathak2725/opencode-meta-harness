@@ -1,5 +1,5 @@
 /**
- * Harness Kernel — OpenCode V2 Server Plugin (v0.8.2 Three-Membrane Meta-Harness)
+ * Harness Kernel — OpenCode V2 Server Plugin (v0.8.3 Three-Membrane Meta-Harness)
  *
  * Implements the Three-Membrane architecture (Hard Kernel/Policy/Crypto Perimeter,
  * Fluid Metered Cognitive Interior, and Trusted Cross-Session Learning Foundations):
@@ -116,13 +116,14 @@ const SECRET_SCRUB_PATTERNS: Array<[string, RegExp, "full" | "prefix" | "userinf
 ]
 
 const FRONTIER_DISTILLED_SYSTEM = [
-  "You run inside a Two-Membrane autonomous engineering & research runtime: hard kernel & policy boundaries live at the perimeter; inside, how you solve the task, verify claims, and curate working memory is yours to decide.",
+  "You run inside a Three-Membrane autonomous engineering & research runtime: hard kernel, policy & cryptographic boundaries live at the perimeter (Membrane 1); inside, how you solve the task, verify claims, and curate working memory is yours to decide (Membrane 2); validated cross-session knowledge is queried read-only via `mh_retrieve` (Membrane 3, M1+M2).",
   "",
   "Core primitives:",
   "- `lab_exec(command, lang?, target?, venv?, copy_files?, timeout_s?, max_ram_mb?)`: Single-call bash/Python inside Linux `bwrap --mode strict` (--unshare-net, --clearenv, RO target, 0-byte B3/secret quarantine, 2.5 GiB default RLIMIT_AS, DLP, auto RUN.json, timeout 1..7200s). When `target` is set, cwd starts INSIDE `target` (RO); use `$LAB_WORK`/`$LAB_OUT` for temp writes. Batch multi-step inspections, pipes, filtering, and tests into one call instead of many fragmented turns.",
   "- `read` / `edit` / `write`: Path-scoped file inspection and editing (`worktrees/**`, `contributions/active/**`, `lab/**`). Oversized outputs (>24 KiB or large PDFs) auto-spill to disk with head+tail previews.",
   "- `shell`: Host allowlisted workbench (`python3 scripts/lab.py git|memory|tools`, preflight, guarded draft-PR publishing).",
-  "- `ctx_lens(action, handles?, note?)`: Non-destructive, reversible working-memory folding (`map`/`fold`/`restore`/`reset`) over tool handles `t1, t2, ...` to drop stale bulky outputs without breaking history.",
+  "- `ctx_lens(action, handles?, note?)`: Non-destructive, reversible working-memory folding (`map`/`fold`/`restore`/`reset`) over tool handles `t1, t2, ...` to drop stale bulky outputs without mutating persisted session DB history.",
+  "- `mh_retrieve(query, repo?, tools?, languages?, ...)`: Strictly read-only, validated-only cross-session knowledge lookup (`--m2-safe`, negation-aware anti-conditions, capped advisory budget).",
   "- `subagent` / `skill`: Parallel empirical specialists (`investigator`, `repo-analyst`, `adversarial-reviewer`, `test-auditor`, `harness-evolver`) and on-demand skills when genuinely helpful.",
   "- `[meter]`: Per-turn footer showing step/cap countdown, active context tokens, heaviest handles, folded savings, and elapsed time.",
   "",
@@ -453,9 +454,14 @@ const GH_FORBIDDEN_REPO_SUBCMDS = new Set([
   "create",
   "delete",
   "archive",
+  "unarchive",
   "rename",
   "edit",
   "deploy-key",
+  "sync",
+  "autolink",
+  "set-default",
+  "clone",
 ])
 
 const GH_PR_CREATE_ALLOWED_FLAGS = new Set([
@@ -493,6 +499,9 @@ function assertSafeBodyFilePath(
   // For `gh --attach <path>#<alt>`, gh strips `#<alt>` before opening the file on disk!
   const raw = stripFragment && fullRaw.includes("#") ? fullRaw.slice(0, fullRaw.indexOf("#")).trim() : fullRaw
   if (!raw) throw new Error("Blocked by harness-kernel gh guard: empty file path before '#'.")
+  if (raw === "-") {
+    throw new Error("Blocked by harness-kernel gh guard: stdin '-' is forbidden in --body-file/--attach.")
+  }
   if (raw.startsWith("~")) {
     throw new Error(`Blocked by harness-kernel gh guard: tilde path forbidden in --body-file/--attach (${raw}).`)
   }
@@ -538,23 +547,70 @@ function assertSafeBodyFilePath(
   }
 }
 
-function extractShortOrLongFlagVal(a: string, args: string[], idx: number, longName: string, shortChar?: string): { matched: boolean; val: string; nextIdx: number } {
-  const eqIdx = a.indexOf("=")
-  const head = (eqIdx === -1 ? a : a.slice(0, eqIdx)).toLowerCase()
-  if (head === longName) {
-    if (eqIdx !== -1) return { matched: true, val: a.slice(eqIdx + 1), nextIdx: idx }
-    return { matched: true, val: args[idx + 1] || "", nextIdx: idx + 1 }
-  }
-  if (shortChar) {
-    if (a === `-${shortChar}`) {
-      return { matched: true, val: args[idx + 1] || "", nextIdx: idx + 1 }
+const GH_COMMENT_ISSUE_VALUE_LONG_FLAGS = new Set([
+  "--body",
+  "--repo",
+  "--title",
+  "--assignee",
+  "--label",
+  "--milestone",
+  "--project",
+  "--template",
+  "--recover",
+])
+const GH_COMMENT_ISSUE_VALUE_SHORT_FLAGS = new Set(["b", "R", "t", "a", "l", "m", "p", "T"])
+
+function assertSafeGhCommentOrIssueArgs(
+  args: string[],
+  subLabel: string,
+  resolvedRoot: string,
+  currentCwd: string,
+): void {
+  for (let i = 0; i < args.length; i++) {
+    const a = args[i]
+    if (a === "--") break
+    if (!a.startsWith("-") || a === "-") continue
+    if (a.startsWith("--")) {
+      const eqIdx = a.indexOf("=")
+      const head = (eqIdx === -1 ? a : a.slice(0, eqIdx)).toLowerCase()
+      if (head === "--edit-last" || head === "--delete-last" || head === "--web") {
+        throw new Error(`Blocked by harness-kernel gh guard: '${a}' is forbidden on ${subLabel}.`)
+      }
+      if (head === "--body-file") {
+        const val = eqIdx !== -1 ? a.slice(eqIdx + 1) : (args[++i] || "")
+        assertSafeBodyFilePath(val, resolvedRoot, currentCwd)
+        continue
+      }
+      if (head === "--attach") {
+        const val = eqIdx !== -1 ? a.slice(eqIdx + 1) : (args[++i] || "")
+        assertSafeBodyFilePath(val, resolvedRoot, currentCwd, true)
+        continue
+      }
+      if (GH_COMMENT_ISSUE_VALUE_LONG_FLAGS.has(head)) {
+        if (eqIdx === -1) i += 1
+        continue
+      }
+      continue
     }
-    if (a.startsWith(`-${shortChar}`) && a.length > 2) {
-      const rest = a.slice(2)
-      return { matched: true, val: rest.startsWith("=") ? rest.slice(1) : rest, nextIdx: idx }
+    // Short flag or short flag cluster (e.g. `-w`, `-wF.env`, `-iF.env`, `-Rowner/repo`, `-b"fix workflow"`).
+    // Stop scanning as soon as a value-taking short flag is encountered so option values never masquerade as flags.
+    for (let ci = 1; ci < a.length; ci++) {
+      const c = a[ci]
+      if (c === "w") {
+        throw new Error(`Blocked by harness-kernel gh guard: '${a}' is forbidden on ${subLabel}.`)
+      }
+      if (c === "F") {
+        const rest = a.slice(ci + 1)
+        const val = rest.length > 0 ? (rest.startsWith("=") ? rest.slice(1) : rest) : (args[++i] || "")
+        assertSafeBodyFilePath(val, resolvedRoot, currentCwd)
+        break
+      }
+      if (GH_COMMENT_ISSUE_VALUE_SHORT_FLAGS.has(c)) {
+        if (ci === a.length - 1) i += 1
+        break
+      }
     }
   }
-  return { matched: false, val: "", nextIdx: idx }
 }
 
 interface UnwrappedCommandInfo {
@@ -562,6 +618,7 @@ interface UnwrappedCommandInfo {
   envChdir: string | null
   envSplitStrings: string[]
   hadNegationOrWrapper: boolean
+  hadExec: boolean
 }
 
 const SHELL_PREFIX_KEYWORDS = new Set([
@@ -597,6 +654,7 @@ function unwrapCommandPrefix(rawTokens: string[]): UnwrappedCommandInfo {
   let envChdir: string | null = null
   const envSplitStrings: string[] = []
   let hadNegationOrWrapper = false
+  let hadExec = false
 
   while (i < rawTokens.length) {
     const raw = rawTokens[i]
@@ -695,6 +753,7 @@ function unwrapCommandPrefix(rawTokens: string[]): UnwrappedCommandInfo {
     }
     if (base === "command" || base === "builtin" || base === "exec" || base === "nohup" || base === "time" || base === "setsid") {
       hadNegationOrWrapper = true
+      if (base === "exec") hadExec = true
       i += 1
       while (i < rawTokens.length && rawTokens[i].startsWith("-")) {
         if (rawTokens[i] === "--") {
@@ -712,21 +771,31 @@ function unwrapCommandPrefix(rawTokens: string[]): UnwrappedCommandInfo {
     if (base === "nice" || base === "ionice" || base === "stdbuf" || base === "taskset" || base === "chrt") {
       hadNegationOrWrapper = true
       i += 1
+      let tasksetSawCpuList = false
       while (i < rawTokens.length && rawTokens[i].startsWith("-")) {
         if (rawTokens[i] === "--") {
           i += 1
           break
         }
-        if (
+        if (base === "taskset" && (rawTokens[i] === "-c" || rawTokens[i] === "--cpu-list")) {
+          tasksetSawCpuList = true
+          i += 2
+        } else if (base === "taskset" && (rawTokens[i].startsWith("-c") || rawTokens[i].startsWith("--cpu-list="))) {
+          tasksetSawCpuList = true
+          i += 1
+        } else if (
           (base === "nice" && (rawTokens[i] === "-n" || rawTokens[i] === "--adjustment")) ||
           (base === "ionice" && (rawTokens[i] === "-c" || rawTokens[i] === "-n")) ||
-          (base === "stdbuf" && (rawTokens[i] === "-i" || rawTokens[i] === "-o" || rawTokens[i] === "-e")) ||
-          (base === "taskset" && rawTokens[i] === "-c")
+          (base === "stdbuf" && (rawTokens[i] === "-i" || rawTokens[i] === "-o" || rawTokens[i] === "-e"))
         ) {
           i += 2
         } else {
           i += 1
         }
+      }
+      // `taskset <mask> <cmd...>` (without `-c`) and `chrt [opts] <priority> <cmd...>` take 1 positional arg before <cmd>.
+      if ((base === "chrt" || (base === "taskset" && !tasksetSawCpuList)) && i < rawTokens.length) {
+        i += 1
       }
       continue
     }
@@ -754,6 +823,7 @@ function unwrapCommandPrefix(rawTokens: string[]): UnwrappedCommandInfo {
     envChdir,
     envSplitStrings,
     hadNegationOrWrapper,
+    hadExec,
   }
 }
 
@@ -778,6 +848,7 @@ function assertSafeGhCommand(tokens: string[], resolvedRoot: string, currentCwd:
     group === "variable" ||
     group === "ssh-key" ||
     group === "gpg-key" ||
+    group === "alias" ||
     (group === "workflow" && (sub === "run" || sub === "enable" || sub === "disable")) ||
     (group === "gist" && (sub === "create" || sub === "edit" || sub === "delete"))
   ) {
@@ -816,24 +887,7 @@ function assertSafeGhCommand(tokens: string[], resolvedRoot: string, currentCwd:
     }
     const args = rest.slice(2)
     if (sub === "comment") {
-      for (let i = 0; i < args.length; i++) {
-        const a = args[i]
-        const head = a.split("=", 1)[0].toLowerCase()
-        if (head === "--edit-last" || head === "--delete-last") {
-          throw new Error(`Blocked by harness-kernel gh guard: '${a}' is forbidden on gh pr comment.`)
-        }
-        const bf = extractShortOrLongFlagVal(a, args, i, "--body-file", "F")
-        if (bf.matched) {
-          assertSafeBodyFilePath(bf.val, resolvedRoot, currentCwd)
-          i = bf.nextIdx
-          continue
-        }
-        const att = extractShortOrLongFlagVal(a, args, i, "--attach")
-        if (att.matched) {
-          assertSafeBodyFilePath(att.val, resolvedRoot, currentCwd, true)
-          i = att.nextIdx
-        }
-      }
+      assertSafeGhCommentOrIssueArgs(args, "gh pr comment", resolvedRoot, currentCwd)
       return
     }
     if (sub === "create") {
@@ -979,51 +1033,39 @@ function assertSafeGhCommand(tokens: string[], resolvedRoot: string, currentCwd:
       throw new Error(`Blocked by harness-kernel gh guard: 'gh issue ${sub}' is forbidden.`)
     }
     if (sub === "comment" || sub === "create") {
-      const args = rest.slice(2)
-      for (let i = 0; i < args.length; i++) {
-        const a = args[i]
-        const head = a.split("=", 1)[0].toLowerCase()
-        if (head === "--edit-last" || head === "--delete-last" || head === "--web" || a === "-w") {
-          throw new Error(`Blocked by harness-kernel gh guard: '${a}' is forbidden on gh issue ${sub}.`)
-        }
-        const bf = extractShortOrLongFlagVal(a, args, i, "--body-file", "F")
-        if (bf.matched) {
-          assertSafeBodyFilePath(bf.val, resolvedRoot, currentCwd)
-          i = bf.nextIdx
-          continue
-        }
-        const att = extractShortOrLongFlagVal(a, args, i, "--attach")
-        if (att.matched) {
-          assertSafeBodyFilePath(att.val, resolvedRoot, currentCwd, true)
-          i = att.nextIdx
-        }
-      }
+      assertSafeGhCommentOrIssueArgs(rest.slice(2), `gh issue ${sub}`, resolvedRoot, currentCwd)
     }
     return
   }
 
   if (group === "repo") {
-    if (GH_FORBIDDEN_REPO_SUBCMDS.has(sub)) {
+    if (sub.startsWith("-") || GH_FORBIDDEN_REPO_SUBCMDS.has(sub)) {
       throw new Error(`Blocked by harness-kernel gh guard: 'gh repo ${sub}' is forbidden.`)
     }
     if (sub === "fork") {
       const args = rest.slice(2)
       const positionals: string[] = []
       let hasHelp = false
+      let hasNoCloneOrRemote = false
       for (const a of args) {
         if (a.startsWith("-")) {
           if (a === "--help" || a === "-h") {
             hasHelp = true
             continue
           }
-          if (a !== "--remote=false" && a !== "--clone=false") {
-            throw new Error(`Blocked by harness-kernel gh guard: flag '${a}' is forbidden on gh repo fork.`)
+          if (a === "--remote=false" || a === "--clone=false") {
+            hasNoCloneOrRemote = true
+            continue
           }
+          throw new Error(`Blocked by harness-kernel gh guard: flag '${a}' is forbidden on gh repo fork.`)
         } else {
           positionals.push(a)
         }
       }
       if (!hasHelp) {
+        if (!hasNoCloneOrRemote) {
+          throw new Error("Blocked by harness-kernel gh guard: gh repo fork requires --clone=false or --remote=false.")
+        }
         if (positionals.length !== 1) {
           throw new Error("Blocked by harness-kernel gh guard: gh repo fork requires exactly one owner/repo argument.")
         }
@@ -1047,9 +1089,15 @@ function assertSafeGhCommand(tokens: string[], resolvedRoot: string, currentCwd:
   }
 }
 
-function assertSafeGitPushArgs(pushArgs: string[], gitTargetCwd: string, resolvedRoot: string): void {
+function assertSafeGitPushArgs(
+  pushArgs: string[],
+  gitTargetCwd: string,
+  resolvedRoot: string,
+  worktreeRepoSlug: string | null = null,
+): void {
   // STRICT positive allowlist for `git push` after unquoting:
-  // 1) Target workdir MUST reside strictly inside worktrees/<owner>__<repo>/<slug> (never workspace root!).
+  // 1) Target workdir MUST reside strictly inside worktrees/<owner>__<repo>/<slug> (never workspace root!),
+  //    AND its `.git` gitfile must point into matching `repositories/<owner>__<repo>/.git/worktrees/<name>`.
   // 2) ONLY `fork <branch>` or `-u fork <branch>` where <branch> matches (fix|feat|oss)/<safe-name>.
   // Eliminates root-.git push bypass, --exec=, --receive-pack=, --force, -f, --no-verify, --delete, protected branches, and TAB/quote smuggling!
   const worktreesRoot = path.join(resolvedRoot, "worktrees")
@@ -1066,6 +1114,29 @@ function assertSafeGitPushArgs(pushArgs: string[], gitTargetCwd: string, resolve
   ) {
     throw new Error(
       `Blocked by harness-kernel git push guard: git push is only permitted inside worktrees/<owner>__<repo>/<slug> (refused target '${realTarget}').`,
+    )
+  }
+  const forkOwner = loadConfiguredForkOwner(resolvedRoot)
+  if (!forkOwner) {
+    throw new Error(
+      "Blocked by harness-kernel git push guard: contributor_fork_owner is not configured; run scripts/bootstrap-workspace.py --github-user <handle> to configure harness/policy/local-contributor.json.",
+    )
+  }
+  const [upOwner] = wtParts[0].split("__")
+  if (!upOwner || upOwner.toLowerCase() === forkOwner.toLowerCase()) {
+    throw new Error(
+      `Blocked by harness-kernel git push guard: self-repo worktree push target '${wtParts[0]}' is forbidden.`,
+    )
+  }
+  if (!worktreeRepoSlug || worktreeRepoSlug.toLowerCase() !== wtParts[0].toLowerCase()) {
+    throw new Error(
+      `Blocked by harness-kernel git push guard: worktree '${wtParts[0]}' .git gitfile target '${worktreeRepoSlug || "(missing)"}' does not match worktree repository slug.`,
+    )
+  }
+  const [gitdirOwner] = worktreeRepoSlug.split("__")
+  if (!gitdirOwner || gitdirOwner.toLowerCase() === forkOwner.toLowerCase()) {
+    throw new Error(
+      `Blocked by harness-kernel git push guard: worktree .git gitfile targets self-repo '${worktreeRepoSlug}'.`,
     )
   }
   let idx = 0
@@ -1132,7 +1203,7 @@ function isBareGitDir(dirPath: string): boolean {
   return false
 }
 
-function assertSafeGitDirChain(dirPath: string, resolvedRoot: string): void {
+function assertSafeGitDirChain(dirPath: string, resolvedRoot: string): string | null {
   // Walk up from dirPath to resolvedRoot:
   // 1) Block ANY bare/raw Git directory (HEAD + config/objects/refs with no .git) anywhere!
   // 2) Block symlink .git and full .git/ directories under worktrees/.
@@ -1149,6 +1220,7 @@ function assertSafeGitDirChain(dirPath: string, resolvedRoot: string): void {
     !path.isAbsolute(relToWorktrees)
 
   let foundValidWorktreeGitfile = false
+  let worktreeRepoSlug: string | null = null
   let cur = realTarget
   for (let depth = 0; depth < 32; depth++) {
     if (isBareGitDir(cur)) {
@@ -1173,7 +1245,7 @@ function assertSafeGitDirChain(dirPath: string, resolvedRoot: string): void {
             `Blocked by harness-kernel git guard: standalone .git/ directory under worktrees/ (${dotGit}) is forbidden; real worktrees use a .git gitfile pointing into repositories/.`,
           )
         }
-        return
+        return null
       }
       if (st.isFile()) {
         let content = ""
@@ -1202,6 +1274,7 @@ function assertSafeGitDirChain(dirPath: string, resolvedRoot: string): void {
           )
         }
         foundValidWorktreeGitfile = true
+        worktreeRepoSlug = relToRepos.split("/")[0] || null
       }
       break
     }
@@ -1218,6 +1291,7 @@ function assertSafeGitDirChain(dirPath: string, resolvedRoot: string): void {
       `Blocked by harness-kernel git guard: direct host git inside worktrees/ (${realTarget}) requires an existing worktree with a valid .git gitfile pointing into repositories/.`,
     )
   }
+  return worktreeRepoSlug
 }
 
 function hasUnquotedShellGlob(command: string): boolean {
@@ -1313,6 +1387,71 @@ function hasUnquotedBraceExpansion(command: string): boolean {
   return false
 }
 
+function preprocessBashLineContinuations(command: string): { normalized: string; hadMidTokenContinuation: boolean } {
+  // POSIX sh / GNU bash deletes backslash-newline (`\<LF>` / `\<CRLF>`) everywhere outside single quotes
+  // and ANSI-C `$'...'` strings (including inside double quotes) BEFORE tokenization. Track `inSingle`,
+  // `inDouble`, and `inAnsiSingle` so `"don't"` or `$'\''` can NEVER desync quote state!
+  let out = ""
+  let inSingle = false
+  let inDouble = false
+  let inAnsiSingle = false
+  let hadMidTokenContinuation = false
+  for (let i = 0; i < command.length; i++) {
+    const ch = command[i]
+    if (inAnsiSingle) {
+      if (ch === "\\" && i + 1 < command.length) {
+        out += ch + command[i + 1]
+        i += 1
+        continue
+      }
+      if (ch === "'") {
+        inAnsiSingle = false
+      }
+      out += ch
+      continue
+    }
+    if (!inSingle && !inDouble && ch === "$" && command[i + 1] === "'") {
+      inAnsiSingle = true
+      out += "$'"
+      i += 1
+      continue
+    }
+    if (ch === "'" && !inDouble) {
+      inSingle = !inSingle
+      out += ch
+      continue
+    }
+    if (ch === '"' && !inSingle) {
+      inDouble = !inDouble
+      out += ch
+      continue
+    }
+    if (!inSingle && ch === "\\") {
+      const next = command[i + 1]
+      const next2 = command[i + 2]
+      let contLen = 0
+      if (next === "\n") contLen = 2
+      else if (next === "\r" && next2 === "\n") contLen = 3
+      if (contLen > 0) {
+        const prevChar = out.length > 0 ? out[out.length - 1] : ""
+        const afterChar = command[i + contLen] ?? ""
+        if (prevChar && !/\s/.test(prevChar) && afterChar && !/\s/.test(afterChar)) {
+          hadMidTokenContinuation = true
+        }
+        i += contLen - 1
+        continue
+      }
+      if (next !== undefined) {
+        out += ch + next
+        i += 1
+        continue
+      }
+    }
+    out += ch
+  }
+  return { normalized: out, hadMidTokenContinuation }
+}
+
 function stripUnquotedVarsAndQuotes(command: string): string {
   // Collapse unquoted $VAR / ${VAR}, simple {a,b} brace groups, quotes, and backslashes
   // to detect obfuscated tokens like g$Z""it, meta-""harness, meta-\harness, or meta-{h,h}arness!
@@ -1367,10 +1506,17 @@ function stripUnquotedVarsAndQuotes(command: string): string {
   return out
 }
 
-function tokenizeShellSegments(command: string): string[][] {
-  // Tokenize shell command into operator-separated command segments while preserving exact unquoted args.
-  const segments: string[][] = []
+interface ShellSegment {
+  tokens: string[]
+  fromPipe: boolean
+}
+
+function tokenizeShellSegments(command: string): ShellSegment[] {
+  // Tokenize shell command into operator-separated command segments while preserving exact unquoted args
+  // and tracking whether a segment receives piped stdin from a preceding `|` / `|&` operator.
+  const segments: ShellSegment[] = []
   let curSeg: string[] = []
+  let curFromPipe = false
   let cur = ""
   let inSingle = false
   let inDouble = false
@@ -1384,12 +1530,13 @@ function tokenizeShellSegments(command: string): string[][] {
       hasToken = false
     }
   }
-  const flushSeg = () => {
+  const flushSeg = (nextFromPipe = false) => {
     flushToken()
     if (curSeg.length > 0) {
-      segments.push(curSeg)
+      segments.push({ tokens: curSeg, fromPipe: curFromPipe })
       curSeg = []
     }
+    curFromPipe = nextFromPipe
   }
 
   for (let i = 0; i < command.length; i++) {
@@ -1417,11 +1564,16 @@ function tokenizeShellSegments(command: string): string[][] {
     }
     if (!inSingle && !inDouble) {
       if (ch === ";" || ch === "\n" || ch === "\r" || ch === "(" || ch === ")") {
-        flushSeg()
+        flushSeg(false)
         continue
       }
       if ((ch === "&" || ch === "|") && command[i + 1] === ch) {
-        flushSeg()
+        flushSeg(false)
+        i += 1
+        continue
+      }
+      if (ch === "|" && command[i + 1] === "&") {
+        flushSeg(true)
         i += 1
         continue
       }
@@ -1432,7 +1584,7 @@ function tokenizeShellSegments(command: string): string[][] {
           hasToken = true
           continue
         }
-        flushSeg()
+        flushSeg(ch === "|")
         continue
       }
       if (/\s/.test(ch)) {
@@ -1443,7 +1595,7 @@ function tokenizeShellSegments(command: string): string[][] {
     cur += ch
     hasToken = true
   }
-  flushSeg()
+  flushSeg(false)
   return segments
 }
 
@@ -1468,11 +1620,18 @@ function assertSafeShellCommand(
   wsRoot: string,
   agentId?: string | null,
   depth = 0,
+  inheritedFromPipe = false,
 ): string {
   const resolvedRoot = safeRealpath(wsRoot)
   const resolvedCwd =
     rawWorkdir && rawWorkdir.trim() ? safeRealpath(path.resolve(resolvedRoot, rawWorkdir.trim())) : resolvedRoot
-  const cmdStr = command || ""
+  const rawCmdStr = command || ""
+  const { normalized: cmdStr, hadMidTokenContinuation } = preprocessBashLineContinuations(rawCmdStr)
+  if (hadMidTokenContinuation) {
+    throw new Error(
+      "Blocked by harness-kernel obfuscation guard: mid-token backslash-newline line continuation is forbidden.",
+    )
+  }
   const unquoted = cmdStr.replace(/["'\\]/g, "")
   const varStripped = stripUnquotedVarsAndQuotes(cmdStr)
   const hasVarExp = hasUnquotedShellVar(cmdStr)
@@ -1537,10 +1696,10 @@ function assertSafeShellCommand(
   }
 
   // Inspect EVERY operator-separated command segment (including inside `(...)` subshells and `bash -c` / `<<<` / `env -S` payloads).
-  const checkSegment = (tokens: string[]) => {
+  const checkSegment = (tokens: string[], fromPipe: boolean) => {
     const normTokens = tokens.map((t) => safeNormalizePathToken(t))
     const unwrapped = unwrapCommandPrefix(tokens)
-    const { execIdx, envChdir, envSplitStrings } = unwrapped
+    const { execIdx, envChdir, envSplitStrings, hadExec } = unwrapped
     const execTok = execIdx !== -1 ? normTokens[execIdx] : ""
     const execBase = execTok ? path.posix.basename(execTok).toLowerCase() : ""
 
@@ -1559,12 +1718,13 @@ function assertSafeShellCommand(
       }
     }
 
-    // Recursively inspect `env -S <str>` / `--split-string=<str>` WITH leading `env ` so inner `-f`/`-C` are caught!
+    // Recursively inspect `env -S <str>` / `--split-string=<str>` WITH leading `env ` so inner `-f`/`-C` are caught,
+    // propagating `fromPipe` so `printf ... | env -S bash` cannot evade piped-subshell checks!
     for (const sStr of envSplitStrings) {
       if (depth >= 3) {
         throw new Error("Blocked by harness-kernel subshell guard: env -S nesting depth exceeded.")
       }
-      assertSafeShellCommand(`env ${sStr}`, segCwd, wsRoot, agentId, depth + 1)
+      assertSafeShellCommand(`env ${sStr}`, segCwd, wsRoot, agentId, depth + 1, fromPipe || inheritedFromPipe)
     }
 
     // Track `cd` (incl. bare `cd`, `cd ~`, `cd ~user/...`, `cd --`, `cd -P`, `! cd ...`), `pushd` (incl. `-n` & bare swap), and `popd`!
@@ -1640,12 +1800,90 @@ function assertSafeShellCommand(
       }
     }
 
-    // Recursively inspect `bash/sh/rbash/zsh/dash/ash/ksh/busybox` `-c` (incl. `-cOe`, `-oO`, `-c -`) AND ANY prefix/FD `<<<` here-strings!
+    // Recursively inspect `bash/sh/rbash/zsh/dash/ash/ksh/busybox` `-c` (incl. `-cOe`, `-oO`, `-c -`) AND ANY prefix/FD `<<<` here-strings,
+    // and block uninspectable stdin-piped (`| bash`), bare stdin-reading (`bash`, `(bash)`, `{ true; bash; }`),
+    // stdin-redirected (`bash < file`, `bash << EOF`, `bash <&3`, `exec < file`), `-s`, `source`/` . <(...)`, and `xargs <shell>` execution!
     const SUBSHELL_NAMES = new Set(["bash", "sh", "rbash", "zsh", "dash", "ash", "ksh", "busybox"])
+    const STDIN_DEVICE_RE = /^\/(?:dev\/(?:stdin|fd\/)|proc\/(?:self|\d+)\/fd\/)/i
+    const effectiveFromPipe = fromPipe || inheritedFromPipe
+
+    // Block `exec < /tmp/x.sh` or `exec 3<<<'...'` stdin/FD redirections (using `hadExec` since unwrapCommandPrefix consumes `exec`).
+    if (hadExec || execBase === "exec") {
+      for (const rawT of tokens) {
+        if (/^\d*<</.test(rawT) || /^\d*</.test(rawT)) {
+          throw new Error("Blocked by harness-kernel subshell guard: exec stdin/FD input redirection is forbidden.")
+        }
+      }
+    }
+
+    // Guard `source` / `.` builtins against process substitution `<(...)`, stdin/FD devices, and non-workspace scripts
+    // (allowing standard virtualenv activation strictly under workspace root or `~/.venvs/`, `~/.cache/`, `~/.local/`).
+    if (execBase === "source" || execBase === ".") {
+      let srcTarget = ""
+      for (let j = execIdx + 1; j < tokens.length; j++) {
+        const t = tokens[j]
+        if (t === "--") {
+          srcTarget = tokens[j + 1] || ""
+          break
+        }
+        if (t.startsWith("-") && t !== "-") continue
+        srcTarget = t
+        break
+      }
+      const normSrc = srcTarget.trim()
+      if (
+        !normSrc ||
+        normSrc === "-" ||
+        normSrc.startsWith("<") ||
+        STDIN_DEVICE_RE.test(normSrc) ||
+        hasVarExp ||
+        hasBraceExp
+      ) {
+        throw new Error(`Blocked by harness-kernel subshell guard: untrusted '${execBase}' target '${normSrc}' is forbidden.`)
+      }
+      const resolvedSrc = resolveTildeDir(normSrc, segCwd)
+      const relSrc = path.relative(resolvedRoot, resolvedSrc).replace(/\\/g, "/")
+      const insideWs = Boolean(relSrc) && relSrc !== "." && !relSrc.startsWith("..") && !path.isAbsolute(relSrc)
+      const homeDir = safeRealpath(os.homedir())
+      const isTrustedVenvActivate =
+        /(?:^|\/)bin\/activate(?:\.(?:sh|bash|zsh))?$/i.test(resolvedSrc) &&
+        [path.join(homeDir, ".venvs"), path.join(homeDir, ".cache"), path.join(homeDir, ".local")].some((base) => {
+          const r = path.relative(base, resolvedSrc).replace(/\\/g, "/")
+          return Boolean(r) && !r.startsWith("..") && !path.isAbsolute(r)
+        })
+      if (!insideWs && !isTrustedVenvActivate) {
+        throw new Error(
+          `Blocked by harness-kernel subshell guard: '${execBase}' outside workspace root (${resolvedSrc}) is forbidden.`,
+        )
+      }
+    }
+
+    // Block `xargs` spawning a shell interpreter (`printf ... | xargs -I% sh -c '%'`, `xargs bash`).
+    if (execBase === "xargs") {
+      for (let j = execIdx + 1; j < normTokens.length; j++) {
+        const b = path.posix.basename(normTokens[j]).toLowerCase()
+        if (SUBSHELL_NAMES.has(b)) {
+          throw new Error(`Blocked by harness-kernel subshell guard: xargs invoking shell interpreter '${b}' is forbidden.`)
+        }
+      }
+    }
+
     const segHasSubshell = normTokens.some(
       (nt) => !nt.includes("=") && SUBSHELL_NAMES.has(path.posix.basename(nt).toLowerCase()),
     )
     if (segHasSubshell) {
+      if (effectiveFromPipe && SUBSHELL_NAMES.has(execBase)) {
+        throw new Error(
+          `Blocked by harness-kernel subshell guard: piped stdin execution into shell interpreter '${execBase}' is forbidden.`,
+        )
+      }
+      // Block ANSI-C `$'...'` quoting on shell interpreters (`bash -c $'\x67h...'`, `busybox sh -c $'...'`, `bash <<<$'...'`)
+      // and unquoted `$` expansion on `<<<` here-strings fed to a shell interpreter!
+      if (/\$\s*'/.test(rawCmdStr) || (/\d*<<</.test(cmdStr) && hasVarExp)) {
+        throw new Error(
+          "Blocked by harness-kernel subshell guard: ANSI-C quoting ($'...') or here-string expansion into shell interpreter is forbidden.",
+        )
+      }
       // Inspect ALL `\d*<<<` here-strings anywhere in the segment (prefix `<<< 'cmd' bash` AND `bash 0<<< 'cmd'`)!
       for (let j = 0; j < tokens.length; j++) {
         const rawT = tokens[j]
@@ -1655,6 +1893,95 @@ function assertSafeShellCommand(
         if (payload) {
           if (depth >= 3) throw new Error("Blocked by harness-kernel subshell guard: here-string shell nesting depth exceeded.")
           assertSafeShellCommand(payload, segCwd, wsRoot, agentId, depth + 1)
+        }
+      }
+      if (SUBSHELL_NAMES.has(execBase)) {
+        for (let j = 0; j < tokens.length; j++) {
+          const rawT = tokens[j]
+          if (/^\d*<<<(.*)$/.test(rawT)) continue
+          if (/^\d*<<-?/.test(rawT) || /^\d*</.test(rawT)) {
+            throw new Error(
+              `Blocked by harness-kernel subshell guard: stdin/heredoc/FD redirection into shell interpreter '${execBase}' is forbidden.`,
+            )
+          }
+        }
+        let skipSubOptArg = false
+        let skipRedirArg = false
+        let sawC = false
+        let sawVersionOrHelp = false
+        let firstPositional: string | null = null
+        let endOfOpts = false
+        for (let j = execIdx + 1; j < tokens.length; j++) {
+          const t = tokens[j]
+          if (skipRedirArg) {
+            skipRedirArg = false
+            continue
+          }
+          if (skipSubOptArg) {
+            skipSubOptArg = false
+            continue
+          }
+          if (/^(?:\d*>>?|\d*<<<|&>>?)$/.test(t)) {
+            skipRedirArg = true
+            continue
+          }
+          if (/^(?:\d*>>?|\d*<<<|&>>?).+/.test(t) || /^\d*>&\d+$/.test(t)) {
+            continue
+          }
+          if (!endOfOpts && t === "--") {
+            endOfOpts = true
+            continue
+          }
+          if (!endOfOpts && (t.startsWith("-") || t.startsWith("+")) && t !== "-") {
+            if (t === "--version" || t === "--help" || t === "-h") {
+              sawVersionOrHelp = true
+              continue
+            }
+            if (t === "-o" || t === "+o" || t === "-O" || t === "+O" || t === "--rcfile" || t === "--init-file") {
+              skipSubOptArg = true
+              continue
+            }
+            if (t.startsWith("--rcfile=") || t.startsWith("--init-file=")) {
+              continue
+            }
+            if (t === "--stdin" || /^-[a-zA-Z]*s[a-zA-Z]*$/.test(t)) {
+              throw new Error(
+                `Blocked by harness-kernel subshell guard: stdin execution flag '${t}' on '${execBase}' is forbidden.`,
+              )
+            }
+            if (/^-[a-zA-Z]*c[a-zA-Z]*$/.test(t)) {
+              sawC = true
+              if (/[oO]/.test(t.slice(1))) skipSubOptArg = true
+            }
+            continue
+          }
+          firstPositional = t
+          break
+        }
+        // Fail closed on bare stdin-reading shell invocations (neither `-c`, nor a script path, nor `--version`/`--help`)!
+        // Closes `(bash)`, `{ true; bash; }`, `env -S bash`, `exec < ...; bash`, `(bash) < ...`, `taskset 1 bash`, `chrt -o 0 bash`.
+        if (!sawC && !sawVersionOrHelp) {
+          if (
+            !firstPositional ||
+            firstPositional === "-" ||
+            firstPositional.startsWith("<") ||
+            STDIN_DEVICE_RE.test(firstPositional)
+          ) {
+            throw new Error(
+              `Blocked by harness-kernel subshell guard: bare or stdin-device shell interpreter '${execBase}' is forbidden; pass an explicit script path or -c command.`,
+            )
+          }
+          if (execBase === "busybox" && SUBSHELL_NAMES.has(firstPositional.toLowerCase())) {
+            const subRest = tokens.slice(tokens.indexOf(firstPositional, execIdx + 1))
+            if (
+              subRest.length <= 1 ||
+              subRest.some((a) => a === "-s" || a === "--stdin" || a === "-" || STDIN_DEVICE_RE.test(a))
+            ) {
+              throw new Error(
+                `Blocked by harness-kernel subshell guard: bare or stdin-device 'busybox ${firstPositional}' is forbidden.`,
+              )
+            }
+          }
         }
       }
     }
@@ -1702,6 +2029,9 @@ function assertSafeShellCommand(
 
     // Recursively inspect `eval [--] <str>` AND propagate resulting cwd (e.g. `eval 'cd repo' && git status`)!
     if (execBase === "eval" && execIdx + 1 < tokens.length) {
+      if (/\$\s*'/.test(rawCmdStr)) {
+        throw new Error("Blocked by harness-kernel subshell guard: ANSI-C quoting ($'...') inside eval is forbidden.")
+      }
       if (depth >= 3) {
         throw new Error("Blocked by harness-kernel subshell guard: eval nesting depth exceeded.")
       }
@@ -1713,27 +2043,46 @@ function assertSafeShellCommand(
       }
     }
 
-    // Block `python3 -m <mod>` AND attached `python3 -m<mod>` / `-Bm<mod>` for M3 modules!
+    // Block `python3 -m <mod>` AND attached `python3 -m<mod>` / `-Bm<mod>` for M3 modules
+    // while properly skipping option-value flags like `-Ximporttime`, `-BXimporttime`, `-Wmodule`, `-BWmodule`!
     if (/^(?:python\d*(?:\.\d+)?|pypy\d*)$/.test(execBase)) {
-      for (let k = execIdx + 1; k < tokens.length; k++) {
+      let donePyOpts = false
+      for (let k = execIdx + 1; k < tokens.length && !donePyOpts; k++) {
         const tk = tokens[k]
-        const mMod = /^-[a-zA-Z]*?m(.*)$/.exec(tk)
-        if (mMod) {
-          const attached = mMod[1]
-          const rawMod = attached ? attached : (k + 1 < tokens.length ? tokens[k + 1] : "")
-          const modName = rawMod.toLowerCase().replace(/^scripts\./, "")
-          const modRest = tokens.slice(attached ? k + 1 : k + 2).map((a) => a.toLowerCase())
-          if (
-            modName === "mh_retrieve" ||
-            modName === "mh_diagnose" ||
-            modName === "mh_ingest" ||
-            (modName === "mh_state" && modRest.some((a) => a === "init" || a === "recover"))
-          ) {
-            throw new Error(
-              `Blocked by harness-kernel script guard: direct python -m ${modName} execution is forbidden; use the mh_retrieve tool.`,
-            )
+        if (tk === "--" || !tk.startsWith("-")) break
+        if (tk.startsWith("--")) {
+          if (tk === "--check-hash-based-pycs") k += 1
+          continue
+        }
+        const shortFlags = tk.slice(1)
+        for (let fi = 0; fi < shortFlags.length; fi++) {
+          const fc = shortFlags[fi]
+          if (fc === "c") {
+            donePyOpts = true
+            break
           }
-          break
+          if (fc === "X" || fc === "W") {
+            if (fi === shortFlags.length - 1) k += 1
+            break
+          }
+          if (fc === "m") {
+            const attached = shortFlags.slice(fi + 1)
+            const rawMod = attached ? attached : (k + 1 < tokens.length ? tokens[k + 1] : "")
+            const modName = stripUnquotedVarsAndQuotes(rawMod).toLowerCase().replace(/^scripts\./, "")
+            const modRest = tokens.slice(attached ? k + 1 : k + 2).map((a) => a.toLowerCase())
+            if (
+              modName === "mh_retrieve" ||
+              modName === "mh_diagnose" ||
+              modName === "mh_ingest" ||
+              (modName === "mh_state" && modRest.some((a) => a === "init" || a === "recover"))
+            ) {
+              throw new Error(
+                `Blocked by harness-kernel script guard: direct python -m ${modName} execution is forbidden; use the mh_retrieve tool.`,
+              )
+            }
+            donePyOpts = true
+            break
+          }
         }
       }
     }
@@ -1743,7 +2092,31 @@ function assertSafeShellCommand(
     const isDirectLabPyScriptExec = (() => {
       if (!/^(?:python\d*(?:\.\d+)?|pypy\d*)$/.test(execBase)) return false
       for (let k = execIdx + 1; k < normTokens.length; k++) {
-        if (normTokens[k].startsWith("-")) continue
+        const tk = tokens[k]
+        if (tk === "--") {
+          return k + 1 < normTokens.length && /(?:^|\/)scripts\/lab\.py$/i.test(normTokens[k + 1])
+        }
+        if (tk.startsWith("--")) {
+          if (tk === "--check-hash-based-pycs") k += 1
+          continue
+        }
+        if (tk.startsWith("-") && tk.length > 1) {
+          const sf = tk.slice(1)
+          let stopPy = false
+          for (let fi = 0; fi < sf.length; fi++) {
+            const fc = sf[fi]
+            if (fc === "c" || fc === "m") {
+              stopPy = true
+              break
+            }
+            if (fc === "X" || fc === "W") {
+              if (fi === sf.length - 1) k += 1
+              break
+            }
+          }
+          if (stopPy) return false
+          continue
+        }
         return /(?:^|\/)scripts\/lab\.py$/i.test(normTokens[k])
       }
       return false
@@ -1840,9 +2213,9 @@ function assertSafeShellCommand(
           `Blocked by harness-kernel git guard: direct host git is forbidden inside untrusted/external workdir (${gitTargetCwd}); use scripts/lab.py git for read-only inspection.`,
         )
       }
-      assertSafeGitDirChain(gitTargetCwd, resolvedRoot)
+      const wtRepoSlug = assertSafeGitDirChain(gitTargetCwd, resolvedRoot)
       if (pushIdx !== -1) {
-        assertSafeGitPushArgs(gitRest.slice(pushIdx + 1), gitTargetCwd, resolvedRoot)
+        assertSafeGitPushArgs(gitRest.slice(pushIdx + 1), gitTargetCwd, resolvedRoot, wtRepoSlug)
       }
     }
 
@@ -1953,9 +2326,14 @@ function assertSafeShellCommand(
       "Blocked by harness-kernel command guard: unquoted shell expansion ($ / ` / {...}) is forbidden in git/gh commands.",
     )
   }
+  if ((hasVarExp || hasBraceExp) && /\b(?:scripts\.)?mh_(?:retrieve|diagnose|ingest|state)\b/i.test(varStripped)) {
+    throw new Error(
+      "Blocked by harness-kernel script guard: unquoted shell expansion ($ / ` / {...}) is forbidden with M3 modules.",
+    )
+  }
 
   for (const seg of segments) {
-    checkSegment(seg)
+    checkSegment(seg.tokens, seg.fromPipe)
   }
   return runningCwd
 }

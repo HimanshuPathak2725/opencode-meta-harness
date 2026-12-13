@@ -18,7 +18,7 @@ body:
     attributes:
       label: Experimental setup & disclosure
       placeholder: |
-        - Harness snapshot / commit SHA (e.g., HARNESS_v0.8.2):
+        - Harness snapshot / commit SHA (e.g., HARNESS_v0.8.3):
         - Model ID(s) & arms compared:
         - Trials (k), ordering (interleaved/sequential), sandbox mode (`bwrap` vs `verifier-only` vs Harbor Docker):
         - Falsification condition (if proposing a Milestone 3+ hypothesis):

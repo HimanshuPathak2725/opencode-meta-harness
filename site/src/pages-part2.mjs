@@ -294,7 +294,7 @@ export function getPagesPart2() {
       searchEntries: [
         { title: "Research Motivation & Core Hypotheses", snippet: "Raw traces over summaries, noise isolation, deterministic tools over prompt bloat.", anchor: "#motivation", keywords: "motivation hypothesis self-improvement" },
         { title: "Historical Benchmark Pilot Evidence (v0.5.0 vs v0.6.0)", snippet: "two_membrane_v1 paired trials ($4.2082 / ~$4.21), Terminal-Bench 3.0 pilot (3/5 scheduled, $5.0710), ctx_lens_calls=0 disclosure, k=1 caveats.", anchor: "#empirical-evidence", keywords: "benchmarks two_membrane_v1 terminal-bench harbor p-value sign test mcnemar cost ctx_lens" },
-        { title: "Version-Specific Verification Ledger & Preserved Evidence", snippet: "HARNESS_v0.8.1 (350/859/16/41) vs HARNESS_v0.8.2 (353/855/17/42) vs main (357 tests), M2 errata, and claim ledger.", anchor: "#evidence-ledgers", keywords: "M2_RELEASE_EVIDENCE PUBLIC_RELEASE_EVIDENCE EVALUATION_REPORT errata ledger 350 353 357 859 855" },
+        { title: "Version-Specific Verification Ledger & Preserved Evidence", snippet: "HARNESS_v0.8.1 (350/859/16/41) vs HARNESS_v0.8.2 (353/855/17/42) vs PR #2 (357) vs HARNESS_v0.8.3 (360/894/18/42), M2 errata, and claim ledger.", anchor: "#evidence-ledgers", keywords: "M2_RELEASE_EVIDENCE PUBLIC_RELEASE_EVIDENCE RELEASE_EVIDENCE EVALUATION_REPORT errata ledger 350 353 357 360 859 855 894" },
         { title: "Unsolved Research Questions (Milestone 3+)", snippet: "Live injection, counterfactual attribution, capability distillation, anti-condition precision.", anchor: "#unsolved", keywords: "unsolved questions counterfactual distillation bandits" },
         { title: "Verified Literature Grounding (All 21 References, 2025-2026)", snippet: "Filterable, clickable index of all 21 references (29 arXiv/DOI papers, 36 canonical links) distinguishing published venues from preprints.", anchor: "#literature", keywords: "papers arxiv doi camel meta-harness rrsi ahe impossiblebench capscope agentcap" }
       ],
@@ -366,7 +366,7 @@ export function getPagesPart2() {
         <span class="folio-label">Section 02 · Historical Pilot Evidence (Membranes 1 &amp; 2 Only)</span>
         <h2>Historical <code>v0.5.0</code> vs. <code>v0.6.0</code> Engineering Pilot Results</h2>
       </div>
-      <p>All numbers below come directly from frozen <code>harness/releases/v0.7.0/EVALUATION_REPORT.md</code> and raw <code>SUMMARY.json</code> artifacts. They are <strong>historical Membranes 1–2 engineering pilot evidence</strong>—not proof of M2, <code>v0.8.2</code>, or generalizable self-improvement.</p>
+      <p>All numbers below come directly from frozen <code>harness/releases/v0.7.0/EVALUATION_REPORT.md</code> and raw <code>SUMMARY.json</code> artifacts. They are <strong>historical Membranes 1–2 engineering pilot evidence</strong>—not proof of M2, <code>v0.8.3</code>, or generalizable self-improvement.</p>
     </div>
 
     <div class="note-rule ochre">
@@ -374,7 +374,7 @@ export function getPagesPart2() {
       <p>
         • <strong>Historical Membranes 1–2 pilot scope:</strong> All local paired trials compared frozen
         <strong><code>HARNESS_v0.5.0</code> vs. <code>HARNESS_v0.6.0</code></strong>—<strong>not</strong>
-        <code>HARNESS_v0.8.1</code>/<code>v0.8.2</code> and <strong>not</strong> Membrane 3 cross-session learning.<br>
+        <code>HARNESS_v0.8.1</code>–<code>v0.8.3</code> and <strong>not</strong> Membrane 3 cross-session learning.<br>
         • <strong>Experimental controls &amp; limits:</strong> Paired trials used <strong><code>k = 1</code> trial per
         arm</strong> and <strong><code>--sandbox verifier-only</code></strong> (hidden verifiers ran in
         <code>bwrap:strict --unshare-net</code>; outer agent used host provider credentials with <code>0</code>
@@ -475,7 +475,7 @@ export function getPagesPart2() {
             <td><strong>Primary scheduled result: <code>3/5</code></strong> (never advertised as 100%). Passed: <code>cad-model</code>, <code>hof-topology-interpenetration</code>, <code>mp-checkpoint-consolidation</code>. Failed/skipped: <code>1</code> upstream provider error (<code>ico-path-patch</code>: Gemini false-positive <code>provider.content-filter</code> on step 8, <code>$0.1080</code>) + <code>1</code> infra skip (<code>memcached-backdoor</code>: 2-vCPU runner vs <code>&gt;2</code> CPU task spec, <code>$0.00</code>). On <code>cad-model</code>, <code>ctx_lens</code> folded 5 handles (<code>~122.8K</code> heuristic tok freed) and restored <code>1</code> handle (<code>t15</code>).</td>
           </tr>
           <tr>
-            <td><strong>Offline CLI Demos &amp; Suite Validation</strong><br><code>HARNESS_v0.8.2</code></td>
+            <td><strong>Offline CLI Demos &amp; Suite Validation</strong><br><code>HARNESS_v0.8.3</code></td>
             <td><code>reproduce-demos.sh</code> + <code>run-benchmark.py validate-suite</code><br><strong>Offline cost: <code>$0</code></strong></td>
             <td>&mdash;</td>
             <td>3/3 M1–M2 CLI demos<br>20/20 starter-fail checks</td>
@@ -503,12 +503,12 @@ export function getPagesPart2() {
       </p>
     </div>
 
-    ${codeBlock("Reproduce a paired ablation on HARNESS_v0.8.2 locally (incurs LLM provider API cost; validate-suite alone is $0)", `python3 -B scripts/run-benchmark.py validate-suite --check-starter-fails  # $0 offline check
+    ${codeBlock("Reproduce a paired ablation on HARNESS_v0.8.3 locally (incurs LLM provider API cost; validate-suite alone is $0)", `python3 -B scripts/run-benchmark.py validate-suite --check-starter-fails  # $0 offline check
 
 python3 -B scripts/run-benchmark.py run \\
-  --run-id rep-v082-ablation \\
-  --arm control=harness/baseline/HARNESS_v0.8.2:strip_plugin \\
-  --arm v0.8.2=harness/baseline/HARNESS_v0.8.2 \\
+  --run-id rep-v083-ablation \\
+  --arm control=harness/baseline/HARNESS_v0.8.3:strip_plugin \\
+  --arm v0.8.3=harness/baseline/HARNESS_v0.8.3 \\
   --model <provider>/<model> \\
   --trials 3 --order interleaved --sandbox bwrap --resume`)}
   </div>
@@ -531,33 +531,38 @@ python3 -B scripts/run-benchmark.py run \\
             <th>Verification Metric</th>
             <th>M2 / <code>HARNESS_v0.8.1</code><br><span class="mono" style="font-size:0.72rem;">Private R&amp;D Archive</span></th>
             <th>Public Release / <code>HARNESS_v0.8.2</code><br><span class="mono" style="font-size:0.72rem;">Git Tag <code>v0.8.2</code></span></th>
-            <th>Current <code>main</code><br><span class="mono" style="font-size:0.72rem;">Post-<code>v0.8.2</code> Mode B &amp; Evidence Pass</span></th>
+            <th>PR #2<br><span class="mono" style="font-size:0.72rem;">Mode B &amp; Evidence Pass</span></th>
+            <th>Current / <code>HARNESS_v0.8.3</code><br><span class="mono" style="font-size:0.72rem;">Security &amp; Maintenance</span></th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td><strong>Automated Tests (16 modules)</strong></td>
-            <td><code>350</code> <em>(incl. <code>18</code> methods in <code>test_meta_harness_m2_v08.py</code>)</em></td>
-            <td><code>353</code> <em>(incl. <code>20</code> methods in <code>test_meta_harness_m2_v08.py</code>)</em></td>
-            <td><code>357</code> <em>(<code>+4</code> Mode B live preflight, identity &amp; spoof-resistance tests)</em></td>
+            <td><code>350</code> <em>(<code>18</code> M2 methods)</em></td>
+            <td><code>353</code> <em>(<code>20</code> M2 methods)</em></td>
+            <td><code>357</code> <em>(<code>+4</code> Mode B preflight)</em></td>
+            <td><code>360</code> <em>(<code>23</code> M2 methods; P1/P2 &amp; CLI)</em></td>
           </tr>
           <tr>
             <td><strong>Permission Rules (<code>opencode.jsonc</code>)</strong></td>
-            <td><code>859</code> (+ <code>164</code> V2 hard policies)</td>
-            <td><code>855</code> (+ <code>175</code> V2 hard policies)</td>
-            <td><code>855</code> (+ <code>175</code> V2 hard policies; <code>0</code> active payload drift)</td>
+            <td><code>859</code> (+ <code>164</code> V2 policies)</td>
+            <td><code>855</code> (+ <code>175</code> V2 policies)</td>
+            <td><code>855</code> (+ <code>175</code> V2 policies; <code>0</code> drift)</td>
+            <td><code>894</code> (+ <code>244</code> V2 policies; <code>0</code> drift vs <code>v0.8.3</code>)</td>
           </tr>
           <tr>
             <td><strong>Immutable Baselines</strong></td>
-            <td><code>16</code> (<code>HARNESS_v0.1.0</code>–<code>v0.8.1</code>)</td>
-            <td><code>17</code> cumulative in private R&amp;D archive (<code>1</code> portable <code>HARNESS_v0.8.2</code> in public repo)</td>
-            <td><code>17</code> cumulative (<code>1</code> portable <code>HARNESS_v0.8.2</code> in public repo, untouched)</td>
+            <td><code>16</code> (<code>v0.1.0</code>–<code>v0.8.1</code>)</td>
+            <td><code>17</code> archive (<code>1</code> public)</td>
+            <td><code>17</code> archive (<code>1</code> public)</td>
+            <td><code>18</code> archive (<code>2</code> public: <code>v0.8.2</code> + <code>v0.8.3</code>)</td>
           </tr>
           <tr>
             <td><strong>Integrity-Verified Scripts</strong></td>
             <td><code>41</code></td>
-            <td><code>42</code> (added <code>bootstrap-workspace.py</code>)</td>
-            <td><code>42</code> (re-hashed in <code>scripts.json</code> after Mode B preflight fix)</td>
+            <td><code>42</code> (<code>bootstrap-workspace.py</code>)</td>
+            <td><code>42</code> (re-hashed)</td>
+            <td><code>42</code> (re-hashed for <code>v0.8.3</code>)</td>
           </tr>
         </tbody>
       </table>
@@ -576,13 +581,13 @@ python3 -B scripts/run-benchmark.py run \\
         miscited line 76 / <code>786–854</code>); (3) Section 3's "9 iterative independent adversarial audit rounds"
         were <strong>author-run adversarial review rounds</strong> using parallel reviewer agents, regression testing,
         and live OpenCode <code>v2.4.5</code> exploit testing—not unaffiliated external audits.<br>
-        • <strong>Governed <code>HARNESS_v0.8.2</code> docs (<code>RESEARCH_BASIS.md</code> &amp;
-        <code>harness/README.md</code>):</strong> Kept untouched to preserve zero active-payload drift against
-        <code>HARNESS_v0.8.2</code>. Verified venue, author, date-range (<code>2025–2026</code>), and claim-precision
-        updates for <code>RESEARCH_BASIS.md</code> and provenance wording errata for <code>harness/README.md:29,61</code>
-        are recorded in
+        • <strong>Governed <code>RESEARCH_BASIS.md</code> &amp; <code>harness/README.md</code> (resolved in
+        <code>HARNESS_v0.8.3</code>):</strong> Preserved <code>HARNESS_v0.8.2</code> retains its original sealed
+        copies; active <code>HARNESS_v0.8.3</code> syncs the verified <code>2025–2026</code> range, published
+        venues/DOIs, AgentCap/Hodoscope/Harness-RSI notes, and <code>harness/README.md</code> author-run review
+        provenance wording, recorded alongside full errata in
         <a href="${REPO}/blob/main/docs/PUBLIC_EVIDENCE_AND_CLAIM_LEDGER.md" rel="noopener"><code>docs/PUBLIC_EVIDENCE_AND_CLAIM_LEDGER.md</code></a>
-        and queued for a future human-authorized <code>HARNESS_v0.8.3</code> baseline.
+        and <a href="${REPO}/blob/main/harness/releases/v0.8.3/RELEASE_EVIDENCE.md" rel="noopener"><code>harness/releases/v0.8.3/RELEASE_EVIDENCE.md</code></a>.
       </p>
     </div>
 
@@ -594,10 +599,10 @@ python3 -B scripts/run-benchmark.py run \\
         <p><a href="${REPO}/blob/main/harness/releases/v0.8.1/M2_RELEASE_EVIDENCE.md" rel="noopener">M2_RELEASE_EVIDENCE.md &rarr;</a></p>
       </article>
       <article class="ledger-item">
-        <span class="tag tag-m1">v0.8.2 Public Release</span>
-        <h3 style="margin-top:10px;">Public Release Evidence</h3>
-        <p>External-user security upgrades, historical baseline disposition, Apache-2.0 IP compliance validation, and M2 errata (preserved verbatim).</p>
-        <p><a href="${REPO}/blob/main/harness/releases/v0.8.2/PUBLIC_RELEASE_EVIDENCE.md" rel="noopener">PUBLIC_RELEASE_EVIDENCE.md &rarr;</a></p>
+        <span class="tag tag-m1">v0.8.3 Security &amp; Maintenance</span>
+        <h3 style="margin-top:10px;">v0.8.3 &amp; v0.8.2 Release Evidence</h3>
+        <p><code>HARNESS_v0.8.3</code> P1/P2 shell/plugin/policy hardening, citation sync &amp; maintenance ledger alongside preserved <code>v0.8.2</code> portability &amp; Apache-2.0 IP record.</p>
+        <p><a href="${REPO}/blob/main/harness/releases/v0.8.3/RELEASE_EVIDENCE.md" rel="noopener">v0.8.3 RELEASE_EVIDENCE.md &rarr;</a> · <a href="${REPO}/blob/main/harness/releases/v0.8.2/PUBLIC_RELEASE_EVIDENCE.md" rel="noopener">v0.8.2 &rarr;</a></p>
       </article>
       <article class="ledger-item">
         <span class="tag tag-m2">Evidence Errata &amp; Claim Ledger</span>
@@ -649,7 +654,7 @@ python3 -B scripts/run-benchmark.py run \\
     <div class="section-head">
       <div>
         <span class="folio-label">Section 05 · Verified Literature Basis (2025–2026)</span>
-        <h2>All 21 Verified References Mapped to <em>v0.8.2 Mechanisms</em></h2>
+        <h2>All 21 Verified References Mapped to <em>v0.8.3 Mechanisms</em></h2>
       </div>
       <div class="tab-strip" role="group" aria-label="Filter research papers">
         <button type="button" class="tab-btn" data-paper-filter="all" aria-pressed="true">All (${PAPERS.length})</button>
@@ -670,11 +675,11 @@ python3 -B scripts/run-benchmark.py run \\
 
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Ref</th><th>Paper, Venue Status &amp; Canonical Links</th><th>Verified Claim &amp; Architectural Effect in <code>v0.8.2</code></th></tr></thead>
+        <thead><tr><th>Ref</th><th>Paper, Venue Status &amp; Canonical Links</th><th>Verified Claim &amp; Architectural Effect in <code>v0.8.3</code></th></tr></thead>
         <tbody>${paperRows}</tbody>
       </table>
     </div>
-    <p><a href="${REPO}/blob/main/RESEARCH_BASIS.md" rel="noopener">Read frozen HARNESS_v0.8.2 RESEARCH_BASIS.md &rarr;</a> · <a href="${REPO}/blob/main/docs/PUBLIC_EVIDENCE_AND_CLAIM_LEDGER.md" rel="noopener">Read full citation verification &amp; errata report &rarr;</a></p>
+    <p><a href="${REPO}/blob/main/RESEARCH_BASIS.md" rel="noopener">Read synced HARNESS_v0.8.3 RESEARCH_BASIS.md &rarr;</a> · <a href="${REPO}/blob/main/docs/PUBLIC_EVIDENCE_AND_CLAIM_LEDGER.md" rel="noopener">Read full citation verification &amp; errata report &rarr;</a></p>
   </div>
 </section>
 `
@@ -686,12 +691,12 @@ python3 -B scripts/run-benchmark.py run \\
     {
       file: "security.html",
       navLabel: "Security",
-      title: "Security & Honest Threat Model — OpenCode Meta-Harness (v0.8.2)",
-      description: "Three-membrane threat model (local_same_uid_ed25519), Linux bwrap:strict isolation, OpenCode V2 hard policies, author-run adversarial review provenance, Mode B preflight behavior, and private vulnerability disclosure.",
+      title: "Security & Honest Threat Model — OpenCode Meta-Harness (v0.8.3)",
+      description: "Three-membrane threat model (local_same_uid_ed25519), Linux bwrap:strict isolation, OpenCode V2 hard policies, v0.8.3 P1/P2 shell/plugin/policy hardening, author-run adversarial review provenance, and private vulnerability disclosure.",
       searchEntries: [
         { title: "Honest Threat Model (local_same_uid_ed25519)", snippet: "OS-enforced vs policy-enforced vs cryptographic tamper-evidence vs explicit non-claims.", anchor: "#threat-model", keywords: "security threat model local_same_uid_ed25519 bwrap" },
-        { title: "v0.8.2 Hardening & Mode B Publishing Security", snippet: "Fail-closed dynamic contributor guard, Mode B --live --command ask-gate fix, plugin-unloaded and non-interactive behavior.", anchor: "#v082-hardening", keywords: "local-contributor.json git push safe-fetch anti-tofu mode b ask non-interactive" },
-        { title: "Author-Run Review Provenance & Known Limitations", snippet: "Distinguishing 9 author-run adversarial review rounds from external audits; documented P2 limits and v0.8.3 candidates.", anchor: "#limitations", keywords: "limitations p2 MEM_ID_RE AST author-run review provenance" },
+        { title: "v0.8.3 & Mode B Publishing Security Hardening", snippet: "P1 line-continuation & piped-shell hardening, P2 plugin/policy fixes, fail-closed dynamic contributor guard, Mode B --live --command ask-gate fix.", anchor: "#v082-hardening", keywords: "v0.8.3 local-contributor.json git push safe-fetch anti-tofu mode b ask non-interactive" },
+        { title: "Author-Run Review Provenance & Known Limitations", snippet: "Distinguishing author-run adversarial review rounds from external audits; residual boundaries and private vulnerability reporting.", anchor: "#limitations", keywords: "limitations author-run review provenance disclosure" },
         { title: "Private Vulnerability Reporting", snippet: "GitHub Private Vulnerability Reporting and 72h / 7d response targets.", anchor: "#disclosure", keywords: "disclosure vulnerability advisory SECURITY.md" }
       ],
       body: `
@@ -709,7 +714,7 @@ python3 -B scripts/run-benchmark.py run \\
       <div class="banner-meta">
         AUTHOR-RUN REVIEWS: 9 ROUNDS<br>
         EXTERNAL AUDIT: NOT YET CONDUCTED<br>
-        TESTS: 357 (353 AT v0.8.2 TAG)<br>
+        TESTS: 360 (v0.8.3; 353 AT v0.8.2)<br>
         DISCLOSURE: PRIVATE ADVISORY
       </div>
     </div>
@@ -720,7 +725,7 @@ python3 -B scripts/run-benchmark.py run \\
   <div class="container chapter-rail-inner">
     <a href="#test-the-wall">01 · Test the Wall</a>
     <a href="#threat-model">02 · Threat Model</a>
-    <a href="#v082-hardening">03 · v0.8.2 Hardening</a>
+    <a href="#v082-hardening">03 · v0.8.3 Hardening</a>
     <a href="#limitations">04 · Limitations &amp; Disclosure</a>
   </div>
 </nav>
@@ -733,7 +738,7 @@ python3 -B scripts/run-benchmark.py run \\
         <h2>Test the Wall: <em>Six Real Commands</em></h2>
       </div>
       <p>
-        Select any real command below to inspect its exact <code>HARNESS_v0.8.2</code> verdict across OS kernel
+        Select any real command below to inspect its exact <code>HARNESS_v0.8.3</code> verdict across OS kernel
         sandboxing, OpenCode V2 policies, and Membrane 3 cryptographic boundaries.
       </p>
     </div>
@@ -741,7 +746,7 @@ python3 -B scripts/run-benchmark.py run \\
     <div class="workbench" id="wall-evaluator">
       <div class="workbench-bar">
         <span class="plate-id">Membrane 1 Policy &amp; Sandbox Evaluator</span>
-        <span class="mono" style="font-size:0.72rem;color:var(--text-muted);">855 PERMISSIONS · 175 V2 POLICIES · BWRAP:STRICT</span>
+        <span class="mono" style="font-size:0.72rem;color:var(--text-muted);">894 PERMISSIONS · 244 V2 POLICIES · BWRAP:STRICT</span>
       </div>
       <div class="wall-eval-grid">
         <div class="wall-cmd-list" role="group" aria-label="Select command to evaluate">
@@ -817,7 +822,7 @@ python3 -B scripts/run-benchmark.py run \\
         <span class="tag tag-m2">Policy &amp; Plugin Enforced</span>
         <h3 style="margin-top:10px;">OpenCode V2 + <code>harness-kernel</code></h3>
         <ul>
-          <li><code>855</code> ordered permission rules + <code>175</code> non-interactive V2 hard <code>policies</code> (cannot be overridden by "Allow always").</li>
+          <li><code>894</code> ordered permission rules + <code>244</code> non-interactive V2 hard <code>policies</code> (cannot be overridden by "Allow always").</li>
           <li>Runtime B3 nested-instruction firewall stripping untrusted <code>AGENTS.md</code>/<code>CLAUDE.md</code>.</li>
           <li>Zero-trust shell parser blocking quote/glob/brace/env/subshell evasions and workdir hijacks.</li>
           <li>Bounded publishing defaults to <code>ask</code> and fails closed on unconfigured or self-repo targets.</li>
@@ -842,18 +847,18 @@ python3 -B scripts/run-benchmark.py run \\
         the host Linux UID</strong>. An arbitrary host command manually approved by a human outside <code>bwrap</code>
         can bypass same-UID permissions or roll back an entire local directory to an earlier validly signed snapshot.
         Closing this boundary requires a separate OS service user and remote C2SP transparency cosigning (future work).<br>
-        • <strong>Plugin-unloaded &amp; non-interactive Mode B boundaries (including open <code>HARNESS_v0.8.3</code>
-        security disclosure):</strong> If <code>.opencode/plugins/harness-kernel/index.ts</code> is unloaded, static
+        • <strong>Plugin-unloaded &amp; non-interactive Mode B boundaries (hardened in <code>HARNESS_v0.8.3</code>):</strong>
+        If <code>.opencode/plugins/harness-kernel/index.ts</code> is unloaded, static
         <code>.opencode/opencode.jsonc</code> evaluates all 4 bounded publishing operations to <code>ask</code> (zero
         auto-<code>allow</code>), and non-interactive <code>opencode run</code> without <code>--auto</code> fails closed
-        on <code>ask</code> prompts. <strong>Important warning on <code>opencode run --auto</code>:</strong> author-run
-        adversarial review of frozen <code>HARNESS_v0.8.2</code> identified two P1 governed-payload defects:
-        POSIX/Bash backslash-newline (<code>\&lt;LF&gt;</code>) line continuation splits tokens across both
-        <code>harness-kernel/index.ts</code> and <code>opencode.jsonc</code> rules/<code>policies</code>, and
-        stdin-piped shells (<code>printf ... | bash</code>) bypass <code>harness-kernel</code>—downgrading hard denies
-        to <code>ask</code> (which <code>--auto</code> auto-approves). <strong>Do not run
-        <code>opencode run --auto</code> against untrusted repositories or with active GitHub credentials</strong> until
-        a human-authorized <code>HARNESS_v0.8.3</code> governed-payload security release closes these gaps.<br>
+        on <code>ask</code> prompts. <code>HARNESS_v0.8.3</code> closes both P1 governed-payload defects found in frozen
+        <code>HARNESS_v0.8.2</code> (POSIX backslash-newline <code>\\&lt;LF&gt;</code>/<code>\\&lt;CRLF&gt;</code> token
+        splitting in <code>harness-kernel</code> and piped/bare/stdin subshells <code>| bash</code>, <code>bash &lt;</code>, <code>bash &lt;&lt;</code>,
+        <code>bash -s</code> across <code>harness-kernel</code> and V2 <code>policies</code>) plus all documented P2 plugin and static policy items. <strong>Residual caution on
+        <code>opencode run --auto</code>:</strong> because <code>--auto</code> auto-approves <code>ask</code>-level
+        rules (including bounded publishing if <code>local-contributor.json</code> is configured, and non-denied host
+        commands outside <code>bwrap</code>; plugin-unloaded sessions also lack <code>harness-kernel</code>'s <code>\\&lt;LF&gt;</code> normalizer), do <strong>not</strong> run <code>opencode run --auto</code> against
+        untrusted repositories or with active GitHub credentials.<br>
         • <strong>Pre-bootstrap TOFU window:</strong> Maintainer <code>*.pub</code> keys are intentionally absent from
         the public repo. Humans <strong>must</strong> run <code>python3 -B scripts/bootstrap-workspace.py</code> before
         starting any agent session (<code>scripts/check-session-preflight.py</code> fails closed until all 3 keys exist).
@@ -866,22 +871,22 @@ python3 -B scripts/run-benchmark.py run \\
   <div class="container">
     <div class="section-head">
       <div>
-        <span class="folio-label">Section 03 · HARNESS_v0.8.2 Upgrades &amp; Mode B Preflight Remediation</span>
-        <h2>External-User Security Hardening</h2>
+        <span class="folio-label">Section 03 · HARNESS_v0.8.3 &amp; Mode B Security Hardening</span>
+        <h2>External-User &amp; Governed Security Hardening</h2>
       </div>
-      <p>Verified through <strong>nine author-run adversarial review rounds</strong> incorporating parallel reviewer agents, automated regression testing (<code>357</code> tests on <code>main</code>; <code>353</code> at <code>v0.8.2</code> tag; <code>350</code> at <code>v0.8.1</code> M2 freeze), and live OpenCode <code>v2.4.5</code> exploit verification. <strong>No unaffiliated external third-party security audit has been conducted yet.</strong></p>
+      <p>Verified through <strong>author-run adversarial review rounds</strong> (9 rounds through <code>v0.8.2</code> plus Mode B and <code>v0.8.3</code> hardening passes) incorporating parallel reviewer agents, automated regression testing (<code>360</code> tests in <code>v0.8.3</code>; <code>357</code> in PR #2; <code>353</code> at <code>v0.8.2</code> tag; <code>350</code> at <code>v0.8.1</code> M2 freeze), and live OpenCode <code>v2.4.5</code> exploit verification. <strong>No unaffiliated external third-party security audit has been conducted yet.</strong></p>
     </div>
 
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Boundary</th><th>Hardening Implemented (<code>v0.8.2</code> + Post-<code>v0.8.2</code> Mode B Preflight Fix)</th></tr></thead>
+        <thead><tr><th>Boundary</th><th>Hardening Implemented (<code>v0.8.2</code> + PR #2 + <code>HARNESS_v0.8.3</code>)</th></tr></thead>
         <tbody>
-          <tr><td><strong>External-User Publishing</strong></td><td>Eliminated hardcoded author identity; dynamic fail-closed lookup in gitignored, edit/shell-denied <code>harness/policy/local-contributor.json</code>; case-folded self-repo denial &amp; <code>--head</code> validation for every adopter.</td></tr>
-          <tr><td><strong>Mode B Live Preflight (<code>check-publish-preflight.py</code>)</strong></td><td>Remediated on <code>main</code>: unified canonical argv parser prevents option-value target/base spoofing (<code>--body "--repo=..."</code>); <code>--live --command</code> probes GitHub on explicit <code>ask</code>-gated rules and fails closed if probing did not run; removed ambient <code>_gh_login()</code> fallback; blocked unbraced <code>$VAR</code>/<code>{}</code>/TAB and missing/<code>*.key</code> <code>--body-file</code>; preserves <code>effect="ask"</code> across <code>--command</code> and <code>--check-repo</code>.</td></tr>
+          <tr><td><strong>P1 Line-Continuation &amp; Piped-Subshell Guard (<code>v0.8.3</code>)</strong></td><td><code>harness-kernel/index.ts</code> normalizes POSIX <code>\\&lt;LF&gt;</code>/<code>\\&lt;CRLF&gt;</code> outside single quotes (tracking both single and double quotes), fails closed on mid-token line-continuation obfuscation (<code>g\\&lt;LF&gt;h</code>, <code>.en\\&lt;LF&gt;v</code>), and blocks piped/bare/stdin/heredoc/<code>-s</code>/<code>source</code>/<code>exec &lt;</code>/<code>xargs</code>/ANSI-C <code>&lt;&lt;&lt;</code> subshells; OpenCode V2 <code>policies</code> hard-deny bare shells (<code>shell:bash</code>, <code>shell:sh</code>), <code>-s</code>/<code>&lt;</code> forms, and space-bounded piped shells (<code>shell:*| bash *</code>, <code>shell:*| sh *</code>) without false-positiving <code>| sha256sum</code> or <code>ls /tmp/</code>.</td></tr>
+          <tr><td><strong>P2 Plugin &amp; Static Policy Hardening (<code>v0.8.3</code>)</strong></td><td><code>assertSafeGitPushArgs</code>/<code>assertSafeGitDirChain</code> enforce <code>loadConfiguredForkOwner()</code> + self-repo &amp; gitdir-slug binding; <code>gh repo fork</code> requires <code>--clone=false</code>/<code>--remote=false</code>; blocked <code>gh repo sync</code>/<code>unarchive</code>/<code>alias</code>, flag-value desyncs (<code>-b -F -F</code>), stdin <code>-F -</code>, bundled <code>-wF.env</code>, <code>python3 -X</code>/<code>-W</code> &amp; <code>$VAR</code>/brace <code>-m</code>, attached <code>git -C</code>/<code>-c</code>, <code>+</code> force refspecs, <code>--draft=*</code>/<code>-d*</code>, <code>--attach</code>, wrapped <code>?*gh ...</code>, and <code>*$*</code> trailing denies (<code>894</code> perms / <code>244</code> policies).</td></tr>
+          <tr><td><strong>External-User Publishing &amp; Mode B Preflight</strong></td><td>Eliminated hardcoded author identity; dynamic fail-closed lookup in gitignored, edit/shell-denied <code>harness/policy/local-contributor.json</code>; canonical argv parsing prevents option-value target/base spoofing (<code>--body "--repo=..."</code>); <code>--live --command</code> probes GitHub on explicit <code>ask</code>-gated rules with fail-closed <code>require_live_platform</code>; removed ambient <code>_gh_login()</code> fallback; blocked unbraced <code>$VAR</code>/<code>{}</code>/TAB and missing/<code>*.key</code> <code>--body-file</code>; preserves <code>effect="ask"</code>.</td></tr>
           <tr><td><strong>Root-<code>.git</code> Safety</strong></td><td>Blocked <code>git push</code> outside <code>worktrees/&lt;owner&gt;__&lt;repo&gt;/&lt;slug&gt;</code> in <code>harness-kernel</code> and static <code>opencode.jsonc</code>; added <code>GIT_CEILING_DIRECTORIES</code> + fail-closed checks in <code>lab.py git</code>.</td></tr>
-          <tr><td><strong>Repo-Name Isolation</strong></td><td>Replaced overbroad <code>*meta-harness*</code> globs with path-bounded Membrane 3 state rules so clones named <code>opencode-meta-harness</code> work seamlessly while <code>~/.local/state/meta-harness/</code> remains hard-denied.</td></tr>
-          <tr><td><strong>Safe Egress (<code>safe-fetch.py</code>)</strong></td><td>Refuses <code>--out</code> inside <code>$HOME</code> or dotfiles even when <code>$HOME</code> resides under <code>/tmp/opencode</code> (blocking <code>.gitconfig</code> clobber before any network call).</td></tr>
-          <tr><td><strong>Atomic Key Init</strong></td><td><code>mh_state.py init</code> validates pinned <code>.pub</code> keys before creating directories/keys; <code>sign-approval.py init-key</code> supports shared-<code>$HOME</code> re-export with fail-closed key-ID verification.</td></tr>
+          <tr><td><strong>Repo-Name Isolation &amp; Safe Egress</strong></td><td>Path-bounded Membrane 3 state rules let clones named <code>opencode-meta-harness</code> work seamlessly while <code>~/.local/state/meta-harness/</code> remains hard-denied; <code>safe-fetch.py</code> refuses <code>--out</code> inside <code>$HOME</code> or dotfiles even under <code>/tmp/opencode</code>.</td></tr>
+          <tr><td><strong>Atomic Key Init &amp; Strict Verification</strong></td><td><code>mh_state.py init</code> validates pinned <code>.pub</code> keys before creating directories/keys; <code>verify-workspace.sh --strict</code> runs cleanly without requiring the optional private B4 eval vault (now gated on <code>--require-eval-vault</code>).</td></tr>
         </tbody>
       </table>
     </div>
@@ -902,7 +907,7 @@ python3 -B scripts/run-benchmark.py run \\
       <table>
         <thead><tr><th>Assessment Category</th><th>Conducted?</th><th>Scope &amp; Evidence</th></tr></thead>
         <tbody>
-          <tr><td><strong>Author-run adversarial testing</strong></td><td>Yes (9 rounds)</td><td>Author-directed exploit generation and remediation across <code>v0.8.1</code> M2 freeze and <code>v0.8.2</code> portability pass.</td></tr>
+          <tr><td><strong>Author-run adversarial testing</strong></td><td>Yes (9+ rounds)</td><td>Author-directed exploit generation and remediation across <code>v0.8.1</code> M2 freeze, <code>v0.8.2</code> portability pass, Mode B preflight review, and <code>HARNESS_v0.8.3</code> P1/P2 hardening.</td></tr>
           <tr><td><strong>Parallel reviewer agents</strong></td><td>Yes</td><td>Parallel <code>adversarial-reviewer</code> and <code>test-auditor</code> agent passes challenging sandbox, plugin, diagnosis, and Mode B paths.</td></tr>
           <tr><td><strong>Live empirical exploit verification</strong></td><td>Yes</td><td>Isolated <code>/tmp/opencode/</code> reproduction against live OpenCode <code>v2.4.5</code> (and isolated fake-<code>gh</code> Mode B preflight tests).</td></tr>
           <tr><td><strong>External independent security audit</strong></td><td><strong>No</strong></td><td>No unaffiliated external third-party auditor has audited this repository yet. External scrutiny is welcomed via <a href="#disclosure">Private Vulnerability Reporting</a>.</td></tr>
@@ -911,11 +916,10 @@ python3 -B scripts/run-benchmark.py run \\
     </div>
 
     <ul>
-      <li><strong>[P1 · Governed <code>HARNESS_v0.8.3</code> security candidates]</strong> (1) POSIX/Bash backslash-newline (<code>\&lt;LF&gt;</code>) line continuation splits tokens in frozen <code>HARNESS_v0.8.2</code> <code>.opencode/plugins/harness-kernel/index.ts</code> and <code>.opencode/opencode.jsonc</code> rules/<code>policies</code>, and (2) stdin-piped shells (<code>| bash</code> / <code>| sh</code>) bypass <code>harness-kernel</code>—downgrading hard denies to <code>ask</code> (unsafe under <code>opencode run --auto</code>). Requires a human-authorized <code>HARNESS_v0.8.3</code> governed-payload release to strip/reject <code>\&lt;LF&gt;</code> and harden stdin-piped shells in <code>harness-kernel</code> plus targeted <code>shell:*\\\n*</code> / <code>shell:*\\\r\n*</code> denies in V2 <code>policies</code>.</li>
-      <li><strong>[P2 · Governed <code>HARNESS_v0.8.3</code> candidates]</strong> <code>harness-kernel/index.ts</code> gaps: <code>assertSafeGitPushArgs</code> contributor/self-repo check (mitigated today by static <code>ask</code>, fail-closed <code>check-publish-preflight.py</code>, and <code>install-worktree-guard.py</code>), requiring <code>--clone=false</code>/<code>--remote=false</code> on <code>gh repo fork</code>, bundled <code>-wF.env</code> on <code>gh pr comment</code>, <code>gh alias set</code>, and <code>-Ximporttime</code>/<code>-Wmodule</code> before <code>python3 -m</code>; plus plugin-unloaded <code>opencode.jsonc</code> pattern gaps (attached <code>git -C</code>/<code>-c</code>, <code>--draft=0</code>, <code>bash -c</code> policy patterns, and <code>*$*</code> trailing denies).</li>
-      <li><code>scripts/lab.py:60</code>: unused <code>MEM_ID_RE</code> regex constant (dead code; zero runtime impact).</li>
-      <li><code>scripts/mh_diagnose.py</code>: contrived static dead-code AST duals (e.g., <code>if []:</code>, unconsumed generators) in <code>_python_c_calls_test_runner</code> (lines <code>812–870</code>, helper block <code>786–870</code>; note erratum for frozen <code>M2_RELEASE_EVIDENCE.md:77</code>).</li>
-      <li>See <a href="./roadmap.html#maintenance">Near-Term Maintenance &amp; <code>HARNESS_v0.8.3</code> Candidates</a>, <a href="${REPO}/blob/main/docs/PUBLIC_EVIDENCE_AND_CLAIM_LEDGER.md" rel="noopener">PUBLIC_EVIDENCE_AND_CLAIM_LEDGER.md</a>, and <a href="${REPO}/blob/main/SECURITY.md" rel="noopener">SECURITY.md</a> for full details.</li>
+      <li><strong>Same-UID host compromise &amp; rollback:</strong> Local Ed25519 keys share the host Linux UID; closing this boundary requires a separate OS service user and remote C2SP transparency cosigning (future work).</li>
+      <li><strong><code>opencode run --auto</code> residual scope:</strong> <code>HARNESS_v0.8.3</code> closes the <code>v0.8.2</code> P1 <code>\\&lt;LF&gt;</code> and piped-shell bypasses, but <code>--auto</code> still auto-approves <code>ask</code>-level rules (and plugin-unloaded sessions lack <code>harness-kernel</code>'s <code>\\&lt;LF&gt;</code> normalizer); never use <code>--auto</code> on untrusted repos or with active GitHub credentials.</li>
+      <li><strong>Built-in <code>webfetch</code> redirect boundary:</strong> Built-in OpenCode <code>webfetch</code> lacks native per-hop redirect SSRF revalidation; use <code>scripts/safe-fetch.py</code> for untrusted URLs.</li>
+      <li>See <a href="${REPO}/blob/main/harness/releases/v0.8.3/RELEASE_EVIDENCE.md" rel="noopener">v0.8.3 RELEASE_EVIDENCE.md</a>, <a href="${REPO}/blob/main/docs/PUBLIC_EVIDENCE_AND_CLAIM_LEDGER.md" rel="noopener">PUBLIC_EVIDENCE_AND_CLAIM_LEDGER.md</a>, and <a href="${REPO}/blob/main/SECURITY.md" rel="noopener">SECURITY.md</a> for full details.</li>
     </ul>
 
     <div class="note-rule verified" id="disclosure">
@@ -1049,7 +1053,7 @@ python3 -B scripts/run-benchmark.py run \\
       </div>
       <div style="padding:16px;">
         <div class="flight-alert" id="flight-alert" style="display:none;">
-          <strong>Governed Payload Selected:</strong> Never edit <code>harness/baseline/HARNESS_v0.8.2/</code> in place.
+          <strong>Governed Payload Selected:</strong> Never edit <code>harness/baseline/HARNESS_v0.8.3/</code> or <code>HARNESS_v0.8.2/</code> in place.
           Open a <strong>Draft PR</strong> so the maintainer coordinates the authorized successor snapshot without colliding across PRs.
         </div>
         <div class="code-block" style="margin:0;">
@@ -1100,6 +1104,7 @@ python3 -B scripts/check-workspace.py
 python3 -B scripts/sync-permissions.py --check
 python3 -B scripts/check-scripts.py
 python3 -B scripts/check-baseline.py --snapshot harness/baseline/HARNESS_v0.8.2
+python3 -B scripts/check-baseline.py --snapshot harness/baseline/HARNESS_v0.8.3
 python3 -B scripts/check-active-drift.py
 python3 -B scripts/validate-history.py
 python3 -B scripts/index-history.py --check
@@ -1121,7 +1126,7 @@ gh pr create --repo HimanshuPathak2725/opencode-meta-harness --base main --head 
       <p>
         • Edited <code>scripts/</code> &rarr; run <code>python3 -B scripts/update-script-integrity.py</code>.<br>
         • Edited <code>policy-source.json</code> or <code>opencode.jsonc</code> &rarr; run <code>python3 -B scripts/sync-permissions.py --apply &amp;&amp; python3 -B scripts/sync-permissions.py --check</code>.<br>
-        • Edited <strong>governed payload</strong> (<code>.opencode/**</code>, <code>AGENTS.md</code>, <code>ARCHITECTURE.md</code>, etc.) &rarr; <strong>never edit <code>harness/baseline/HARNESS_v0.8.2/</code> in place</strong>; open a Draft PR so the maintainer coordinates the authorized successor snapshot.
+        • Edited <strong>governed payload</strong> (<code>.opencode/**</code>, <code>AGENTS.md</code>, <code>ARCHITECTURE.md</code>, etc.) &rarr; <strong>never edit <code>harness/baseline/HARNESS_v0.8.3/</code> or <code>HARNESS_v0.8.2/</code> in place</strong>; open a Draft PR so the maintainer coordinates the authorized successor snapshot.
       </p>
     </div>
   </div>
@@ -1204,10 +1209,10 @@ gh pr create --repo HimanshuPathak2725/opencode-meta-harness --base main --head 
       file: "roadmap.html",
       navLabel: "Roadmap",
       title: "Roadmap — OpenCode Meta-Harness (Shipped vs. Open Research)",
-      description: "Transparent timeline distinguishing shipped milestones (v0.8.0, v0.8.1, v0.8.2), active maintenance candidates, and future Milestone 3+ research.",
+      description: "Transparent timeline distinguishing shipped milestones (v0.8.0, v0.8.1, v0.8.2, v0.8.3), completed hardening passes, and future Milestone 3+ research.",
       searchEntries: [
-        { title: "Shipped Milestones (v0.8.0, v0.8.1, v0.8.2)", snippet: "Milestone 1 capture, Milestone 2 offline diagnosis & retrieval, and v0.8.2 public portability.", anchor: "#shipped", keywords: "roadmap shipped v0.8.0 v0.8.1 v0.8.2 milestone 1 milestone 2" },
-        { title: "Near-Term Maintenance & HARNESS_v0.8.3 Candidates", snippet: "Author-run review items and governed v0.8.3 security/doc candidates queued cleanly without mutating frozen v0.8.2.", anchor: "#maintenance", keywords: "maintenance p1 p2 v0.8.3 harness-kernel line-continuation create-snapshot" },
+        { title: "Shipped Milestones (v0.8.0–v0.8.3)", snippet: "Milestone 1 capture, Milestone 2 offline diagnosis & retrieval, v0.8.2 public portability, and v0.8.3 P1/P2 security & maintenance.", anchor: "#shipped", keywords: "roadmap shipped v0.8.0 v0.8.1 v0.8.2 v0.8.3 milestone 1 milestone 2" },
+        { title: "Completed Hardening & Maintenance Ledger (PR #2 & v0.8.3)", snippet: "All Mode B preflight, P1/P2 governed security, citation sync, and CLI maintenance items shipped cleanly atop preserved v0.8.2.", anchor: "#maintenance", keywords: "maintenance p1 p2 v0.8.3 harness-kernel line-continuation create-snapshot" },
         { title: "Open Research Agenda (Milestone 3+)", snippet: "Live knowledge application, counterfactual attribution, capability distillation, separate-UID trust.", anchor: "#milestone-3", keywords: "milestone 3 future research roadmap" }
       ],
       body: `
@@ -1223,9 +1228,9 @@ gh pr create --repo HimanshuPathak2725/opencode-meta-harness --base main --head 
         </p>
       </div>
       <div class="banner-meta">
-        CURRENT: HARNESS_v0.8.2<br>
+        CURRENT: HARNESS_v0.8.3<br>
         SHIPPED: MILESTONES 1 &amp; 2<br>
-        MAINTENANCE: v0.8.3 QUEUE<br>
+        HARDENING: v0.8.3 SHIPPED<br>
         RESEARCH: MILESTONE 3+
       </div>
     </div>
@@ -1235,7 +1240,7 @@ gh pr create --repo HimanshuPathak2725/opencode-meta-harness --base main --head 
 <nav class="chapter-rail" aria-label="Roadmap sections">
   <div class="container chapter-rail-inner">
     <a href="#shipped">01 · Shipped Strata</a>
-    <a href="#maintenance">02 · v0.8.3 Queue</a>
+    <a href="#maintenance">02 · v0.8.3 Completed</a>
     <a href="#milestone-3">03 · Milestone 3+ Horizon</a>
   </div>
 </nav>
@@ -1247,7 +1252,7 @@ gh pr create --repo HimanshuPathak2725/opencode-meta-harness --base main --head 
         <span class="folio-label">Solid Strata · Completed &amp; Regression-Verified</span>
         <h2>Shipped Milestones</h2>
       </div>
-      <p>Every stratum below is frozen, cryptographically hashed, and verified by automated regression tests (<code>350</code> at <code>v0.8.1</code>, <code>353</code> at <code>v0.8.2</code> tag, <code>357</code> on current <code>main</code>).</p>
+      <p>Every stratum below is frozen, cryptographically hashed, and verified by automated regression tests (<code>350</code> at <code>v0.8.1</code>, <code>353</code> at <code>v0.8.2</code> tag, <code>357</code> in PR #2, <code>360</code> in <code>v0.8.3</code>).</p>
     </div>
 
     <div class="strata-timeline">
@@ -1276,18 +1281,29 @@ gh pr create --repo HimanshuPathak2725/opencode-meta-harness --base main --head 
       </article>
 
       <article class="strata-item">
-        <span class="strata-node now" aria-hidden="true"></span>
-        <span class="tag tag-m1">Current Release · v0.8.2</span>
+        <span class="strata-node" aria-hidden="true"></span>
+        <span class="tag tag-verified">Public Release · v0.8.2</span>
         <h3 style="margin-top:10px;">Public Release Portability &amp; Security</h3>
         <ul>
           <li>Identity-agnostic <code>opencode.jsonc</code> (<code>855</code> permission rules, <code>175</code> V2 hard policies, <code>ask</code>-default publishing) + fail-closed dynamic <code>local-contributor.json</code> guard.</li>
           <li>Root-<code>.git</code> push confinement &amp; <code>GIT_CEILING_DIRECTORIES</code>.</li>
-          <li>One-command <code>bootstrap-workspace.py</code> (<code>42</code> verified scripts), atomic key-init, Apache-2.0 license, CI, <code>353</code> tests at <code>v0.8.2</code> tag (<code>357</code> on <code>main</code> after Mode B preflight hardening).</li>
+          <li>One-command <code>bootstrap-workspace.py</code> (<code>42</code> verified scripts), atomic key-init, Apache-2.0 license, CI, <code>353</code> tests at <code>v0.8.2</code> tag (preserved immutable rollback baseline).</li>
+        </ul>
+      </article>
+
+      <article class="strata-item">
+        <span class="strata-node now" aria-hidden="true"></span>
+        <span class="tag tag-m1">Current Release · v0.8.3</span>
+        <h3 style="margin-top:10px;">Governed P1/P2 Security Hardening, Citation Sync &amp; Maintenance</h3>
+        <ul>
+          <li>Closed P1 POSIX <code>\\&lt;LF&gt;</code>/<code>\\&lt;CRLF&gt;</code> line-continuation (single + double quote aware) and piped/bare/stdin subshell (<code>| bash</code>, <code>bash &lt;</code>, <code>bash &lt;&lt;</code>, <code>bash -s</code>, <code>source &lt;(...)</code>, <code>xargs</code>) bypasses across <code>harness-kernel</code> and V2 <code>policies</code>.</li>
+          <li>Closed P2 <code>assertSafeGitPushArgs</code> contributor/self-repo/gitdir binding, <code>gh repo fork</code>/<code>sync</code>/<code>unarchive</code>, <code>gh alias</code>, pflag desyncs &amp; <code>-F -</code>, <code>python3 -X</code>/<code>-W</code> &amp; <code>$VAR</code> <code>-m</code>, attached <code>git -C</code>/<code>-c</code>, <code>+</code> force refspecs, <code>--draft=*</code>/<code>-d*</code>, wrapped <code>?*gh ...</code>, and <code>*$*</code> trailing denies (<code>894</code> perms / <code>244</code> V2 hard policies).</li>
+          <li>Synced governed <code>RESEARCH_BASIS.md</code> &amp; <code>harness/README.md</code>, closed <code>mh_diagnose.py</code> AST dead-code duals, added <code>create-snapshot.py</code> auto-discovery &amp; <code>verify-workspace.sh --require-eval-vault</code>, and verified <code>360/360</code> tests (<code>0</code> drift vs. <code>HARNESS_v0.8.3</code>).</li>
         </ul>
       </article>
     </div>
 
-    <div class="horizon-divider">Solid Shipped v0.8.2 &nbsp;|&nbsp; Open Future Horizon Below</div>
+    <div class="horizon-divider">Solid Shipped v0.8.3 &nbsp;|&nbsp; Open Future Horizon Below</div>
   </div>
 </section>
 
@@ -1295,32 +1311,32 @@ gh pr create --repo HimanshuPathak2725/opencode-meta-harness --base main --head 
   <div class="container">
     <div class="section-head">
       <div>
-        <span class="folio-label">Section 02 · Engineering Queue</span>
-        <h2>Near-Term Maintenance &amp; <code>HARNESS_v0.8.3</code> Candidates</h2>
+        <span class="folio-label">Section 02 · Completed Hardening Ledger</span>
+        <h2>Completed Remediation &amp; <code>HARNESS_v0.8.3</code> Delivery</h2>
       </div>
-      <p>Concrete rough edges and governed-payload items surfaced by author-run adversarial review rounds—tracked transparently without mutating frozen <code>HARNESS_v0.8.2</code>.</p>
+      <p>Every item surfaced during post-<code>v0.8.2</code> Mode B and author-run adversarial reviews has been remediated and regression-tested without altering frozen <code>HARNESS_v0.8.2</code>.</p>
     </div>
 
     <div class="index-rows">
       <div class="index-row">
-        <div class="index-row-id">DONE · MAIN</div>
+        <div class="index-row-id">DONE · PR #2</div>
         <div class="index-row-title"><code>check-publish-preflight.py</code> &amp; Mode B Preflight</div>
-        <div class="index-row-body"><p><strong>Remediated on <code>main</code> (non-governed scripts; 0 drift vs. <code>HARNESS_v0.8.2</code>):</strong> unified canonical argv parsing (eliminating option-value <code>--repo</code>/<code>--base</code> probe spoofing), fixed <code>--live --command</code> probing for <code>ask</code>-gated explicit publishing rules with fail-closed <code>require_live_platform</code>, removed ambient <code>_gh_login()</code> fallback, enforced fail-closed <code>--check-repo</code>, blocked unbraced <code>$VAR</code>/<code>{}</code>/TAB and missing/<code>*.key</code> <code>--body-file</code>, preserved <code>effect="ask"</code>, and added 4 regression tests (<code>357</code> total).</p></div>
+        <div class="index-row-body"><p><strong>Shipped in PR #2:</strong> unified canonical argv parsing (eliminating option-value <code>--repo</code>/<code>--base</code> probe spoofing), fixed <code>--live --command</code> probing for <code>ask</code>-gated explicit publishing rules with fail-closed <code>require_live_platform</code>, removed ambient <code>_gh_login()</code> fallback, enforced fail-closed <code>--check-repo</code>, blocked unbraced <code>$VAR</code>/<code>{}</code>/TAB and missing/<code>*.key</code> <code>--body-file</code>, preserved <code>effect="ask"</code>, and added 4 regression tests (<code>357</code> total).</p></div>
       </div>
       <div class="index-row">
-        <div class="index-row-id">v0.8.3 · P1</div>
-        <div class="index-row-title"><code>harness-kernel/index.ts</code> &amp; <code>opencode.jsonc</code> (Governed Security Release)</div>
-        <div class="index-row-body"><p>Requires human-authorized <code>HARNESS_v0.8.3</code> snapshot: <strong>[P1]</strong> strip/reject POSIX/Bash <code>\&lt;LF&gt;</code> line continuations and harden stdin-piped shells (<code>| bash</code> / <code>| sh</code>) in <code>harness-kernel</code> plus targeted <code>shell:*\\\n*</code> / <code>shell:*\\\r\n*</code> denies in V2 <code>policies</code>; <strong>[P2]</strong> add <code>loadConfiguredForkOwner</code> + self-repo worktree check to <code>assertSafeGitPushArgs</code>, require <code>--clone=false</code>/<code>--remote=false</code> on <code>gh repo fork</code>, harden bundled <code>-wF.env</code>, <code>gh alias set</code>, attached <code>git -C</code>/<code>-c</code>, <code>--draft=0</code>, <code>*$*</code> trailing denies, <code>FRONTIER_DISTILLED_SYSTEM</code> wording (line 119), and the <code>python3 -m</code> scan edge case.</p></div>
+        <div class="index-row-id">DONE · v0.8.3</div>
+        <div class="index-row-title"><code>harness-kernel/index.ts</code> &amp; <code>opencode.jsonc</code> (P1/P2 Governed Security)</div>
+        <div class="index-row-body"><p><strong>Shipped in <code>HARNESS_v0.8.3</code>:</strong> closed P1 POSIX <code>\\&lt;LF&gt;</code>/<code>\\&lt;CRLF&gt;</code> line-continuation token splitting and piped/bare/stdin/heredoc/<code>-s</code>/<code>source</code>/<code>xargs</code> subshells in <code>harness-kernel</code> plus scanner-compatible V2 <code>policies</code>; closed P2 <code>assertSafeGitPushArgs</code> contributor/self-repo/gitdir binding, <code>gh repo fork</code>/<code>sync</code>/<code>unarchive</code>, <code>gh alias</code>, pflag desyncs &amp; <code>-F -</code>, bundled <code>-wF.env</code>, <code>python3 -X</code>/<code>-W</code> &amp; <code>$VAR</code> <code>-m</code>, attached <code>git -C</code>/<code>-c</code>, <code>+</code> force refspecs, <code>--draft=*</code>/<code>-d*</code>, wrapped <code>?*gh ...</code>, <code>*$*</code> trailing denies, and <code>FRONTIER_DISTILLED_SYSTEM</code> (<code>894</code> perms / <code>244</code> policies).</p></div>
       </div>
       <div class="index-row">
-        <div class="index-row-id">v0.8.3 · GOV</div>
+        <div class="index-row-id">DONE · v0.8.3</div>
         <div class="index-row-title"><code>RESEARCH_BASIS.md</code> &amp; <code>harness/README.md</code> (Governed Docs)</div>
-        <div class="index-row-body"><p>Requires human-authorized <code>HARNESS_v0.8.3</code> snapshot: sync governed <code>RESEARCH_BASIS.md</code> with the verified <code>2025–2026</code> date range, peer-reviewed venues/DOIs, and AgentCap/Hodoscope precision notes, plus align <code>harness/README.md:29,61</code> review provenance wording (all documented today in <a href="./research.html#literature"><code>research.html</code></a> and <code>docs/PUBLIC_EVIDENCE_AND_CLAIM_LEDGER.md</code>).</p></div>
+        <div class="index-row-body"><p><strong>Shipped in <code>HARNESS_v0.8.3</code>:</strong> synced governed <code>RESEARCH_BASIS.md</code> with the verified <code>2025–2026</code> date range, peer-reviewed venues/DOIs, and AgentCap/Hodoscope/Harness-RSI notes, and aligned <code>harness/README.md</code> review provenance wording (preserving frozen <code>HARNESS_v0.8.2</code> untouched).</p></div>
       </div>
       <div class="index-row">
-        <div class="index-row-id">v0.8.3 · CLI</div>
-        <div class="index-row-title"><code>create-snapshot.py</code>, <code>verify-workspace.sh</code>, <code>mh_state.py</code> &amp; <code>pyproject.toml</code></div>
-        <div class="index-row-body"><p>Auto-discover <code>baseline_common.latest_snapshot(root)</code> in <code>create-snapshot.py:129</code>, separate optional <code>--require-eval-vault</code> from <code>--strict</code>, align <code>META_HARNESS_STATE_DIR</code> verifier-pin semantics, surface <code>diagnoses</code>/<code>knowledge</code> counts in human-readable <code>verify</code>, and resolve Python <code>&gt;=3.12</code> extra constraint for optional <code>[harbor]</code> in <code>uv</code> resolvers.</p></div>
+        <div class="index-row-id">DONE · v0.8.3</div>
+        <div class="index-row-title"><code>create-snapshot.py</code>, <code>verify-workspace.sh</code>, <code>mh_diagnose.py</code>, <code>mh_state.py</code> &amp; <code>pyproject.toml</code></div>
+        <div class="index-row-body"><p><strong>Shipped in <code>HARNESS_v0.8.3</code>:</strong> auto-discovered <code>latest_snapshot</code> in <code>create-snapshot.py</code>, <code>check-baseline.py</code> &amp; <code>update-script-integrity.py</code>, separated <code>--require-eval-vault</code> from <code>--strict</code> in <code>verify-workspace.sh</code>, surfaced <code>diagnoses=</code>/<code>knowledge=</code> in human-readable <code>mh_state.py verify</code>, removed unused <code>MEM_ID_RE</code> in <code>lab.py</code>, closed AST dead-code duals in <code>mh_diagnose.py</code>, and gated optional <code>[harbor]</code> on <code>python_version &gt;= '3.12'</code> (<code>360</code> total tests).</p></div>
       </div>
     </div>
   </div>

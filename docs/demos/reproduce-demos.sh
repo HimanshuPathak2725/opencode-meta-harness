@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Reproduce Demos 1, 2, and 3 of OpenCode Meta-Harness (HARNESS_v0.8.2) offline at $0.
+# Reproduce Demos 1, 2, and 3 of OpenCode Meta-Harness (HARNESS_v0.8.3) offline at $0.
 # Runs in a completely isolated temporary workspace and temporary HOME so your
 # real workstation ~/.local/state/ stores and repository working tree are untouched.
 #

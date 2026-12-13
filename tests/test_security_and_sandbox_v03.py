@@ -519,7 +519,7 @@ class TestSessionPreflightAndExperienceSeparation(unittest.TestCase):
                         "event_type": "correction.recorded",
                         "actor": "agent:build",
                         "session_id": "ses_preflight_fixture_1",
-                        "harness_version": "0.8.2",
+                        "harness_version": "0.8.3",
                         "task_id": "demo__pkg-1-fix",
                         "outcome": {"status": "blocked", "summary": "Sample recorded incident reminder."},
                         "artifacts": [],

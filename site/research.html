@@ -41,7 +41,7 @@
   </g>
 </svg>
           <span class="brand-wordmark">OpenCode <em>Meta-Harness</em></span>
-          <span class="version-folio">v0.8.2</span>
+          <span class="version-folio">v0.8.3</span>
         </a>
         <ul class="nav-links"><li><a href="./index.html">Home</a></li><li><a href="./architecture.html">Architecture</a></li><li><a href="./how-it-works.html">How It Works</a></li><li><a href="./get-started.html">Get Started</a></li><li><a href="./research.html" aria-current="page">Research</a></li><li><a href="./security.html">Security</a></li><li><a href="./contributing.html">Contributing</a></li><li><a href="./roadmap.html">Roadmap</a></li></ul>
         <div class="nav-actions">
@@ -128,7 +128,7 @@
         <span class="folio-label">Section 02 · Historical Pilot Evidence (Membranes 1 &amp; 2 Only)</span>
         <h2>Historical <code>v0.5.0</code> vs. <code>v0.6.0</code> Engineering Pilot Results</h2>
       </div>
-      <p>All numbers below come directly from frozen <code>harness/releases/v0.7.0/EVALUATION_REPORT.md</code> and raw <code>SUMMARY.json</code> artifacts. They are <strong>historical Membranes 1–2 engineering pilot evidence</strong>—not proof of M2, <code>v0.8.2</code>, or generalizable self-improvement.</p>
+      <p>All numbers below come directly from frozen <code>harness/releases/v0.7.0/EVALUATION_REPORT.md</code> and raw <code>SUMMARY.json</code> artifacts. They are <strong>historical Membranes 1–2 engineering pilot evidence</strong>—not proof of M2, <code>v0.8.3</code>, or generalizable self-improvement.</p>
     </div>
 
     <div class="note-rule ochre">
@@ -136,7 +136,7 @@
       <p>
         • <strong>Historical Membranes 1–2 pilot scope:</strong> All local paired trials compared frozen
         <strong><code>HARNESS_v0.5.0</code> vs. <code>HARNESS_v0.6.0</code></strong>—<strong>not</strong>
-        <code>HARNESS_v0.8.1</code>/<code>v0.8.2</code> and <strong>not</strong> Membrane 3 cross-session learning.<br>
+        <code>HARNESS_v0.8.1</code>–<code>v0.8.3</code> and <strong>not</strong> Membrane 3 cross-session learning.<br>
         • <strong>Experimental controls &amp; limits:</strong> Paired trials used <strong><code>k = 1</code> trial per
         arm</strong> and <strong><code>--sandbox verifier-only</code></strong> (hidden verifiers ran in
         <code>bwrap:strict --unshare-net</code>; outer agent used host provider credentials with <code>0</code>
@@ -237,7 +237,7 @@
             <td><strong>Primary scheduled result: <code>3/5</code></strong> (never advertised as 100%). Passed: <code>cad-model</code>, <code>hof-topology-interpenetration</code>, <code>mp-checkpoint-consolidation</code>. Failed/skipped: <code>1</code> upstream provider error (<code>ico-path-patch</code>: Gemini false-positive <code>provider.content-filter</code> on step 8, <code>$0.1080</code>) + <code>1</code> infra skip (<code>memcached-backdoor</code>: 2-vCPU runner vs <code>&gt;2</code> CPU task spec, <code>$0.00</code>). On <code>cad-model</code>, <code>ctx_lens</code> folded 5 handles (<code>~122.8K</code> heuristic tok freed) and restored <code>1</code> handle (<code>t15</code>).</td>
           </tr>
           <tr>
-            <td><strong>Offline CLI Demos &amp; Suite Validation</strong><br><code>HARNESS_v0.8.2</code></td>
+            <td><strong>Offline CLI Demos &amp; Suite Validation</strong><br><code>HARNESS_v0.8.3</code></td>
             <td><code>reproduce-demos.sh</code> + <code>run-benchmark.py validate-suite</code><br><strong>Offline cost: <code>$0</code></strong></td>
             <td>&mdash;</td>
             <td>3/3 M1–M2 CLI demos<br>20/20 starter-fail checks</td>
@@ -265,12 +265,12 @@
       </p>
     </div>
 
-    <div class="code-block"><div class="code-header"><span>Reproduce a paired ablation on HARNESS_v0.8.2 locally (incurs LLM provider API cost; validate-suite alone is $0)</span><button type="button" class="copy-btn">Copy</button></div><pre><code>python3 -B scripts/run-benchmark.py validate-suite --check-starter-fails  # $0 offline check
+    <div class="code-block"><div class="code-header"><span>Reproduce a paired ablation on HARNESS_v0.8.3 locally (incurs LLM provider API cost; validate-suite alone is $0)</span><button type="button" class="copy-btn">Copy</button></div><pre><code>python3 -B scripts/run-benchmark.py validate-suite --check-starter-fails  # $0 offline check
 
 python3 -B scripts/run-benchmark.py run \
-  --run-id rep-v082-ablation \
-  --arm control=harness/baseline/HARNESS_v0.8.2:strip_plugin \
-  --arm v0.8.2=harness/baseline/HARNESS_v0.8.2 \
+  --run-id rep-v083-ablation \
+  --arm control=harness/baseline/HARNESS_v0.8.3:strip_plugin \
+  --arm v0.8.3=harness/baseline/HARNESS_v0.8.3 \
   --model &lt;provider&gt;/&lt;model&gt; \
   --trials 3 --order interleaved --sandbox bwrap --resume</code></pre></div>
   </div>
@@ -293,33 +293,38 @@ python3 -B scripts/run-benchmark.py run \
             <th>Verification Metric</th>
             <th>M2 / <code>HARNESS_v0.8.1</code><br><span class="mono" style="font-size:0.72rem;">Private R&amp;D Archive</span></th>
             <th>Public Release / <code>HARNESS_v0.8.2</code><br><span class="mono" style="font-size:0.72rem;">Git Tag <code>v0.8.2</code></span></th>
-            <th>Current <code>main</code><br><span class="mono" style="font-size:0.72rem;">Post-<code>v0.8.2</code> Mode B &amp; Evidence Pass</span></th>
+            <th>PR #2<br><span class="mono" style="font-size:0.72rem;">Mode B &amp; Evidence Pass</span></th>
+            <th>Current / <code>HARNESS_v0.8.3</code><br><span class="mono" style="font-size:0.72rem;">Security &amp; Maintenance</span></th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td><strong>Automated Tests (16 modules)</strong></td>
-            <td><code>350</code> <em>(incl. <code>18</code> methods in <code>test_meta_harness_m2_v08.py</code>)</em></td>
-            <td><code>353</code> <em>(incl. <code>20</code> methods in <code>test_meta_harness_m2_v08.py</code>)</em></td>
-            <td><code>357</code> <em>(<code>+4</code> Mode B live preflight, identity &amp; spoof-resistance tests)</em></td>
+            <td><code>350</code> <em>(<code>18</code> M2 methods)</em></td>
+            <td><code>353</code> <em>(<code>20</code> M2 methods)</em></td>
+            <td><code>357</code> <em>(<code>+4</code> Mode B preflight)</em></td>
+            <td><code>360</code> <em>(<code>23</code> M2 methods; P1/P2 &amp; CLI)</em></td>
           </tr>
           <tr>
             <td><strong>Permission Rules (<code>opencode.jsonc</code>)</strong></td>
-            <td><code>859</code> (+ <code>164</code> V2 hard policies)</td>
-            <td><code>855</code> (+ <code>175</code> V2 hard policies)</td>
-            <td><code>855</code> (+ <code>175</code> V2 hard policies; <code>0</code> active payload drift)</td>
+            <td><code>859</code> (+ <code>164</code> V2 policies)</td>
+            <td><code>855</code> (+ <code>175</code> V2 policies)</td>
+            <td><code>855</code> (+ <code>175</code> V2 policies; <code>0</code> drift)</td>
+            <td><code>894</code> (+ <code>244</code> V2 policies; <code>0</code> drift vs <code>v0.8.3</code>)</td>
           </tr>
           <tr>
             <td><strong>Immutable Baselines</strong></td>
-            <td><code>16</code> (<code>HARNESS_v0.1.0</code>–<code>v0.8.1</code>)</td>
-            <td><code>17</code> cumulative in private R&amp;D archive (<code>1</code> portable <code>HARNESS_v0.8.2</code> in public repo)</td>
-            <td><code>17</code> cumulative (<code>1</code> portable <code>HARNESS_v0.8.2</code> in public repo, untouched)</td>
+            <td><code>16</code> (<code>v0.1.0</code>–<code>v0.8.1</code>)</td>
+            <td><code>17</code> archive (<code>1</code> public)</td>
+            <td><code>17</code> archive (<code>1</code> public)</td>
+            <td><code>18</code> archive (<code>2</code> public: <code>v0.8.2</code> + <code>v0.8.3</code>)</td>
           </tr>
           <tr>
             <td><strong>Integrity-Verified Scripts</strong></td>
             <td><code>41</code></td>
-            <td><code>42</code> (added <code>bootstrap-workspace.py</code>)</td>
-            <td><code>42</code> (re-hashed in <code>scripts.json</code> after Mode B preflight fix)</td>
+            <td><code>42</code> (<code>bootstrap-workspace.py</code>)</td>
+            <td><code>42</code> (re-hashed)</td>
+            <td><code>42</code> (re-hashed for <code>v0.8.3</code>)</td>
           </tr>
         </tbody>
       </table>
@@ -338,13 +343,13 @@ python3 -B scripts/run-benchmark.py run \
         miscited line 76 / <code>786–854</code>); (3) Section 3's "9 iterative independent adversarial audit rounds"
         were <strong>author-run adversarial review rounds</strong> using parallel reviewer agents, regression testing,
         and live OpenCode <code>v2.4.5</code> exploit testing—not unaffiliated external audits.<br>
-        • <strong>Governed <code>HARNESS_v0.8.2</code> docs (<code>RESEARCH_BASIS.md</code> &amp;
-        <code>harness/README.md</code>):</strong> Kept untouched to preserve zero active-payload drift against
-        <code>HARNESS_v0.8.2</code>. Verified venue, author, date-range (<code>2025–2026</code>), and claim-precision
-        updates for <code>RESEARCH_BASIS.md</code> and provenance wording errata for <code>harness/README.md:29,61</code>
-        are recorded in
+        • <strong>Governed <code>RESEARCH_BASIS.md</code> &amp; <code>harness/README.md</code> (resolved in
+        <code>HARNESS_v0.8.3</code>):</strong> Preserved <code>HARNESS_v0.8.2</code> retains its original sealed
+        copies; active <code>HARNESS_v0.8.3</code> syncs the verified <code>2025–2026</code> range, published
+        venues/DOIs, AgentCap/Hodoscope/Harness-RSI notes, and <code>harness/README.md</code> author-run review
+        provenance wording, recorded alongside full errata in
         <a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/blob/main/docs/PUBLIC_EVIDENCE_AND_CLAIM_LEDGER.md" rel="noopener"><code>docs/PUBLIC_EVIDENCE_AND_CLAIM_LEDGER.md</code></a>
-        and queued for a future human-authorized <code>HARNESS_v0.8.3</code> baseline.
+        and <a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/blob/main/harness/releases/v0.8.3/RELEASE_EVIDENCE.md" rel="noopener"><code>harness/releases/v0.8.3/RELEASE_EVIDENCE.md</code></a>.
       </p>
     </div>
 
@@ -356,10 +361,10 @@ python3 -B scripts/run-benchmark.py run \
         <p><a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/blob/main/harness/releases/v0.8.1/M2_RELEASE_EVIDENCE.md" rel="noopener">M2_RELEASE_EVIDENCE.md &rarr;</a></p>
       </article>
       <article class="ledger-item">
-        <span class="tag tag-m1">v0.8.2 Public Release</span>
-        <h3 style="margin-top:10px;">Public Release Evidence</h3>
-        <p>External-user security upgrades, historical baseline disposition, Apache-2.0 IP compliance validation, and M2 errata (preserved verbatim).</p>
-        <p><a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/blob/main/harness/releases/v0.8.2/PUBLIC_RELEASE_EVIDENCE.md" rel="noopener">PUBLIC_RELEASE_EVIDENCE.md &rarr;</a></p>
+        <span class="tag tag-m1">v0.8.3 Security &amp; Maintenance</span>
+        <h3 style="margin-top:10px;">v0.8.3 &amp; v0.8.2 Release Evidence</h3>
+        <p><code>HARNESS_v0.8.3</code> P1/P2 shell/plugin/policy hardening, citation sync &amp; maintenance ledger alongside preserved <code>v0.8.2</code> portability &amp; Apache-2.0 IP record.</p>
+        <p><a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/blob/main/harness/releases/v0.8.3/RELEASE_EVIDENCE.md" rel="noopener">v0.8.3 RELEASE_EVIDENCE.md &rarr;</a> · <a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/blob/main/harness/releases/v0.8.2/PUBLIC_RELEASE_EVIDENCE.md" rel="noopener">v0.8.2 &rarr;</a></p>
       </article>
       <article class="ledger-item">
         <span class="tag tag-m2">Evidence Errata &amp; Claim Ledger</span>
@@ -411,7 +416,7 @@ python3 -B scripts/run-benchmark.py run \
     <div class="section-head">
       <div>
         <span class="folio-label">Section 05 · Verified Literature Basis (2025–2026)</span>
-        <h2>All 21 Verified References Mapped to <em>v0.8.2 Mechanisms</em></h2>
+        <h2>All 21 Verified References Mapped to <em>v0.8.3 Mechanisms</em></h2>
       </div>
       <div class="tab-strip" role="group" aria-label="Filter research papers">
         <button type="button" class="tab-btn" data-paper-filter="all" aria-pressed="true">All (21)</button>
@@ -432,7 +437,7 @@ python3 -B scripts/run-benchmark.py run \
 
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Ref</th><th>Paper, Venue Status &amp; Canonical Links</th><th>Verified Claim &amp; Architectural Effect in <code>v0.8.2</code></th></tr></thead>
+        <thead><tr><th>Ref</th><th>Paper, Venue Status &amp; Canonical Links</th><th>Verified Claim &amp; Architectural Effect in <code>v0.8.3</code></th></tr></thead>
         <tbody><tr data-paper-cat="self-improvement"><td><code>01</code></td><td><div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px;"><strong>Meta-Harness: End-to-End Optimization of Model Harnesses</strong> <span class="tag tag-verified">Published · COLM 2026</span></div><div class="mono" style="font-size:0.74rem;color:var(--text-muted);">Yoonho Lee, Roshen Nair, Qizheng Zhang, Kangwook Lee, Omar Khattab & Chelsea Finn (Stanford / MIT / KRAFTON · arXiv v1 2026-03-30 · COLM 2026)</div><div class="paper-links"><a href="https://arxiv.org/abs/2603.28052" target="_blank" rel="noopener">arXiv:2603.28052 &#8599;</a> &middot; <a href="https://proceedings.colm.cc/paper_files/paper/2026/hash/fde1a69a5b6e554b2f1f727197d2651d-Abstract-Conference.html" target="_blank" rel="noopener">COLM 2026 &#8599;</a></div></td><td>Table 3 shows raw execution traces (56.7% best / 50.0% median) outperform scores-only (41.3%) and scores + LLM summaries (38.7%). Inspired Membrane 3 raw EpisodeRecord storage, export-trace.py, and external eval-harness.py.</td></tr>
 <tr data-paper-cat="self-improvement"><td><code>02</code></td><td><div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px;"><strong>RRSI: Regularized Recursive Self-Improvement of Agent Harnesses</strong> <span class="tag tag-m3">Preprint</span></div><div class="mono" style="font-size:0.74rem;color:var(--text-muted);">Peng Xia, Rujun Han, Zifeng Wang et al. (Google Cloud AI Research / Stanford / WUSTL / UNC · arXiv v1 2026-09-21, v3 2026-10-04)</div><div class="paper-links"><a href="https://arxiv.org/abs/2609.24972" target="_blank" rel="noopener">arXiv:2609.24972 &#8599;</a></div></td><td>Shows unregularized harness evolution overfits in-distribution; regularizing proposal/selection yields up to +4.3 pp OOD gains at 30% fewer policy tokens. Grounded diff-level leakage screening (screen-proposal.py), noise floor, and 10k task-level paired bootstrap (analyze-experiment.py).</td></tr>
 <tr data-paper-cat="self-improvement"><td><code>03</code></td><td><div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px;"><strong>Self-Evolving Agent Harness (Harness-RSI)</strong> <span class="tag tag-m3">Preprint</span></div><div class="mono" style="font-size:0.74rem;color:var(--text-muted);">Chuyang Wei, Haoxiang Guan, Minghang Zhu et al. (arXiv v1 2026-10-13 + official companion repo)</div><div class="paper-links"><a href="https://arxiv.org/abs/2610.18813" target="_blank" rel="noopener">arXiv:2610.18813 &#8599;</a> &middot; <a href="https://github.com/zgcagi/Harness-RSI/blob/main/docs/evidence-criteria.md" target="_blank" rel="noopener">Companion docs/evidence-criteria.md &#8599;</a></div></td><td>ArXiv paper formalizes interpreted vs. executable harness updates, continual PAC-learning bounds, and independent validation admission; the companion repository note (docs/evidence-criteria.md) defines the 4-dimension grading (Selection, Activation, Attribution, Improvement) implemented in analyze-experiment.py.</td></tr>
@@ -456,7 +461,7 @@ python3 -B scripts/run-benchmark.py run \
 <tr data-paper-cat="security"><td><code>21</code></td><td><div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px;"><strong>Authorization Scope & Enforcement Feedback: Explicit Authorization Scope · The Refusal Loop</strong> <span class="tag tag-m3">Preprints (2)</span></div><div class="mono" style="font-size:0.74rem;color:var(--text-muted);">Shimeng Yang et al. (Preprint, 2026-11-29) · Duo Zhou (Preprint, 2026-12-01)</div><div class="paper-links"><a href="https://arxiv.org/abs/2611.39420" target="_blank" rel="noopener">arXiv:2611.39420 &#8599;</a> &middot; <a href="https://arxiv.org/abs/2612.01151" target="_blank" rel="noopener">arXiv:2612.01151 &#8599;</a></div></td><td>Explicit authorization rules cut out-of-scope permission misses from 67–92% to 8–26%; value-leaking refusals induce unsafe workarounds (83 wrong executions across 130 faults). Grounded the 5-category non-coaching refusal taxonomy in publish_capabilities.py.</td></tr></tbody>
       </table>
     </div>
-    <p><a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/blob/main/RESEARCH_BASIS.md" rel="noopener">Read frozen HARNESS_v0.8.2 RESEARCH_BASIS.md &rarr;</a> · <a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/blob/main/docs/PUBLIC_EVIDENCE_AND_CLAIM_LEDGER.md" rel="noopener">Read full citation verification &amp; errata report &rarr;</a></p>
+    <p><a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/blob/main/RESEARCH_BASIS.md" rel="noopener">Read synced HARNESS_v0.8.3 RESEARCH_BASIS.md &rarr;</a> · <a href="https://github.com/HimanshuPathak2725/opencode-meta-harness/blob/main/docs/PUBLIC_EVIDENCE_AND_CLAIM_LEDGER.md" rel="noopener">Read full citation verification &amp; errata report &rarr;</a></p>
   </div>
 </section>
   </main>
@@ -512,7 +517,7 @@ python3 -B scripts/run-benchmark.py run \
         </div>
       </div>
       <div class="footer-bottom">
-        <span>HARNESS_v0.8.2 · Apache License 2.0 · Self-hosted OFL fonts · Zero cookies · Zero analytics</span>
+        <span>HARNESS_v0.8.3 · Apache License 2.0 · Self-hosted OFL fonts · Zero cookies · Zero analytics</span>
         <span>Milestones 1 &amp; 2 shipped · Milestone 3+ live learning = open research</span>
       </div>
     </div>

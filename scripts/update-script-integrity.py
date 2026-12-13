@@ -35,25 +35,29 @@ def sha256_file(path: Path) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", default=None, help="Workspace root.")
-    parser.add_argument("--harness-version", default="0.8.2")
+    parser.add_argument("--harness-version", default=None)
     args = parser.parse_args()
-
-    if (
-        not isinstance(args.harness_version, str)
-        or not args.harness_version.strip()
-        or not baseline_common.version_tuple(args.harness_version)
-    ):
-        print(
-            f"ERROR: invalid harness_version {args.harness_version!r}",
-            file=sys.stderr,
-        )
-        return 1
 
     raw_root = Path(args.root) if args.root else Path(__file__).resolve().parent.parent
     if raw_root.is_symlink():
         print(f"ERROR: workspace root is a symlink: {raw_root}", file=sys.stderr)
         return 1
     root = raw_root.resolve()
+    harness_version = args.harness_version
+    if harness_version is None:
+        latest = baseline_common.latest_snapshot(root)
+        harness_version = latest["version"] if latest is not None else "0.8.3"
+
+    if (
+        not isinstance(harness_version, str)
+        or not harness_version.strip()
+        or not baseline_common.version_tuple(harness_version)
+    ):
+        print(
+            f"ERROR: invalid harness_version {harness_version!r}",
+            file=sys.stderr,
+        )
+        return 1
     scripts_dir = root / "scripts"
     if scripts_dir.is_symlink() or not scripts_dir.is_dir():
         print(f"ERROR: missing or symlinked scripts directory {scripts_dir}", file=sys.stderr)
@@ -101,7 +105,7 @@ def main() -> int:
 
     manifest = {
         "schema_version": "1.0.0",
-        "harness_version": args.harness_version,
+        "harness_version": harness_version,
         "generated_at": datetime.now(timezone.utc)
         .replace(microsecond=0)
         .isoformat()

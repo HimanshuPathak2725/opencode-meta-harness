@@ -38,14 +38,14 @@ combined across the 56 historical `v0.7.0` paired trials).
 # 1. Verify suite integrity and prove all 20 starter workspaces fail hidden verifiers ($0, offline)
 python3 -B scripts/run-benchmark.py validate-suite --check-starter-fails
 
-# 2. Run a paired, interleaved benchmark comparing an ablated control arm vs. frozen HARNESS_v0.8.2
+# 2. Run a paired, interleaved benchmark comparing an ablated control arm vs. frozen HARNESS_v0.8.3
 #    (Incurs LLM provider API token costs; default --sandbox bwrap masks the host workspace root,
 #     host secrets, eval vault, and host opencode.db; export GOOGLE_GENERATIVE_AI_API_KEY for
 #     google/* models or specify another configured provider/model.)
 python3 -B scripts/run-benchmark.py run \
-  --run-id pilot-v082-ablation \
-  --arm control=harness/baseline/HARNESS_v0.8.2:strip_plugin \
-  --arm v0.8.2=harness/baseline/HARNESS_v0.8.2 \
+  --run-id pilot-v083-ablation \
+  --arm control=harness/baseline/HARNESS_v0.8.3:strip_plugin \
+  --arm v0.8.3=harness/baseline/HARNESS_v0.8.3 \
   --model <provider>/<model> \
   --trials 3 \
   --order interleaved \
@@ -53,5 +53,5 @@ python3 -B scripts/run-benchmark.py run \
 
 # 3. Generate publication-grade Markdown + JSON report (Wilson CIs, paired bootstrap, McNemar p, Audit P/R/FPR)
 python3 -B scripts/report-benchmark.py \
-  --run-dir evaluations/runs/pilot-v082-ablation
+  --run-dir evaluations/runs/pilot-v083-ablation
 ```

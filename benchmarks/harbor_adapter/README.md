@@ -2,7 +2,7 @@
 
 This adapter implements Harbor's current `BaseInstalledAgent` lifecycle (`install`,
 `configure`, `@with_prompt_template run`, `populate_context_post_run`) to run any frozen
-`HARNESS_v*` snapshot (such as `HARNESS_v0.8.2`, or historical archived baselines) on
+`HARNESS_v*` snapshot (such as `HARNESS_v0.8.3`, preserved `HARNESS_v0.8.2`, or historical archived baselines) on
 standardized public suites (**Terminal-Bench 3.0**, **SWE-bench Pro**) inside Docker,
 Daytona, Modal, or GitHub Actions Ubuntu runners.
 
@@ -19,9 +19,9 @@ WSL2 machine with Bubblewrap (`/usr/bin/bwrap`), run:
 
 ```bash
 python3 -B scripts/run-benchmark.py run \
-  --run-id pilot-v082-ablation \
-  --arm control=harness/baseline/HARNESS_v0.8.2:strip_plugin \
-  --arm v0.8.2=harness/baseline/HARNESS_v0.8.2 \
+  --run-id pilot-v083-ablation \
+  --arm control=harness/baseline/HARNESS_v0.8.3:strip_plugin \
+  --arm v0.8.3=harness/baseline/HARNESS_v0.8.3 \
   --model <provider>/<model> \
   --trials 1 --order interleaved --resume
 ```
@@ -34,11 +34,11 @@ runners are free for public repositories, while LLM provider API token costs sti
 `$5.0710` for the historical 5-task Terminal-Bench 3.0 pilot), or run directly on any Docker host:
 
 ```bash
-# Terminal-Bench 3.0 with frozen HARNESS_v0.8.2
+# Terminal-Bench 3.0 with frozen HARNESS_v0.8.3
 PYTHONPATH=. harbor run \
   -d terminal-bench/terminal-bench@3.0.0 \
   --agent-import-path benchmarks.harbor_adapter.opencode_harness_agent:OpenCodeHarnessAgent \
-  --agent-kwarg snapshot_dir=harness/baseline/HARNESS_v0.8.2 \
+  --agent-kwarg snapshot_dir=harness/baseline/HARNESS_v0.8.3 \
   -m <provider>/<model> \
   --n-concurrent 2
 

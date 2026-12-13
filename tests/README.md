@@ -1,4 +1,4 @@
-# Regression Test Suite (`v0.8.2`)
+# Regression Test Suite (`v0.8.3`)
 
 This directory contains the automated `unittest` regression suite verifying all
 workspace security boundaries, snapshot/restore integrity, single-source policy
@@ -37,7 +37,7 @@ via `tempfile.TemporaryDirectory`. Tests never mutate the active workspace
 baseline, event log, configuration, templates, scripts, or host `~/.local/state/*`
 stores. Tests run completely offline with zero live network fetches.
 
-## Coverage (357 test methods on `main` / 353 at `v0.8.2` tag across 16 modules)
+## Coverage (360 test methods in `v0.8.3` / 357 in PR #2 / 353 at `v0.8.2` tag across 16 modules)
 
 | Module | Contract Exercised |
 |---|---|
@@ -56,7 +56,7 @@ stores. Tests run completely offline with zero live network fetches.
 | `test_two_membrane_v06.py` | Single-call `lab.py exec` stdin/base64 execution, `harness-kernel` plugin tool registration, `ctx_lens` folding/restoration, spillover guard, and policy parity. |
 | `test_benchmark_v07.py` | `two_membrane_v1` SHA-256 suite validation, interleaved benchmark runner, `strip_plugin` ablation, Harbor v0.28+ `OpenCodeHarnessAgent` bundling & telemetry parsing, and statistical primitives. |
 | `test_meta_harness_m1_v08.py` | M1 trusted M3 state (`mh_state.py`), `0700`/`0600` permissions, flock concurrency, crash-safe `.tx/` recovery, Ed25519 checkpoints, live `bwrap` masking, durable `harness-spool/` capture & SIGKILL recovery, idempotent `mh_ingest.py`, parent-child linkage, DLP ordering, and `2.5 GiB` `RLIMIT_AS` OOM enforcement. |
-| `test_meta_harness_m2_v08.py` | M2 offline diagnosis (`mh_diagnose.py`), anti-contamination, authoritative root-session counting, prompt-injection quarantine, `mh_retrieve --m2-safe` negation/scope/budget guarantees, all 9 author-run adversarial review rounds (`lab.py git` kernel-overlaid sanitized `.git/config`, zero-trust `harness-kernel` shell/git/gh guards), plus `v0.8.2` portability & external-user security (`opencode-meta-harness` workspace compatibility, fail-closed dynamic `AliceDev` contributor guard, root-`.git` push & walk-up blocks, `$HOME`-under-`/tmp/opencode` `safe-fetch.py` block, atomic `mh_state.py init`, and idempotent `bootstrap-workspace.py`). |
+| `test_meta_harness_m2_v08.py` | M2 offline diagnosis (`mh_diagnose.py`), anti-contamination, authoritative root-session counting, prompt-injection quarantine, `mh_retrieve --m2-safe` negation/scope/budget guarantees, all 9 author-run adversarial review rounds (`lab.py git` kernel-overlaid sanitized `.git/config`, zero-trust `harness-kernel` shell/git/gh guards), `v0.8.2` portability & external-user security (`opencode-meta-harness` workspace compatibility, fail-closed dynamic `AliceDev` contributor guard, root-`.git` push & walk-up blocks, `$HOME`-under-`/tmp/opencode` `safe-fetch.py` block, atomic `mh_state.py init`, idempotent `bootstrap-workspace.py`), and `v0.8.3` P1/P2 hardening (`\<LF>`/`\<CRLF>` line continuations, piped/stdin/heredoc/`-s` subshells, `assertSafeGitPushArgs` contributor/self-repo checks, `gh repo fork --clone=false`/`--remote=false`, `gh alias`, bundled `-wF.env`, `python3 -BXimporttime -m`, `mh_diagnose.py` AST dead-code duals, `create-snapshot.py` auto-discovery, and `verify-workspace.sh --require-eval-vault`). |
 
 ## Honest Verification Boundaries
 
