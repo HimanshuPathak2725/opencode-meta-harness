@@ -41,7 +41,7 @@
   </g>
 </svg>
           <span class="brand-wordmark">OpenCode <em>Meta-Harness</em></span>
-          <span class="version-folio">v0.8.2</span>
+          <span class="version-folio">v0.8.3</span>
         </a>
         <ul class="nav-links"><li><a href="./index.html">Home</a></li><li><a href="./architecture.html">Architecture</a></li><li><a href="./how-it-works.html">How It Works</a></li><li><a href="./get-started.html" aria-current="page">Get Started</a></li><li><a href="./research.html">Research</a></li><li><a href="./security.html">Security</a></li><li><a href="./contributing.html">Contributing</a></li><li><a href="./roadmap.html">Roadmap</a></li></ul>
         <div class="nav-actions">
@@ -69,7 +69,8 @@
         <h1>Clean-Room Setup on <em>Linux &amp; WSL2</em></h1>
         <p class="lead">
           Clone upstream directly or unpack a SHA-256-verified standalone tarball, initialize local Ed25519 keys in one
-          command, confirm all <code>353</code> automated tests pass, and pick your entry point below.
+          command, confirm all automated tests pass (<code>360</code> in <code>v0.8.3</code>; <code>353</code> in the
+          <code>v0.8.2</code> release tarball), and pick your entry point below.
         </p>
       </div>
       <div class="banner-meta">
@@ -170,7 +171,7 @@
         </thead>
         <tbody>
           <tr><td><code>bubblewrap</code> (<code>bwrap</code>)</td><td>Linux userns enabled</td><td>Membrane 1 kernel namespace sandbox (<code>lab_exec</code>, <code>lab.py</code>, <code>sandbox-run.py</code>)</td></tr>
-          <tr><td>Python + <code>cryptography</code></td><td><code>&gt;= 3.11</code> · <code>cryptography &gt;= 42.0.0</code></td><td>All 42 workspace scripts, Ed25519 signing/verification, 353 tests <em>(Harbor extra requires Python &gt;= 3.12)</em></td></tr>
+          <tr><td>Python + <code>cryptography</code></td><td><code>&gt;= 3.11</code> · <code>cryptography &gt;= 42.0.0</code></td><td>All 42 workspace scripts, Ed25519 signing/verification, automated test suite (<code>360</code> tests in <code>v0.8.3</code>; <code>353</code> at <code>v0.8.2</code> tag) <em>(Harbor extra requires Python &gt;= 3.12)</em></td></tr>
           <tr><td>Node.js</td><td><code>&gt;= 22.18.0</code> (or <code>24+</code>)</td><td>Native TypeScript execution of <code>.opencode/plugins/harness-kernel/index.ts</code> in tests</td></tr>
           <tr><td>Git</td><td><code>&gt;= 2.35.2</code></td><td>Read-only <code>lab.py git</code>, worktrees, pre-push guards</td></tr>
           <tr><td>OpenCode V2 CLI</td><td><code>&gt;= 2.4.5</code> <em>(optional for CI/offline CLI)</em></td><td>Live interactive sessions (<code>opencode</code>)</td></tr>
@@ -188,7 +189,7 @@
         <span class="folio-label">Section 03 · Two Entry Points</span>
         <h2>Choose Your Workflow After Verification</h2>
       </div>
-      <p>Start live autonomous engineering inside OpenCode V2, or explore the offline Membrane 3 learning CLI and <code>$0</code> benchmark suite directly.</p>
+      <p>Start live autonomous engineering inside OpenCode V2, or explore the offline Membrane 3 CLI demos and suite validation (<code>$0</code> offline; live LLM benchmark runs incur provider API costs).</p>
     </div>
 
     <div class="ledger-2">
@@ -206,7 +207,7 @@ opencode
 # Inside OpenCode:
 #   /explore &lt;repo-or-question&gt;    — Mode A: sandboxed probes via lab_exec + ctx_lens
 #   /oss-start &lt;owner/repo#issue&gt;  — Mode B: isolated worktree + preflight + review
-#   /oss-review                    — independent adversarial-reviewer + test-auditor
+#   /oss-review                    — parallel adversarial-reviewer + test-auditor agents
 #   mh_retrieve                    — on-demand read-only lookup of validated lessons</code></pre></div>
         <p style="font-size:0.86rem;">
           For Mode B upstream PRs, clone the target repo into <code>repositories/&lt;owner&gt;__&lt;repo&gt;</code>
@@ -218,8 +219,8 @@ opencode
         <span class="index-num m3">02</span>
         <span class="tag tag-m3">Entry Point 2</span>
         <h3 style="margin-top:10px;">Explore the Research Architecture</h3>
-      <p class="measure">Run the offline Membrane 3 learning pipeline, inspect all 3 verified Milestone 1–2 demos, and validate the <code>$0</code> suite:</p>
-        <div class="code-block"><div class="code-header"><span>Offline Membrane 3 CLI & $0 Benchmark Validation</span><button type="button" class="copy-btn">Copy</button></div><pre><code># 1. Reproduce all 3 verified Milestone 1–2 CLI demos at $0 (isolated $HOME)
+      <p class="measure">Run the offline Membrane 3 learning pipeline, inspect all 3 verified Milestone 1–2 demos (<code>$0</code>), and validate the 20-task suite offline (<code>$0</code>; running live LLM trials incurs provider API cost):</p>
+        <div class="code-block"><div class="code-header"><span>Offline Membrane 3 CLI ($0) & Suite Integrity Validation ($0)</span><button type="button" class="copy-btn">Copy</button></div><pre><code># 1. Reproduce all 3 verified Milestone 1–2 CLI demos at $0 (isolated $HOME)
 bash docs/demos/reproduce-demos.sh
 
 # 2. Recover &amp; ingest completed OpenCode capture spools offline
@@ -291,7 +292,7 @@ python3 -B scripts/run-benchmark.py validate-suite --check-starter-fails</code><
         </div>
       </div>
       <div class="footer-bottom">
-        <span>HARNESS_v0.8.2 · Apache License 2.0 · Self-hosted OFL fonts · Zero cookies · Zero analytics</span>
+        <span>HARNESS_v0.8.3 · Apache License 2.0 · Self-hosted OFL fonts · Zero cookies · Zero analytics</span>
         <span>Milestones 1 &amp; 2 shipped · Milestone 3+ live learning = open research</span>
       </div>
     </div>

@@ -1,6 +1,6 @@
-# Verified Offline Demonstrations (`HARNESS_v0.8.2`, `$0`)
+# Verified Offline Demonstrations (`HARNESS_v0.8.3`, `$0`)
 
-These three demonstrations exercise the **actual `HARNESS_v0.8.2` Python CLI
+These three demonstrations exercise the **actual `HARNESS_v0.8.3` Python CLI
 pipeline** (`scripts/bootstrap-workspace.py`, `scripts/mh_ingest.py`,
 `scripts/mh_diagnose.py`, `scripts/mh_retrieve.py`, `scripts/mh_state.py`)
 end-to-end inside an isolated clean-room workspace and temporary `$HOME` at
@@ -8,7 +8,7 @@ end-to-end inside an isolated clean-room workspace and temporary `$HOME` at
 
 > **Epistemic transparency note:** All commands, outputs, JSON records, and
 > animated terminal frames were generated directly by executing
-> [`reproduce-demos.sh`](reproduce-demos.sh) against `HARNESS_v0.8.2`. They
+> [`reproduce-demos.sh`](reproduce-demos.sh) against `HARNESS_v0.8.3`. They
 > verify the implemented **Milestone 1** (experience capture & Ed25519 storage)
 > and **Milestone 2** (offline anti-contaminated diagnosis & read-only
 > `--m2-safe` retrieval) foundations using reproducible OpenCode V2 export

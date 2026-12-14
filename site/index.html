@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OpenCode Meta-Harness — Isolated to Execute. Built to Earn Its Memory.</title>
-  <meta name="description" content="A Three-Membrane Linux-isolated autonomous engineering harness and open cross-session learning research platform for OpenCode V2 (HARNESS_v0.8.2, Apache-2.0).">
+  <meta name="description" content="A Three-Membrane Linux-isolated autonomous engineering harness and open cross-session learning research platform for OpenCode V2 (HARNESS_v0.8.3, Apache-2.0).">
   <link rel="canonical" href="https://meta.latentbuild.me/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="OpenCode Meta-Harness — Isolated to Execute. Built to Earn Its Memory.">
-  <meta property="og:description" content="A Three-Membrane Linux-isolated autonomous engineering harness and open cross-session learning research platform for OpenCode V2 (HARNESS_v0.8.2, Apache-2.0).">
+  <meta property="og:description" content="A Three-Membrane Linux-isolated autonomous engineering harness and open cross-session learning research platform for OpenCode V2 (HARNESS_v0.8.3, Apache-2.0).">
   <meta property="og:url" content="https://meta.latentbuild.me/">
   <meta property="og:image" content="https://meta.latentbuild.me/assets/brand/social-preview.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="OpenCode Meta-Harness — Isolated to Execute. Built to Earn Its Memory.">
-  <meta name="twitter:description" content="A Three-Membrane Linux-isolated autonomous engineering harness and open cross-session learning research platform for OpenCode V2 (HARNESS_v0.8.2, Apache-2.0).">
+  <meta name="twitter:description" content="A Three-Membrane Linux-isolated autonomous engineering harness and open cross-session learning research platform for OpenCode V2 (HARNESS_v0.8.3, Apache-2.0).">
   <meta name="twitter:image" content="https://meta.latentbuild.me/assets/brand/social-preview.png">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="preload" href="./assets/fonts/newsreader-latin-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -41,7 +41,7 @@
   </g>
 </svg>
           <span class="brand-wordmark">OpenCode <em>Meta-Harness</em></span>
-          <span class="version-folio">v0.8.2</span>
+          <span class="version-folio">v0.8.3</span>
         </a>
         <ul class="nav-links"><li><a href="./index.html" aria-current="page">Home</a></li><li><a href="./architecture.html">Architecture</a></li><li><a href="./how-it-works.html">How It Works</a></li><li><a href="./get-started.html">Get Started</a></li><li><a href="./research.html">Research</a></li><li><a href="./security.html">Security</a></li><li><a href="./contributing.html">Contributing</a></li><li><a href="./roadmap.html">Roadmap</a></li></ul>
         <div class="nav-actions">
@@ -66,7 +66,7 @@
   <div class="container">
     <div class="atelier-grid">
       <div class="atelier-copy">
-        <span class="folio-label">HARNESS_v0.8.2 · OpenCode V2 · Apache-2.0</span>
+        <span class="folio-label">HARNESS_v0.8.3 · OpenCode V2 · Apache-2.0</span>
         <h1 class="atelier-headline">
           Isolated to execute.<br>
           <em>Built to earn its memory.</em>
@@ -137,7 +137,7 @@
             <div class="cutaway-stack">
               <button type="button" class="cutaway-zone z-m1" data-cutaway-zone="m1" aria-pressed="true">
                 <span class="cutaway-title">Membrane 1 · Perimeter</span>
-                <span class="cutaway-desc"><code>bwrap:strict</code> cage + 855 perms &amp; 175 V2 hard policies.</span>
+                <span class="cutaway-desc"><code>bwrap:strict</code> cage + 894 perms &amp; 244 V2 hard policies.</span>
               </button>
               <button type="button" class="cutaway-zone z-m2" data-cutaway-zone="m2" aria-pressed="false">
                 <span class="cutaway-title">Membrane 2 · Workshop</span>
@@ -151,8 +151,8 @@
                 <span class="cutaway-desc">DLP spool, offline diagnosis, Ed25519 store, <code>--m2-safe</code>.</span>
               </button>
               <button type="button" class="cutaway-zone z-future" data-cutaway-zone="future" aria-pressed="false">
-                <span class="cutaway-title">Milestone 3+ · Future</span>
-                <span class="cutaway-desc">Counterfactual attribution, distillation, live OOD evals.</span>
+                <span class="cutaway-title">Milestone 3+ · Proposed Research (Not Shipped)</span>
+                <span class="cutaway-desc">Not a 4th membrane: proposed counterfactuals, distillation &amp; live OOD evals.</span>
               </button>
             </div>
           </div>
@@ -161,7 +161,7 @@
               <strong class="cutaway-readout-title" data-zone-title>Membrane 1 · Kernel &amp; Policy Perimeter</strong>
               <span class="tag tag-m1" data-zone-tag>SHIPPED · OS + POLICY</span>
             </div>
-            <p data-zone-desc>Linux bubblewrap (--unshare-net, --clearenv, RO /, 2.5 GiB RLIMIT_AS, 0-byte B3/secret quarantine) paired with 855 ordered permission rules and 175 OpenCode V2 non-interactive hard policies.</p>
+            <p data-zone-desc>Linux bubblewrap (--unshare-net, --clearenv, RO /, 2.5 GiB RLIMIT_AS, 0-byte B3/secret quarantine) paired with 894 ordered permission rules and 244 OpenCode V2 non-interactive hard policies.</p>
             <code data-zone-files>scripts/sandbox-run.py · .opencode/opencode.jsonc · harness/policy/policy-source.json</code>
           </div>
         </div>
@@ -182,58 +182,67 @@
   </div>
 </section>
 
-<!-- ACT II: STICKY 4-BEAT SCROLL-DRIVEN ARCHITECTURAL STORY -->
+<!-- ACT II: STICKY ARCHITECTURAL STORY — THREE SHIPPED MEMBRANES + ONE OPEN RESEARCH FRONTIER -->
 <section class="story-section" id="architecture-story">
   <div class="container">
     <div class="story-intro">
-      <span class="folio-label">Scroll Choreography · Four Architectural Strata</span>
-      <h2>One Monolith. Four <em>Distinct Guarantees.</em></h2>
+      <span class="folio-label">Scroll Choreography · Implemented Architecture vs. Open Frontier</span>
+      <h2>Three Shipped Membranes. <em>One Open Research Frontier.</em></h2>
     </div>
 
     <div class="story-shell" id="story-shell">
       <div class="story-beats">
         <article class="story-beat is-active" data-story-beat="0">
           <span class="beat-num">01</span>
-          <span class="tag tag-m1">Membrane 1 · Kernel Cage</span>
+          <span class="tag tag-m1">Implemented · Membrane 1 (Kernel &amp; Policy Perimeter)</span>
           <h3>Hard boundaries live in the OS, not the prompt.</h3>
           <p>
-            Every shell command runs inside Linux <code>bwrap:strict</code> with zero network, read-only host
-            <code>/</code>, and 0-byte quarantine over secrets and nested <code>AGENTS.md</code>.
+            Sandboxed tools (<code>lab_exec</code>, <code>lab.py</code>, <code>sandbox-run.py</code>) execute inside
+            Linux <code>bwrap:strict</code> with zero network, read-only host <code>/</code>, and 0-byte quarantine
+            over secrets and nested <code>AGENTS.md</code>. Host OpenCode sessions enforce <code>894</code> permission
+            rules and <code>244</code> non-interactive V2 hard policies.
           </p>
-          <p class="beat-meta">scripts/sandbox-run.py · 855 perms · 175 hard policies</p>
+          <p class="beat-meta">Status: Implemented &amp; verified · scripts/sandbox-run.py · .opencode/opencode.jsonc</p>
         </article>
 
         <article class="story-beat" data-story-beat="1">
           <span class="beat-num m2">02</span>
-          <span class="tag tag-m2">Membrane 2 · Reversible Workshop</span>
+          <span class="tag tag-m2">Implemented · Membrane 2 (Reversible Workshop)</span>
           <h3>Fluid experimentation without context collapse.</h3>
           <p>
-            Inside the chamber, <code>lab_exec</code> filters bulky output at the source while <code>ctx_lens</code>
-            folds long logs into 1-line notes—restorable verbatim from the session DB anytime.
+            Inside the chamber, <code>lab_exec</code> filters bulky output at the source (driving our historical
+            <code>v0.7.0</code> pilot reductions) while <code>ctx_lens</code> provides non-destructive outgoing-context
+            folding over tool handles without mutating the persisted session DB—live-demonstrated on
+            <code>cad-model</code>, though <strong>not</strong> benchmark-attributed (<code>ctx_lens_calls = 0</code> in
+            paired <code>two_membrane_v1</code>).
           </p>
-          <p class="beat-meta">.opencode/plugins/harness-kernel/index.ts · 100% lossless</p>
+          <p class="beat-meta">Status: Implemented &amp; demonstrated (not benchmark-attributed) · harness-kernel/index.ts</p>
         </article>
 
         <article class="story-beat" data-story-beat="2">
           <span class="beat-num m3">03</span>
-          <span class="tag tag-m3">Membrane 3 · Air-Gapped Brick Archive</span>
+          <span class="tag tag-m3">Implemented · Membrane 3 (Milestones 1–2 Store)</span>
           <h3>Memory sits behind a physical 0700 wall.</h3>
           <p>
             Agents cannot read or edit <code>~/.local/state/meta-harness/</code>. Offline diagnosis filters out
-            timeouts and injections, sealing lessons in Ed25519 brick only after two independent sessions.
+            timeouts and injections, sealing lessons in Ed25519 brick only after two independent root sessions, and
+            exposing validated units read-only via <code>mh_retrieve --m2-safe</code>.
           </p>
-          <p class="beat-meta">mh_ingest.py · mh_diagnose.py · mh_retrieve --m2-safe</p>
+          <p class="beat-meta">Status: Implemented &amp; offline-verified · mh_ingest.py · mh_diagnose.py · mh_retrieve --m2-safe</p>
         </article>
 
-        <article class="story-beat" data-story-beat="3">
-          <span class="beat-num future">04</span>
-          <span class="tag tag-future">Milestone 3+ · Open Research Horizon</span>
-          <h3>Solid stone today. Dashed blueprint for what comes next.</h3>
+        <div class="story-frontier-sep">Above: Three Shipped Membranes (v0.8.3) &mdash; Below: Proposed Future Research (Unimplemented)</div>
+
+        <article class="story-beat story-beat-future" data-story-beat="3">
+          <span class="beat-num future">&rarr;</span>
+          <span class="tag tag-future">Proposed Future Research · Milestone 3+ (Not a Shipped Membrane)</span>
+          <h3>Solid stone today. Dashed blueprint for what remains unproven.</h3>
           <p>
-            Live cross-session task improvement is never assumed—it is our open research frontier for counterfactual
-            attribution, automated tool distillation, and multi-trial external benchmarks.
+            Milestone 3+ is <strong>not</strong> a fourth shipped membrane and live cross-session task improvement is
+            <strong>not</strong> claimed. Automatic injection, counterfactual attribution, capability distillation, and
+            multi-trial (<code>k &gt;= 3</code>) external benchmarks remain open future research.
           </p>
-          <p class="beat-meta">EVOLUTION_PROTOCOL.md · k &gt;= 3 paired ablations</p>
+          <p class="beat-meta">Status: Proposed future research · EVOLUTION_PROTOCOL.md · k &gt;= 3 paired ablations</p>
         </article>
       </div>
 
@@ -241,11 +250,11 @@
       <div class="story-sticky-col">
         <div class="story-stage-frame" id="story-stage" data-active-beat="0">
           <div class="story-stage-bar">
-            <div class="story-nav" role="group" aria-label="Jump to architectural beat">
-              <button type="button" data-story-jump="0" aria-pressed="true">01 Cage</button>
-              <button type="button" data-story-jump="1" aria-pressed="false">02 Workshop</button>
-              <button type="button" data-story-jump="2" aria-pressed="false">03 Archive</button>
-              <button type="button" data-story-jump="3" aria-pressed="false">04 Horizon</button>
+            <div class="story-nav" role="group" aria-label="Jump to architectural section">
+              <button type="button" data-story-jump="0" aria-pressed="true">M1 Cage</button>
+              <button type="button" data-story-jump="1" aria-pressed="false">M2 Workshop</button>
+              <button type="button" data-story-jump="2" aria-pressed="false">M3 Archive</button>
+              <button type="button" data-story-jump="3" aria-pressed="false">Future M3+</button>
             </div>
             <a href="./architecture.html" class="mono" style="font-size:0.71rem;">Full Spec &rarr;</a>
           </div>
@@ -312,7 +321,7 @@
             <div class="st-tel-row" data-tel-beat="1">
               <span class="mono" style="color:var(--m2-ink);">CTX_LENS</span>
               <div class="st-ctx-bar"><i id="st-ctx-fill"></i></div>
-              <span class="mono" id="st-ctx-label">41.2K / 164.0K tok · lossless</span>
+              <span class="mono" id="st-ctx-label">Illustrative sim · ~122.8K est. freed (cad-model)</span>
             </div>
             <div class="st-tel-row" data-tel-beat="2">
               <span class="mono" style="color:var(--m3-ink);">MEMBRANE 3</span>
@@ -320,7 +329,7 @@
             </div>
             <div class="st-tel-row" data-tel-beat="3">
               <span class="mono" style="color:var(--future-ink);">MILESTONE 3+</span>
-              <span class="mono">Solid = verified v0.8.2 · Dashed = counterfactuals &amp; distillation</span>
+              <span class="mono">Solid = verified v0.8.3 · Dashed = counterfactuals &amp; distillation</span>
             </div>
           </div>
         </div>
@@ -416,31 +425,39 @@
   </div>
 </section>
 
-<!-- ACT V: GIANT PROOF NUMERALS & QUIET CLOSING INVITATION -->
+<!-- ACT V: VERIFIED PROOF NUMERALS & QUIET CLOSING INVITATION -->
 <section class="section section-tinted" id="proof">
   <div class="container">
     <div class="proof-band">
       <div class="proof-cell">
-        <div class="proof-num">353</div>
-        <div class="proof-label">Automated regression tests</div>
+        <div class="proof-num">360</div>
+        <div class="proof-label">Automated tests (v0.8.3; 353 at v0.8.2)</div>
       </div>
       <div class="proof-cell">
-        <div class="proof-num">9</div>
-        <div class="proof-label">Adversarial audits (0 P0 / 0 P1)</div>
+        <div class="proof-num">9+</div>
+        <div class="proof-label">Author-run adversarial review rounds*</div>
       </div>
       <div class="proof-cell">
         <div class="proof-num">&minus;17.1%</div>
-        <div class="proof-label">Frontier cost* (Membranes 1–2)</div>
+        <div class="proof-label">Historical frontier cost pilot&dagger;</div>
       </div>
       <div class="proof-cell">
         <div class="proof-num">$0</div>
-        <div class="proof-label">20-task offline eval suite</div>
+        <div class="proof-label">Offline CLI demos &amp; suite validation&ddagger;</div>
       </div>
     </div>
     <p class="proof-caveat">
-      *Paired <code>v0.7.x</code> Membranes 1–2 pilot (<code>8/8</code> wins, <code>p=0.0078</code>, <code>k=1</code>,
-      <code>--sandbox verifier-only</code>). Live Milestone 3+ cross-session performance lift has not yet been measured
-      &mdash; <a href="./research.html#empirical-evidence">read full empirical evidence &amp; caveats &rarr;</a>
+      *Author-run adversarial review rounds (9 rounds through <code>v0.8.2</code> plus Mode B and <code>v0.8.3</code>
+      hardening passes) using parallel reviewer agents, regression testing, and live OpenCode
+      <code>v2.4.5</code> exploit verification (no unaffiliated external third-party security audit conducted yet).
+      &dagger;Historical <code>v0.5.0</code> vs. <code>v0.6.0</code> Membranes 1–2
+      pilot (<code>8/8</code> paired cost &amp; token wins, exact two-sided sign test <code>p = 0.0078</code>,
+      <code>k = 1</code>, <code>--sandbox verifier-only</code>, <code>ctx_lens_calls = 0</code>; <strong>not</strong>
+      proof of <code>v0.8.3</code> or Milestone 3+ learning). &ddagger;Offline M1/M2 demos
+      (<code>reproduce-demos.sh</code>) and <code>validate-suite</code> cost <code>$0</code>; running the historical
+      paid LLM evaluations cost <code>$4.2082</code> (<code>~$4.21</code>) for <code>two_membrane_v1</code> and
+      <code>$5.0710</code> for the Terminal-Bench 3.0 pilot (<code>3/5</code> scheduled tasks passed) &mdash;
+      <a href="./research.html#empirical-evidence">read full empirical evidence, cost breakdown &amp; caveats &rarr;</a>
     </p>
 
     <div class="closing-spread">
@@ -509,7 +526,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>HARNESS_v0.8.2 · Apache License 2.0 · Self-hosted OFL fonts · Zero cookies · Zero analytics</span>
+        <span>HARNESS_v0.8.3 · Apache License 2.0 · Self-hosted OFL fonts · Zero cookies · Zero analytics</span>
         <span>Milestones 1 &amp; 2 shipped · Milestone 3+ live learning = open research</span>
       </div>
     </div>

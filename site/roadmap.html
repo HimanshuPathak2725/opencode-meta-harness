@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Roadmap — OpenCode Meta-Harness (Shipped vs. Open Research)</title>
-  <meta name="description" content="Transparent timeline distinguishing shipped milestones (v0.8.0, v0.8.1, v0.8.2), active maintenance candidates, and future Milestone 3+ research.">
+  <meta name="description" content="Transparent timeline distinguishing shipped milestones (v0.8.0, v0.8.1, v0.8.2, v0.8.3), completed hardening passes, and future Milestone 3+ research.">
   <link rel="canonical" href="https://meta.latentbuild.me/roadmap.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Roadmap — OpenCode Meta-Harness (Shipped vs. Open Research)">
-  <meta property="og:description" content="Transparent timeline distinguishing shipped milestones (v0.8.0, v0.8.1, v0.8.2), active maintenance candidates, and future Milestone 3+ research.">
+  <meta property="og:description" content="Transparent timeline distinguishing shipped milestones (v0.8.0, v0.8.1, v0.8.2, v0.8.3), completed hardening passes, and future Milestone 3+ research.">
   <meta property="og:url" content="https://meta.latentbuild.me/roadmap.html">
   <meta property="og:image" content="https://meta.latentbuild.me/assets/brand/social-preview.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Roadmap — OpenCode Meta-Harness (Shipped vs. Open Research)">
-  <meta name="twitter:description" content="Transparent timeline distinguishing shipped milestones (v0.8.0, v0.8.1, v0.8.2), active maintenance candidates, and future Milestone 3+ research.">
+  <meta name="twitter:description" content="Transparent timeline distinguishing shipped milestones (v0.8.0, v0.8.1, v0.8.2, v0.8.3), completed hardening passes, and future Milestone 3+ research.">
   <meta name="twitter:image" content="https://meta.latentbuild.me/assets/brand/social-preview.png">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="preload" href="./assets/fonts/newsreader-latin-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -41,7 +41,7 @@
   </g>
 </svg>
           <span class="brand-wordmark">OpenCode <em>Meta-Harness</em></span>
-          <span class="version-folio">v0.8.2</span>
+          <span class="version-folio">v0.8.3</span>
         </a>
         <ul class="nav-links"><li><a href="./index.html">Home</a></li><li><a href="./architecture.html">Architecture</a></li><li><a href="./how-it-works.html">How It Works</a></li><li><a href="./get-started.html">Get Started</a></li><li><a href="./research.html">Research</a></li><li><a href="./security.html">Security</a></li><li><a href="./contributing.html">Contributing</a></li><li><a href="./roadmap.html" aria-current="page">Roadmap</a></li></ul>
         <div class="nav-actions">
@@ -73,9 +73,9 @@
         </p>
       </div>
       <div class="banner-meta">
-        CURRENT: HARNESS_v0.8.2<br>
+        CURRENT: HARNESS_v0.8.3<br>
         SHIPPED: MILESTONES 1 &amp; 2<br>
-        MAINTENANCE: v0.8.3 QUEUE<br>
+        HARDENING: v0.8.3 SHIPPED<br>
         RESEARCH: MILESTONE 3+
       </div>
     </div>
@@ -85,7 +85,7 @@
 <nav class="chapter-rail" aria-label="Roadmap sections">
   <div class="container chapter-rail-inner">
     <a href="#shipped">01 · Shipped Strata</a>
-    <a href="#maintenance">02 · v0.8.3 Queue</a>
+    <a href="#maintenance">02 · v0.8.3 Completed</a>
     <a href="#milestone-3">03 · Milestone 3+ Horizon</a>
   </div>
 </nav>
@@ -94,10 +94,10 @@
   <div class="container">
     <div class="section-head">
       <div>
-        <span class="folio-label">Solid Strata · Completed &amp; Independently Verified</span>
+        <span class="folio-label">Solid Strata · Completed &amp; Regression-Verified</span>
         <h2>Shipped Milestones</h2>
       </div>
-      <p>Every stratum below is frozen, cryptographically hashed, and backed by <code>353</code> automated tests.</p>
+      <p>Every stratum below is frozen, cryptographically hashed, and verified by automated regression tests (<code>350</code> at <code>v0.8.1</code>, <code>353</code> at <code>v0.8.2</code> tag, <code>357</code> in PR #2, <code>360</code> in <code>v0.8.3</code>).</p>
     </div>
 
     <div class="strata-timeline">
@@ -121,23 +121,34 @@
           <li>Deterministic offline diagnosis &amp; anti-contaminated <code>KnowledgeUnit</code> lifecycle (<code>mh_diagnose.py</code>).</li>
           <li>Read-only, negation-aware <code>mh_retrieve --m2-safe</code> tool.</li>
           <li>Kernel-overlaid allowlist-only sanitized <code>lab.py git</code> &amp; zero-trust shell/git/gh guards.</li>
-          <li>9 independent adversarial audit rounds (<code>0 P0</code>, <code>0 P1</code>).</li>
+          <li>Nine author-run adversarial review rounds incorporating parallel reviewer agents, regression testing (<code>350</code> tests, <code>859</code> permission rules, <code>164</code> V2 hard policies, <code>41</code> scripts, <code>16</code> baselines), and live exploit verification (<code>0 P0 / 0 P1</code>).</li>
+        </ul>
+      </article>
+
+      <article class="strata-item">
+        <span class="strata-node" aria-hidden="true"></span>
+        <span class="tag tag-verified">Public Release · v0.8.2</span>
+        <h3 style="margin-top:10px;">Public Release Portability &amp; Security</h3>
+        <ul>
+          <li>Identity-agnostic <code>opencode.jsonc</code> (<code>855</code> permission rules, <code>175</code> V2 hard policies, <code>ask</code>-default publishing) + fail-closed dynamic <code>local-contributor.json</code> guard.</li>
+          <li>Root-<code>.git</code> push confinement &amp; <code>GIT_CEILING_DIRECTORIES</code>.</li>
+          <li>One-command <code>bootstrap-workspace.py</code> (<code>42</code> verified scripts), atomic key-init, Apache-2.0 license, CI, <code>353</code> tests at <code>v0.8.2</code> tag (preserved immutable rollback baseline).</li>
         </ul>
       </article>
 
       <article class="strata-item">
         <span class="strata-node now" aria-hidden="true"></span>
-        <span class="tag tag-m1">Current Release · v0.8.2</span>
-        <h3 style="margin-top:10px;">Public Release Portability &amp; Security</h3>
+        <span class="tag tag-m1">Current Release · v0.8.3</span>
+        <h3 style="margin-top:10px;">Governed P1/P2 Security Hardening, Citation Sync &amp; Maintenance</h3>
         <ul>
-          <li>Identity-agnostic <code>opencode.jsonc</code> (<code>ask</code>-default publishing) + fail-closed dynamic <code>local-contributor.json</code> guard.</li>
-          <li>Root-<code>.git</code> push confinement &amp; <code>GIT_CEILING_DIRECTORIES</code>.</li>
-          <li>One-command <code>bootstrap-workspace.py</code>, atomic key-init, Apache-2.0 license, CI, <code>353</code> tests.</li>
+          <li>Closed P1 POSIX <code>\&lt;LF&gt;</code>/<code>\&lt;CRLF&gt;</code> line-continuation (single + double quote aware) and piped/bare/stdin subshell (<code>| bash</code>, <code>bash &lt;</code>, <code>bash &lt;&lt;</code>, <code>bash -s</code>, <code>source &lt;(...)</code>, <code>xargs</code>) bypasses across <code>harness-kernel</code> and V2 <code>policies</code>.</li>
+          <li>Closed P2 <code>assertSafeGitPushArgs</code> contributor/self-repo/gitdir binding, <code>gh repo fork</code>/<code>sync</code>/<code>unarchive</code>, <code>gh alias</code>, pflag desyncs &amp; <code>-F -</code>, <code>python3 -X</code>/<code>-W</code> &amp; <code>$VAR</code> <code>-m</code>, attached <code>git -C</code>/<code>-c</code>, <code>+</code> force refspecs, <code>--draft=*</code>/<code>-d*</code>, wrapped <code>?*gh ...</code>, and <code>*$*</code> trailing denies (<code>894</code> perms / <code>244</code> V2 hard policies).</li>
+          <li>Synced governed <code>RESEARCH_BASIS.md</code> &amp; <code>harness/README.md</code>, closed <code>mh_diagnose.py</code> AST dead-code duals, added <code>create-snapshot.py</code> auto-discovery &amp; <code>verify-workspace.sh --require-eval-vault</code>, and verified <code>360/360</code> tests (<code>0</code> drift vs. <code>HARNESS_v0.8.3</code>).</li>
         </ul>
       </article>
     </div>
 
-    <div class="horizon-divider">Solid Shipped v0.8.2 &nbsp;|&nbsp; Open Future Horizon Below</div>
+    <div class="horizon-divider">Solid Shipped v0.8.3 &nbsp;|&nbsp; Open Future Horizon Below</div>
   </div>
 </section>
 
@@ -145,32 +156,32 @@
   <div class="container">
     <div class="section-head">
       <div>
-        <span class="folio-label">Section 02 · Engineering Queue</span>
-        <h2>Near-Term Maintenance (<code>v0.8.3</code> Candidates)</h2>
+        <span class="folio-label">Section 02 · Completed Hardening Ledger</span>
+        <h2>Completed Remediation &amp; <code>HARNESS_v0.8.3</code> Delivery</h2>
       </div>
-      <p>Concrete rough edges and inconsistencies discovered transparently during our own independent audits—queued cleanly rather than hidden.</p>
+      <p>Every item surfaced during post-<code>v0.8.2</code> Mode B and author-run adversarial reviews has been remediated and regression-tested without altering frozen <code>HARNESS_v0.8.2</code>.</p>
     </div>
 
     <div class="index-rows">
       <div class="index-row">
-        <div class="index-row-id">FIX · 01</div>
-        <div class="index-row-title"><code>check-publish-preflight.py:280</code></div>
-        <div class="index-row-body"><p>Update <code>--live --command</code> gate from <code>pre_eff == "allow"</code> to <code>pre_eff in {"allow", "ask"}</code> matching <code>v0.8.2</code>'s safer <code>ask</code>-default publishing rules.</p></div>
+        <div class="index-row-id">DONE · PR #2</div>
+        <div class="index-row-title"><code>check-publish-preflight.py</code> &amp; Mode B Preflight</div>
+        <div class="index-row-body"><p><strong>Shipped in PR #2:</strong> unified canonical argv parsing (eliminating option-value <code>--repo</code>/<code>--base</code> probe spoofing), fixed <code>--live --command</code> probing for <code>ask</code>-gated explicit publishing rules with fail-closed <code>require_live_platform</code>, removed ambient <code>_gh_login()</code> fallback, enforced fail-closed <code>--check-repo</code>, blocked unbraced <code>$VAR</code>/<code>{}</code>/TAB and missing/<code>*.key</code> <code>--body-file</code>, preserved <code>effect="ask"</code>, and added 4 regression tests (<code>357</code> total).</p></div>
       </div>
       <div class="index-row">
-        <div class="index-row-id">FIX · 02</div>
-        <div class="index-row-title"><code>create-snapshot.py:129</code></div>
-        <div class="index-row-body"><p>Auto-discover <code>baseline_common.latest_snapshot(root)</code> as the default <code>--from-manifest</code> instead of archived <code>HARNESS_v0.1.0</code>.</p></div>
+        <div class="index-row-id">DONE · v0.8.3</div>
+        <div class="index-row-title"><code>harness-kernel/index.ts</code> &amp; <code>opencode.jsonc</code> (P1/P2 Governed Security)</div>
+        <div class="index-row-body"><p><strong>Shipped in <code>HARNESS_v0.8.3</code>:</strong> closed P1 POSIX <code>\&lt;LF&gt;</code>/<code>\&lt;CRLF&gt;</code> line-continuation token splitting and piped/bare/stdin/heredoc/<code>-s</code>/<code>source</code>/<code>xargs</code> subshells in <code>harness-kernel</code> plus scanner-compatible V2 <code>policies</code>; closed P2 <code>assertSafeGitPushArgs</code> contributor/self-repo/gitdir binding, <code>gh repo fork</code>/<code>sync</code>/<code>unarchive</code>, <code>gh alias</code>, pflag desyncs &amp; <code>-F -</code>, bundled <code>-wF.env</code>, <code>python3 -X</code>/<code>-W</code> &amp; <code>$VAR</code> <code>-m</code>, attached <code>git -C</code>/<code>-c</code>, <code>+</code> force refspecs, <code>--draft=*</code>/<code>-d*</code>, wrapped <code>?*gh ...</code>, <code>*$*</code> trailing denies, and <code>FRONTIER_DISTILLED_SYSTEM</code> (<code>894</code> perms / <code>244</code> policies).</p></div>
       </div>
       <div class="index-row">
-        <div class="index-row-id">FIX · 03</div>
-        <div class="index-row-title"><code>harness-kernel/index.ts:119</code></div>
-        <div class="index-row-body"><p>Update <code>FRONTIER_DISTILLED_SYSTEM</code> wording from "Two-Membrane" to "Three-Membrane", list <code>mh_retrieve</code> alongside <code>lab_exec</code>/<code>ctx_lens</code>, and close the P2 <code>python3 -m</code> flag scan edge case.</p></div>
+        <div class="index-row-id">DONE · v0.8.3</div>
+        <div class="index-row-title"><code>RESEARCH_BASIS.md</code> &amp; <code>harness/README.md</code> (Governed Docs)</div>
+        <div class="index-row-body"><p><strong>Shipped in <code>HARNESS_v0.8.3</code>:</strong> synced governed <code>RESEARCH_BASIS.md</code> with the verified <code>2025–2026</code> date range, peer-reviewed venues/DOIs, and AgentCap/Hodoscope/Harness-RSI notes, and aligned <code>harness/README.md</code> review provenance wording (preserving frozen <code>HARNESS_v0.8.2</code> untouched).</p></div>
       </div>
       <div class="index-row">
-        <div class="index-row-id">FIX · 04</div>
-        <div class="index-row-title"><code>verify-workspace.sh</code>, <code>mh_state.py</code> &amp; <code>pyproject.toml</code></div>
-        <div class="index-row-body"><p>Separate optional <code>--require-eval-vault</code> from <code>--strict</code>, align <code>META_HARNESS_STATE_DIR</code> verifier-pin semantics, surface <code>diagnoses</code>/<code>knowledge</code> counts in human-readable <code>verify</code>, and resolve Python <code>&gt;=3.12</code> extra constraint for optional <code>[harbor]</code> in <code>uv</code> resolvers.</p></div>
+        <div class="index-row-id">DONE · v0.8.3</div>
+        <div class="index-row-title"><code>create-snapshot.py</code>, <code>verify-workspace.sh</code>, <code>mh_diagnose.py</code>, <code>mh_state.py</code> &amp; <code>pyproject.toml</code></div>
+        <div class="index-row-body"><p><strong>Shipped in <code>HARNESS_v0.8.3</code>:</strong> auto-discovered <code>latest_snapshot</code> in <code>create-snapshot.py</code>, <code>check-baseline.py</code> &amp; <code>update-script-integrity.py</code>, separated <code>--require-eval-vault</code> from <code>--strict</code> in <code>verify-workspace.sh</code>, surfaced <code>diagnoses=</code>/<code>knowledge=</code> in human-readable <code>mh_state.py verify</code>, removed unused <code>MEM_ID_RE</code> in <code>lab.py</code>, closed AST dead-code duals in <code>mh_diagnose.py</code>, and gated optional <code>[harbor]</code> on <code>python_version &gt;= '3.12'</code> (<code>360</code> total tests).</p></div>
       </div>
     </div>
   </div>
@@ -267,7 +278,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>HARNESS_v0.8.2 · Apache License 2.0 · Self-hosted OFL fonts · Zero cookies · Zero analytics</span>
+        <span>HARNESS_v0.8.3 · Apache License 2.0 · Self-hosted OFL fonts · Zero cookies · Zero analytics</span>
         <span>Milestones 1 &amp; 2 shipped · Milestone 3+ live learning = open research</span>
       </div>
     </div>

@@ -41,7 +41,7 @@
   </g>
 </svg>
           <span class="brand-wordmark">OpenCode <em>Meta-Harness</em></span>
-          <span class="version-folio">v0.8.2</span>
+          <span class="version-folio">v0.8.3</span>
         </a>
         <ul class="nav-links"><li><a href="./index.html">Home</a></li><li><a href="./architecture.html">Architecture</a></li><li><a href="./how-it-works.html">How It Works</a></li><li><a href="./get-started.html">Get Started</a></li><li><a href="./research.html">Research</a></li><li><a href="./security.html">Security</a></li><li><a href="./contributing.html" aria-current="page">Contributing</a></li><li><a href="./roadmap.html">Roadmap</a></li></ul>
         <div class="nav-actions">
@@ -163,7 +163,7 @@
       </div>
       <div style="padding:16px;">
         <div class="flight-alert" id="flight-alert" style="display:none;">
-          <strong>Governed Payload Selected:</strong> Never edit <code>harness/baseline/HARNESS_v0.8.2/</code> in place.
+          <strong>Governed Payload Selected:</strong> Never edit <code>harness/baseline/HARNESS_v0.8.3/</code> or <code>HARNESS_v0.8.2/</code> in place.
           Open a <strong>Draft PR</strong> so the maintainer coordinates the authorized successor snapshot without colliding across PRs.
         </div>
         <div class="code-block" style="margin:0;">
@@ -182,7 +182,7 @@
   <div class="container">
     <div class="section-head">
       <div>
-        <span class="folio-label">Section 02 · Copyable Commands</span>
+        <span class="folio-label">Section 03 · Copyable Commands</span>
         <h2>8-Step Fork-First Contribution Workflow</h2>
       </div>
       <p>Disable direct pushes to <code>upstream</code> immediately after cloning your fork, and mirror <code>.github/workflows/ci.yml</code> locally before pushing.</p>
@@ -214,6 +214,7 @@ python3 -B scripts/check-workspace.py
 python3 -B scripts/sync-permissions.py --check
 python3 -B scripts/check-scripts.py
 python3 -B scripts/check-baseline.py --snapshot harness/baseline/HARNESS_v0.8.2
+python3 -B scripts/check-baseline.py --snapshot harness/baseline/HARNESS_v0.8.3
 python3 -B scripts/check-active-drift.py
 python3 -B scripts/validate-history.py
 python3 -B scripts/index-history.py --check
@@ -235,7 +236,7 @@ gh pr create --repo HimanshuPathak2725/opencode-meta-harness --base main --head 
       <p>
         • Edited <code>scripts/</code> &rarr; run <code>python3 -B scripts/update-script-integrity.py</code>.<br>
         • Edited <code>policy-source.json</code> or <code>opencode.jsonc</code> &rarr; run <code>python3 -B scripts/sync-permissions.py --apply &amp;&amp; python3 -B scripts/sync-permissions.py --check</code>.<br>
-        • Edited <strong>governed payload</strong> (<code>.opencode/**</code>, <code>AGENTS.md</code>, <code>ARCHITECTURE.md</code>, etc.) &rarr; <strong>never edit <code>harness/baseline/HARNESS_v0.8.2/</code> in place</strong>; open a Draft PR so the maintainer coordinates the authorized successor snapshot.
+        • Edited <strong>governed payload</strong> (<code>.opencode/**</code>, <code>AGENTS.md</code>, <code>ARCHITECTURE.md</code>, etc.) &rarr; <strong>never edit <code>harness/baseline/HARNESS_v0.8.3/</code> or <code>HARNESS_v0.8.2/</code> in place</strong>; open a Draft PR so the maintainer coordinates the authorized successor snapshot.
       </p>
     </div>
   </div>
@@ -245,7 +246,7 @@ gh pr create --repo HimanshuPathak2725/opencode-meta-harness --base main --head 
   <div class="container">
     <div class="section-head">
       <div>
-        <span class="folio-label">Section 03 · Four Tracks</span>
+        <span class="folio-label">Section 04 · Four Tracks</span>
         <h2>Engineering, Research, Benchmarks &amp; Critique</h2>
       </div>
       <p>Code is only one track. Rigorous negative results, benchmark replications, and threat-model critiques are first-class contributions.</p>
@@ -280,7 +281,7 @@ gh pr create --repo HimanshuPathak2725/opencode-meta-harness --base main --head 
   <div class="container">
     <div class="section-head">
       <div>
-        <span class="folio-label">Section 04 · Governance</span>
+        <span class="folio-label">Section 05 · Governance</span>
         <h2>Branch Rulesets &amp; Non-Vanity Health Signals</h2>
       </div>
       <p>GitHub Stars and Forks measure approximate passive interest—never security assurance or scientific truth.</p>
@@ -361,7 +362,7 @@ gh pr create --repo HimanshuPathak2725/opencode-meta-harness --base main --head 
         </div>
       </div>
       <div class="footer-bottom">
-        <span>HARNESS_v0.8.2 · Apache License 2.0 · Self-hosted OFL fonts · Zero cookies · Zero analytics</span>
+        <span>HARNESS_v0.8.3 · Apache License 2.0 · Self-hosted OFL fonts · Zero cookies · Zero analytics</span>
         <span>Milestones 1 &amp; 2 shipped · Milestone 3+ live learning = open research</span>
       </div>
     </div>

@@ -1,4 +1,4 @@
-# Agent & Capability Routing (`v0.8.2`)
+# Agent & Capability Routing (`v0.8.3`)
 
 Choose the agent, tool, and skill combination that maximizes empirical truth
 and discovery leverage for the task at hand. Independent specialists exist for

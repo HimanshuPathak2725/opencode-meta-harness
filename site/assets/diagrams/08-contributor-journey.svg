@@ -32,7 +32,7 @@
   <rect x="34" y="308" width="240" height="90" rx="5" fill="#E5F0EB" stroke="#5B9481"/>
   <text x="46" y="328" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#185643">Verify &amp; Run Locally</text>
   <text x="46" y="347" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#185643">bash scripts/verify-workspace.sh</text>
-  <text x="46" y="366" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#3F3C36">353 tests + live bwrap checks</text>
+  <text x="46" y="366" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#3F3C36">360 tests (v0.8.3) + bwrap</text>
   <text x="46" y="384" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#3F3C36">Zero telemetry · zero tracking</text>
 
   <line x1="154" y1="192" x2="154" y2="210" stroke="#185643" stroke-width="1.6" marker-end="url(#d8-arr-t)"/>

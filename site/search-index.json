@@ -8,10 +8,10 @@
   },
   {
     "page": "Home",
-    "title": "Scroll-Driven Four-Beat Architecture",
-    "snippet": "The Kernel Cage, The Reversible Workshop, Across the Host Wall, and The Open Horizon (Milestone 3+).",
+    "title": "Three Shipped Membranes & Open Frontier",
+    "snippet": "Membranes 1-3 (implemented & verified) clearly separated from Milestone 3+ (proposed future research).",
     "url": "./index.html#architecture-story",
-    "keywords": "bwrap ctx_lens host wall ed25519 milestone 3 blueprint"
+    "keywords": "bwrap ctx_lens host wall ed25519 milestone 3 blueprint membranes"
   },
   {
     "page": "Home",
@@ -22,17 +22,17 @@
   },
   {
     "page": "Home",
-    "title": "Verified $0 CLI Terminal Cinema",
-    "snippet": "Switch between all three real offline demonstrations executed against HARNESS_v0.8.2.",
+    "title": "Verified $0 Offline CLI Terminal Cinema",
+    "snippet": "Switch between all three real offline demonstrations executed against HARNESS_v0.8.3 at $0 API cost.",
     "url": "./index.html#demos-cinema",
-    "keywords": "demo 1 demo 2 demo 3 reproduce-demos.sh"
+    "keywords": "demo 1 demo 2 demo 3 reproduce-demos.sh offline"
   },
   {
     "page": "Home",
     "title": "Empirical Proof & Caveats",
-    "snippet": "353 tests, 9 security audits, -17.1% frontier cost pilot, $0 20-task benchmark suite.",
+    "snippet": "360 automated tests (v0.8.3), author-run adversarial review rounds, -17.1% historical Membranes 1-2 pilot, $0 offline CLI demos.",
     "url": "./index.html#proof",
-    "keywords": "353 tests benchmarks evidence honesty"
+    "keywords": "353 357 360 tests benchmarks evidence honesty reviews"
   },
   {
     "page": "Architecture",
@@ -57,10 +57,10 @@
   },
   {
     "page": "Architecture",
-    "title": "Harness Kernel Mechanisms & ctx_lens Scrubber",
-    "snippet": "lab_exec, reversible ctx_lens token-bar simulator, mh_retrieve, Runtime B3 firewall.",
+    "title": "Harness Kernel Mechanisms & Illustrative ctx_lens Simulator",
+    "snippet": "lab_exec, illustrative ctx_lens token-bar simulator, mh_retrieve, Runtime B3 firewall.",
     "url": "./architecture.html#harness-kernel",
-    "keywords": "harness-kernel index.ts plugin lab_exec ctx_lens meter"
+    "keywords": "harness-kernel index.ts plugin lab_exec ctx_lens meter illustrative"
   },
   {
     "page": "Architecture",
@@ -141,17 +141,17 @@
   },
   {
     "page": "Research",
-    "title": "Empirical Benchmark Results (v0.7.x, Membranes 1-2)",
-    "snippet": "two_membrane_v1 paired trials and Terminal-Bench 3.0 Harbor pilot with full k=1 caveats.",
+    "title": "Historical Benchmark Pilot Evidence (v0.5.0 vs v0.6.0)",
+    "snippet": "two_membrane_v1 paired trials ($4.2082 / ~$4.21), Terminal-Bench 3.0 pilot (3/5 scheduled, $5.0710), ctx_lens_calls=0 disclosure, k=1 caveats.",
     "url": "./research.html#empirical-evidence",
-    "keywords": "benchmarks two_membrane_v1 terminal-bench harbor p-value mcnemar"
+    "keywords": "benchmarks two_membrane_v1 terminal-bench harbor p-value sign test mcnemar cost ctx_lens"
   },
   {
     "page": "Research",
-    "title": "Preserved Release Evidence Ledgers",
-    "snippet": "Unmodified M2_RELEASE_EVIDENCE.md, PUBLIC_RELEASE_EVIDENCE.md, EVALUATION_REPORT.md.",
+    "title": "Version-Specific Verification Ledger & Preserved Evidence",
+    "snippet": "HARNESS_v0.8.1 (350/859/16/41) vs HARNESS_v0.8.2 (353/855/17/42) vs PR #2 (357) vs HARNESS_v0.8.3 (360/894/18/42), M2 errata, and claim ledger.",
     "url": "./research.html#evidence-ledgers",
-    "keywords": "M2_RELEASE_EVIDENCE PUBLIC_RELEASE_EVIDENCE EVALUATION_REPORT"
+    "keywords": "M2_RELEASE_EVIDENCE PUBLIC_RELEASE_EVIDENCE RELEASE_EVIDENCE EVALUATION_REPORT errata ledger 350 353 357 360 859 855 894"
   },
   {
     "page": "Research",
@@ -162,10 +162,10 @@
   },
   {
     "page": "Research",
-    "title": "Literature Grounding (21 Audited Papers)",
-    "snippet": "Filterable index of audited papers shaping v0.8.2.",
+    "title": "Verified Literature Grounding (All 21 References, 2025-2026)",
+    "snippet": "Filterable, clickable index of all 21 references (29 arXiv/DOI papers, 36 canonical links) distinguishing published venues from preprints.",
     "url": "./research.html#literature",
-    "keywords": "papers arxiv camel meta-harness rrsi ahe impossiblebench"
+    "keywords": "papers arxiv doi camel meta-harness rrsi ahe impossiblebench capscope agentcap"
   },
   {
     "page": "Security",
@@ -176,17 +176,17 @@
   },
   {
     "page": "Security",
-    "title": "v0.8.2 Security Hardening",
-    "snippet": "Fail-closed dynamic contributor guard, root-.git push block, GIT_CEILING_DIRECTORIES, safe-fetch HOME guard.",
+    "title": "v0.8.3 & Mode B Publishing Security Hardening",
+    "snippet": "P1 line-continuation & piped-shell hardening, P2 plugin/policy fixes, fail-closed dynamic contributor guard, Mode B --live --command ask-gate fix.",
     "url": "./security.html#v082-hardening",
-    "keywords": "local-contributor.json git push safe-fetch anti-tofu"
+    "keywords": "v0.8.3 local-contributor.json git push safe-fetch anti-tofu mode b ask non-interactive"
   },
   {
     "page": "Security",
-    "title": "Documented Non-Blocking Limitations",
-    "snippet": "Transparent P2 items and architectural findings disclosed openly.",
+    "title": "Author-Run Review Provenance & Known Limitations",
+    "snippet": "Distinguishing author-run adversarial review rounds from external audits; residual boundaries and private vulnerability reporting.",
     "url": "./security.html#limitations",
-    "keywords": "limitations p2 MEM_ID_RE AST"
+    "keywords": "limitations author-run review provenance disclosure"
   },
   {
     "page": "Security",
@@ -225,17 +225,17 @@
   },
   {
     "page": "Roadmap",
-    "title": "Shipped Milestones (v0.8.0, v0.8.1, v0.8.2)",
-    "snippet": "Milestone 1 capture, Milestone 2 offline diagnosis & retrieval, and v0.8.2 public portability.",
+    "title": "Shipped Milestones (v0.8.0–v0.8.3)",
+    "snippet": "Milestone 1 capture, Milestone 2 offline diagnosis & retrieval, v0.8.2 public portability, and v0.8.3 P1/P2 security & maintenance.",
     "url": "./roadmap.html#shipped",
-    "keywords": "roadmap shipped v0.8.0 v0.8.1 v0.8.2 milestone 1 milestone 2"
+    "keywords": "roadmap shipped v0.8.0 v0.8.1 v0.8.2 v0.8.3 milestone 1 milestone 2"
   },
   {
     "page": "Roadmap",
-    "title": "Near-Term Maintenance (v0.8.3 Candidates)",
-    "snippet": "Concrete audit findings queued cleanly without mutating frozen v0.8.2.",
+    "title": "Completed Hardening & Maintenance Ledger (PR #2 & v0.8.3)",
+    "snippet": "All Mode B preflight, P1/P2 governed security, citation sync, and CLI maintenance items shipped cleanly atop preserved v0.8.2.",
     "url": "./roadmap.html#maintenance",
-    "keywords": "maintenance p2 check-publish-preflight create-snapshot"
+    "keywords": "maintenance p1 p2 v0.8.3 harness-kernel line-continuation create-snapshot"
   },
   {
     "page": "Roadmap",

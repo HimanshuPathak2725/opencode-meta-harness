@@ -1,9 +1,9 @@
 $ python3 -B scripts/bootstrap-workspace.py
-OK   witness_init_key: OK: generated Ed25519 witness keypair (key_id=ed25519:5fb50736f9e7cb47, priv=$HOME/.local/state/oss-contribution-harness/keys/witness.key, pub=<workspace>/harness/integrity/witness.pub)
+OK   witness_init_key: OK: generated Ed25519 witness keypair (key_id=ed25519:45565f501a6d416f, priv=$HOME/.local/state/oss-contribution-harness/keys/witness.key, pub=<workspace>/harness/integrity/witness.pub)
 OK   witness_checkpoint: OK: recorded witness checkpoint #1 (0 event(s), signed=True, merkle=e3b0c44298fc1c14...)
-OK   approval_init_key: OK: generated human-approval Ed25519 keypair (key_id=ed25519:c98a40e6ba7dcd96)
-OK   m3_state_init: OK: initialized M3 state at $HOME/.local/state/meta-harness (key_id=ed25519:5be11989f6c98862, assurance=local_same_uid_ed25519)
-OK   m3_state_verify: OK: integrity=VERIFIED assurance=local_same_uid_ed25519 episodes=0 chain=1 checkpoints=1
+OK   approval_init_key: OK: generated human-approval Ed25519 keypair (key_id=ed25519:99d89553563e385c)
+OK   m3_state_init: OK: initialized M3 state at $HOME/.local/state/meta-harness (key_id=ed25519:914e4585fbaaf029, assurance=local_same_uid_ed25519)
+OK   m3_state_verify: OK: integrity=VERIFIED assurance=local_same_uid_ed25519 episodes=0 diagnoses=0 knowledge=0 chain=1 checkpoints=1
 OK   history_index: OK: index is current (0 event(s))
 OK   local_contributor: unconfigured (OSS publishing stays fail-closed until --github-user <handle> is set)
 Bootstrap complete. Run `bash scripts/verify-workspace.sh` to verify.
@@ -63,4 +63,4 @@ $ python3 -B -c "# inspect EpisodeRecord (DLP redaction, child link, env vs. age
 }
 
 $ python3 -B scripts/mh_state.py verify
-OK: integrity=VERIFIED assurance=local_same_uid_ed25519 episodes=2 chain=4 checkpoints=4
+OK: integrity=VERIFIED assurance=local_same_uid_ed25519 episodes=2 diagnoses=0 knowledge=0 chain=4 checkpoints=4

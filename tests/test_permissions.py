@@ -1089,7 +1089,7 @@ class TestContributionPublishingLifecycle(unittest.TestCase):
                 self.assert_shell_policy(cmd, "ask")
                 decision = self.evaluate(cmd)
                 self.assertTrue(decision.allowed, decision.reason)
-                self.assertEqual(decision.effect, "allow")
+                self.assertEqual(decision.effect, "ask")
 
         # Bare CWD-relative `git push` without `-C worktrees/...` is denied (closes root-.git push bypass).
         for bare_cmd in (

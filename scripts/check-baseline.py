@@ -26,16 +26,23 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--snapshot",
-        default="harness/baseline/HARNESS_v0.2.0",
-        help="Snapshot directory, relative to the workspace root or absolute.",
+        default=None,
+        help="Snapshot directory, relative to the workspace root or absolute (defaults to newest HARNESS_v* baseline).",
     )
     parser.add_argument("--root", default=None, help="Workspace root.")
     args = parser.parse_args()
 
     root = Path(args.root).resolve() if args.root else Path(__file__).resolve().parent.parent
-    snapshot = Path(args.snapshot)
-    if not snapshot.is_absolute():
-        snapshot = root / snapshot
+    if args.snapshot:
+        snapshot = Path(args.snapshot)
+        if not snapshot.is_absolute():
+            snapshot = root / snapshot
+    else:
+        latest = baseline_common.latest_snapshot(root)
+        if latest is None:
+            print("ERROR: no baseline snapshot found; pass --snapshot explicitly", file=sys.stderr)
+            return 1
+        snapshot = latest["path"]
 
     state = baseline_common.validate_snapshot(snapshot)
     if state.errors:

@@ -10,4 +10,4 @@
 2. **Idempotent parent + child ingestion:** `scripts/mh_ingest.py` ingests root session `ses_demo_shadow_01` and its child subagent `ses_demo_shadow_01_sub`, writes bidirectional `child_episode_ids` linkage, and returns `OK: unchanged` on duplicate ingestion.
 3. **Live DLP redaction:** A mock `API_KEY=...` assignment in tool stdout is redacted before storage (`API_KEY=[REDACTED:secret_env_assignment]`, `redactions_total: 1`).
 4. **Environmental vs. agent failure separation:** An `exit=124` test timeout is classified as `category: "environmental_failure"`, `origin: "environment"`, `eligible_for_agent_mistake_learning: false` — preventing transient infrastructure faults from polluting agent lessons.
-5. **Cryptographic verification:** `scripts/mh_state.py verify` confirms `integrity=VERIFIED` (`assurance=local_same_uid_ed25519`, `episodes=2`, `chain=4`, `checkpoints=4`).
+5. **Cryptographic verification:** `scripts/mh_state.py verify` confirms `integrity=VERIFIED` (`assurance=local_same_uid_ed25519`, `episodes=2`, `diagnoses=0`, `knowledge=0`, `chain=4`, `checkpoints=4`).

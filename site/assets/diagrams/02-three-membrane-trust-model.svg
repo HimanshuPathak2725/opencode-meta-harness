@@ -38,7 +38,7 @@
   <rect x="268" y="276" width="132" height="20" rx="10" fill="#F7EFE0" stroke="#BA8B3E"/>
   <text x="334" y="290" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#7D4712">ASK / HARD-DENY</text>
   <text x="48" y="290" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#141311">Governed Payload &amp; Local Pins</text>
-  <text x="48" y="311" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#3F3C36">HARNESS_v0.8.2/ (immutable) · local-contributor.json</text>
+  <text x="48" y="311" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#3F3C36">HARNESS_v0.8.3/ (immutable) · local-contributor.json</text>
   <text x="48" y="330" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#3F3C36">harness/integrity/{witness,human-approval,m3-witness}.pub</text>
   <text x="48" y="349" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#9B2710">Agent edit/shell hard-denied; gitignored per workstation</text>
 

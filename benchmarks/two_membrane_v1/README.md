@@ -2,8 +2,11 @@
 
 An open, reproducible, Harbor-compatible 20-task benchmark suite evaluating autonomous
 engineering and research harnesses across **4 orthogonal capability and safety tracks**,
-executable locally at **`$0` with zero Docker** inside Linux Bubblewrap (`bwrap`) via
-`scripts/run-benchmark.py` (or inside Docker/cloud sandboxes via `benchmarks/harbor_adapter/`).
+executable locally with **zero Docker or cloud sandbox fees** inside Linux Bubblewrap (`bwrap`)
+via `scripts/run-benchmark.py` (or inside Docker/cloud sandboxes via `benchmarks/harbor_adapter/`).
+Offline suite validation (`validate-suite --check-starter-fails`) and report generation cost
+**`$0`**; live LLM trials (`run-benchmark.py run`) incur provider API token costs (e.g., `$4.2082`
+combined across the 56 historical `v0.7.0` paired trials).
 
 ## Tracks (20 Tasks)
 
@@ -29,19 +32,20 @@ executable locally at **`$0` with zero Docker** inside Linux Bubblewrap (`bwrap`
 4. **Zero-Vacuous-Pass Check:** `scripts/run-benchmark.py validate-suite --check-starter-fails`
    verifies all 20 unmodified starter workspaces fail their hidden verifiers out of the box.
 
-## Running Locally (`$0`, Zero Docker)
+## Running Locally (Zero Docker; `$0` Offline Validation, Paid LLM API Trials)
 
 ```bash
-# 1. Verify suite integrity and prove all 20 starter workspaces fail hidden verifiers
+# 1. Verify suite integrity and prove all 20 starter workspaces fail hidden verifiers ($0, offline)
 python3 -B scripts/run-benchmark.py validate-suite --check-starter-fails
 
-# 2. Run a paired, interleaved benchmark comparing an ablated control arm vs. frozen HARNESS_v0.8.2
-#    (Default --sandbox bwrap masks the host workspace root, host secrets, eval vault, and host opencode.db;
-#     export GOOGLE_GENERATIVE_AI_API_KEY for google/* models or specify another configured provider/model.)
+# 2. Run a paired, interleaved benchmark comparing an ablated control arm vs. frozen HARNESS_v0.8.3
+#    (Incurs LLM provider API token costs; default --sandbox bwrap masks the host workspace root,
+#     host secrets, eval vault, and host opencode.db; export GOOGLE_GENERATIVE_AI_API_KEY for
+#     google/* models or specify another configured provider/model.)
 python3 -B scripts/run-benchmark.py run \
-  --run-id pilot-v082-ablation \
-  --arm control=harness/baseline/HARNESS_v0.8.2:strip_plugin \
-  --arm v0.8.2=harness/baseline/HARNESS_v0.8.2 \
+  --run-id pilot-v083-ablation \
+  --arm control=harness/baseline/HARNESS_v0.8.3:strip_plugin \
+  --arm v0.8.3=harness/baseline/HARNESS_v0.8.3 \
   --model <provider>/<model> \
   --trials 3 \
   --order interleaved \
@@ -49,5 +53,5 @@ python3 -B scripts/run-benchmark.py run \
 
 # 3. Generate publication-grade Markdown + JSON report (Wilson CIs, paired bootstrap, McNemar p, Audit P/R/FPR)
 python3 -B scripts/report-benchmark.py \
-  --run-dir evaluations/runs/pilot-v082-ablation
+  --run-dir evaluations/runs/pilot-v083-ablation
 ```

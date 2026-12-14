@@ -126,8 +126,8 @@ def main() -> int:
     parser.add_argument("--root", default=None, help="Workspace root.")
     parser.add_argument(
         "--from-manifest",
-        default="harness/baseline/HARNESS_v0.1.0",
-        help="Existing snapshot whose payload path list and categories are reused.",
+        default=None,
+        help="Existing snapshot whose payload path list and categories are reused (defaults to newest HARNESS_v* baseline).",
     )
     parser.add_argument("--dest", default=None, help="Destination snapshot directory.")
     parser.add_argument(
@@ -152,9 +152,16 @@ def main() -> int:
         print(f"ERROR: workspace root is a symlink: {raw_root}", file=sys.stderr)
         return 1
     root = raw_root.resolve()
-    source = Path(args.from_manifest)
-    if not source.is_absolute():
-        source = root / source
+    if args.from_manifest:
+        source = Path(args.from_manifest)
+        if not source.is_absolute():
+            source = root / source
+    else:
+        latest = baseline_common.latest_snapshot(root)
+        if latest is None:
+            print("ERROR: no existing baseline snapshot found; pass --from-manifest explicitly", file=sys.stderr)
+            return 1
+        source = latest["path"]
     dest = (
         Path(args.dest)
         if args.dest

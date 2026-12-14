@@ -1,4 +1,4 @@
-/* OpenCode Meta-Harness — Archival Scientific Monograph Stylesheet (v0.8.2)
+/* OpenCode Meta-Harness — Archival Scientific Monograph Stylesheet (v0.8.3)
  * Swiss hairline grid, optical serif editorial hierarchy, zero card bloat,
  * full light (Archival Vellum) & dark (Carbon Proof Sheet) harmony, WCAG 2.1 AA/AAA.
  */
@@ -1356,6 +1356,35 @@ dialog.search-dialog::backdrop { background: rgba(20, 19, 17, 0.55); }
 }
 .story-beat:first-child { border-top: 1.5px solid var(--rule-ink); }
 .story-beat.is-active { opacity: 1; }
+.story-beat.story-beat-future {
+  border-top: 2px dashed var(--future-stroke);
+  border-left: 2px dashed var(--future-stroke);
+  background: var(--future-bg);
+  padding: 28px 22px;
+  margin-top: 12px;
+}
+.story-frontier-sep {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--future-ink);
+  border-top: 1px dashed var(--future-border);
+  padding-top: 10px;
+  margin-top: 8px;
+}
+.paper-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+}
+.paper-links a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 
 .beat-num {
   font-family: var(--font-serif);

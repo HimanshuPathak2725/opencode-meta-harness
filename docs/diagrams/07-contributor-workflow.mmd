@@ -1,4 +1,4 @@
-%% OpenCode Meta-Harness (v0.8.2) — Zero-Tracking User & Fork-First Contributor Workflow
+%% OpenCode Meta-Harness (v0.8.3) — Zero-Tracking User & Fork-First Contributor Workflow
 
 flowchart TB
     START(["Discover HimanshuPathak2725/opencode-meta-harness\nStatic-first · Zero tracking · Apache-2.0"])
@@ -8,9 +8,9 @@ flowchart TB
     START --> CONTRIB["CONTRIBUTE UPSTREAM\nExplicit 8-Step Fork-First Workflow"]
 
     subgraph J1["Use Locally"]
-        USE --> U1["git clone upstream OR\nverified v0.8.2 release tarball + SHA256SUMS"]
+        USE --> U1["git clone upstream OR\nverified v0.8.3 release tarball + SHA256SUMS"]
         U1 --> U2["Create venv + install cryptography\npython3 -B scripts/bootstrap-workspace.py"]
-        U2 --> U3["bash scripts/verify-workspace.sh\n(353 tests + live bwrap self-tests)"]
+        U2 --> U3["bash scripts/verify-workspace.sh --strict\n(360 tests in v0.8.3 + live bwrap)"]
     end
 
     subgraph J3["8-Step Fork-First Contribution"]

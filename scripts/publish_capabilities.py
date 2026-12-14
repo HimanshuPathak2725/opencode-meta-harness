@@ -407,9 +407,40 @@ def build_repository_agnostic_shell_rules(policy_source: dict[str, Any]) -> tupl
         "gh pr create * --base * --base *",
         "gh pr create * --head * --head *",
         "gh pr create * -R *",
+        "gh pr create * -R?*",
         "gh pr create * -B *",
+        "gh pr create * -B?*",
         "gh pr create * -H *",
-        "gh pr create *--draft=false*",
+        "gh pr create * -H?*",
+        "gh pr create *--draft=*",
+        "gh pr create * -d*",
+        "gh pr create *--attach*",
+        "gh pr create * -r?*",
+        "gh pr create * -a?*",
+        "gh pr create * -l?*",
+        "gh pr create * -m?*",
+        "gh pr create * -p?*",
+        "gh pr create * -T?*",
+        "gh pr *$*",
+        "gh repo *$*",
+        "gh issue *$*",
+        "git push *$*",
+        "git -C * push *$*",
+        "git * push *--force*",
+        "git * push *--no-verify*",
+        "git * push *--delete*",
+        "git * push *+*",
+        "git * push *:*",
+        "git * push origin*",
+        "git * push * origin*",
+        "git * push upstream*",
+        "git * push * upstream*",
+        "git * -c* push *",
+        "git -c* push *",
+        "git --no-pager push *",
+        "git -P push *",
+        "git --git-dir* push *",
+        "git --work-tree* push *",
         "gh pr create *--dry-run*",
         "gh pr create *--fill*",
         "gh pr create * -f",
@@ -430,6 +461,12 @@ def build_repository_agnostic_shell_rules(policy_source: dict[str, Any]) -> tupl
         "gh pr edit * --repo ./*",
         "gh pr edit * --repo * --repo *",
         "gh pr edit * -R *",
+        "gh pr edit * -R?*",
+        "gh pr edit * -B?*",
+        "gh pr edit * -l?*",
+        "gh pr edit * -a?*",
+        "gh pr edit * -r?*",
+        "gh pr edit *--attach*",
     ]
     if fork_owner:
         required_trailing_denies.extend(
@@ -703,6 +740,8 @@ def probe_github_platform(
 
     return {
         "source": "live_github_api",
+        "requested_repo": upstream_repo,
+        "requested_base_branch": base_branch,
         "auth": auth_info,
         "upstream": upstream_info,
         "fork": fork_info,
@@ -757,6 +796,30 @@ def classify_platform_eligibility(
 
     def ok_check(check_id: str, detail: str) -> None:
         checks.append({"id": check_id, "ok": True, "category": CATEGORY_AUTHORIZED, "code": "OK", "detail": detail})
+
+    # 0. Verify live probe provenance matches the evaluated repository & base branch.
+    requested_repo = platform.get("requested_repo")
+    if isinstance(requested_repo, str) and requested_repo.lower() != upstream_repo.lower():
+        return fail(
+            CATEGORY_INTERNAL_POLICY,
+            "INTERNAL_PLATFORM_PROBE_MISMATCH",
+            f"Platform probe target {requested_repo!r} does not match evaluated repository {upstream_repo!r}",
+            "Re-run preflight against the exact target repository without spoofed probe arguments.",
+            "platform_probe_target",
+        )
+    if (
+        operation == "draft_pr_create"
+        and base_branch
+        and "requested_base_branch" in platform
+        and platform.get("requested_base_branch") != base_branch
+    ):
+        return fail(
+            CATEGORY_INTERNAL_POLICY,
+            "INTERNAL_PLATFORM_PROBE_MISMATCH",
+            f"Platform probe base_branch {platform.get('requested_base_branch')!r} does not match requested --base {base_branch!r}",
+            "Re-run preflight against the exact requested base branch.",
+            "platform_probe_base_branch",
+        )
 
     # 1. Authentication and token scope validation.
     auth = platform.get("auth") or {}
@@ -1638,12 +1701,12 @@ def evaluate_project_requirements(
         ai = requirements.get("ai_disclosure") or {}
         if ai.get("required"):
             if operation in {"draft_pr_create", "draft_pr_metadata_update"}:
-                if ai.get("body_has_disclosure") is False:
+                if ai.get("body_has_disclosure") is not True:
                     return block(
                         CATEGORY_PROJECT_REQUIREMENT,
                         "PROJECT_AI_DISCLOSURE_REQUIRED",
                         f"Project {upstream_repo!r} requires AI tool use disclosure ({', '.join(ai.get('sources') or [])}), "
-                        "but the PR description omits an AI disclosure",
+                        "but the PR description is missing or omits an AI disclosure",
                         "Add the project's required AI tool use declaration to PR_DESCRIPTION.md before opening/updating the PR.",
                     )
                 if ai.get("body_missing_mandatory_heading"):
@@ -1776,8 +1839,24 @@ def evaluate_repository_eligibility(
             operation="audit",
         )
 
-    eff_fork_owner = fork_owner or default_fork_owner(ws_root)
-    if not sa.get("allow_self_repo_upstream", False) and eff_fork_owner and up_owner.lower() == eff_fork_owner.lower():
+    eff_fork_owner = (
+        normalize_valid_fork_owner(fork_owner)
+        if fork_owner is not None
+        else default_fork_owner(ws_root)
+    )
+    if not eff_fork_owner:
+        return CapabilityDecision(
+            allowed=False,
+            effect="deny",
+            stage="capability_policy",
+            category=CATEGORY_LOCAL_PREREQUISITE,
+            code="LOCAL_CONTRIBUTOR_UNCONFIGURED",
+            reason="contributor_fork_owner is not configured or invalid (fail-closed)",
+            remediation="Run `python3 scripts/bootstrap-workspace.py --github-user <handle>` to configure harness/policy/local-contributor.json.",
+            repository=upstream_repo,
+            operation="audit",
+        )
+    if not sa.get("allow_self_repo_upstream", False) and up_owner.lower() == eff_fork_owner.lower():
         return CapabilityDecision(
             allowed=False,
             effect="deny",
@@ -1871,9 +1950,12 @@ def evaluate_repository_eligibility(
             advisories=tuple(advisories),
         )
 
+    shell_eff = str(sa.get("shell_effect") or "ask").strip()
+    if shell_eff not in {"ask", "allow"}:
+        shell_eff = "ask"
     return CapabilityDecision(
         allowed=True,
-        effect="allow",
+        effect=shell_eff,
         stage="verified",
         category=CATEGORY_AUTHORIZED,
         code="REPOSITORY_ELIGIBLE",

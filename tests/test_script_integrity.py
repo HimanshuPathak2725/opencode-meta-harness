@@ -389,7 +389,7 @@ class TestScriptManifestGenerator(ScriptIntegrityTestCase):
         self.assertEqual(proc.returncode, 0, proc.stderr)
         self.assertEqual(stat.S_IMODE(manifest_path.stat().st_mode), 0o644)
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-        self.assertEqual(manifest["harness_version"], "0.8.2")
+        self.assertEqual(manifest["harness_version"], "0.8.3")
 
 
 if __name__ == "__main__":

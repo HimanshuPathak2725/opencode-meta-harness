@@ -1061,7 +1061,7 @@ class TestIngestionDLPFaultInjectionAndPlugin(unittest.TestCase):
               options: {{}},
             }};
             await hooks["session:context"](ev2);
-            if (!ev2.system[0].text.includes("Two-Membrane autonomous") || !ev2.system[0].text.includes("<available_skills>S1</available_skills>")) {{
+            if (!ev2.system[0].text.includes("Three-Membrane autonomous") || !ev2.system[0].text.includes("<available_skills>S1</available_skills>")) {{
               throw new Error("explicit frontier tier or skills preservation failed");
             }}
             if ("glob" in ev2.tools) throw new Error("frontier tool pruning did not run");

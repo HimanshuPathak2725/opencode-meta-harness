@@ -1,4 +1,4 @@
-# Operating Model — Three-Membrane Engineering & Research (`v0.8.2`)
+# Operating Model — Three-Membrane Engineering & Research (`v0.8.3`)
 
 Work in this workspace is **mode-adaptive**, not a fixed waterfall. Choose the
 mode that fits the problem, pivot freely when empirical evidence surprises you,

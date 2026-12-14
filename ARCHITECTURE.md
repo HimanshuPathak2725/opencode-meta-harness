@@ -1,4 +1,4 @@
-# Architecture — Three-Membrane Self-Improving Meta-Harness (`v0.8.2`)
+# Architecture — Three-Membrane Self-Improving Meta-Harness (`v0.8.3`)
 
 ## 1. Core Design Principle: Conservation of Control (Three-Membrane Architecture)
 
@@ -144,7 +144,7 @@ Membrane 3 separates **live agent execution** from **offline learning**:
 
 ## 6. Permission & Multi-Agent Security Model
 
-Single-source policy lives in `harness/policy/policy-source.json` (`v0.8.2`)
+Single-source policy lives in `harness/policy/policy-source.json` (`v0.8.3`)
 and is synchronized across `.opencode/opencode.jsonc` and all 5 custom subagents
 by `scripts/sync-permissions.py` and `scripts/check-permissions.py`.
 

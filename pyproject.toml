@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "opencode-meta-harness"
-version = "0.8.2"
+version = "0.8.3"
 description = "Kernel-isolated autonomous engineering harness and self-improving meta-harness research platform for OpenCode V2."
 readme = "README.md"
 license = { text = "Apache-2.0" }
@@ -41,7 +41,7 @@ dependencies = [
 
 [project.optional-dependencies]
 harbor = [
-  "harbor>=0.28.0",
+  "harbor>=0.28.0; python_version >= '3.12'",
 ]
 dev = [
   "ruff>=0.8.0",

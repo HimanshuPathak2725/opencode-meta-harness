@@ -783,30 +783,127 @@ def _split_shell_subcommands(cmd: str) -> list[str]:
     return out
 
 
+_EMPTY_CTORS = frozenset({"set", "list", "tuple", "dict", "bool", "int", "str", "bytes", "frozenset", "bytearray"})
+
+
+def _is_zero_arg_empty_ctor(node: ast.AST) -> bool:
+    return (
+        isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id in _EMPTY_CTORS
+        and len(node.args) == 0
+        and len(node.keywords) == 0
+    )
+
+
 def _is_statically_falsy(node: ast.AST) -> bool:
     if isinstance(node, ast.Constant):
         return not bool(node.value)
-    if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.Not) and isinstance(node.operand, ast.Constant):
-        return bool(node.operand.value)
+    if (
+        isinstance(node, ast.UnaryOp)
+        and isinstance(node.op, (ast.UAdd, ast.USub))
+        and isinstance(node.operand, ast.Constant)
+        and isinstance(node.operand.value, (int, float, complex))
+    ):
+        return not bool(node.operand.value)
+    if isinstance(node, (ast.List, ast.Tuple, ast.Set)) and all(
+        isinstance(e, ast.Starred) and _is_empty_literal_iter(e.value) for e in node.elts
+    ):
+        return True
+    if isinstance(node, ast.Dict) and all(
+        k is None and _is_empty_literal_iter(v) for k, v in zip(node.keys, node.values)
+    ):
+        return True
+    if _is_zero_arg_empty_ctor(node):
+        return True
+    if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.Not):
+        return _is_statically_truthy(node.operand)
+    if isinstance(node, ast.BoolOp) and isinstance(node.op, ast.And):
+        return any(_is_statically_falsy(v) for v in node.values)
+    if isinstance(node, ast.BoolOp) and isinstance(node.op, ast.Or):
+        return all(_is_statically_falsy(v) for v in node.values)
     return False
 
 
 def _is_statically_truthy(node: ast.AST) -> bool:
     if isinstance(node, ast.Constant):
         return bool(node.value)
-    if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.Not) and isinstance(node.operand, ast.Constant):
-        return not bool(node.operand.value)
+    if (
+        isinstance(node, ast.UnaryOp)
+        and isinstance(node.op, (ast.UAdd, ast.USub))
+        and isinstance(node.operand, ast.Constant)
+        and isinstance(node.operand.value, (int, float, complex))
+    ):
+        return bool(node.operand.value)
+    if isinstance(node, (ast.List, ast.Tuple, ast.Set)):
+        return any(not isinstance(e, ast.Starred) for e in node.elts)
+    if isinstance(node, ast.Dict):
+        return any(k is not None for k in node.keys)
+    if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.Not):
+        return _is_statically_falsy(node.operand)
+    if isinstance(node, ast.BoolOp) and isinstance(node.op, ast.Or):
+        return any(_is_statically_truthy(v) for v in node.values)
+    if isinstance(node, ast.BoolOp) and isinstance(node.op, ast.And):
+        return all(_is_statically_truthy(v) for v in node.values)
     return False
+
+
+def _const_int(node: ast.AST) -> int | None:
+    if isinstance(node, ast.Constant) and isinstance(node.value, int) and not isinstance(node.value, bool):
+        return node.value
+    if (
+        isinstance(node, ast.UnaryOp)
+        and isinstance(node.op, (ast.USub, ast.UAdd))
+        and isinstance(node.operand, ast.Constant)
+        and isinstance(node.operand.value, int)
+        and not isinstance(node.operand.value, bool)
+    ):
+        return -node.operand.value if isinstance(node.op, ast.USub) else node.operand.value
+    return None
 
 
 def _is_empty_literal_iter(node: ast.AST) -> bool:
-    if isinstance(node, (ast.List, ast.Tuple, ast.Set)) and len(node.elts) == 0:
+    if isinstance(node, (ast.List, ast.Tuple, ast.Set)) and all(
+        isinstance(e, ast.Starred) and _is_empty_literal_iter(e.value) for e in node.elts
+    ):
         return True
-    if isinstance(node, ast.Dict) and len(node.keys) == 0:
+    if isinstance(node, ast.Dict) and all(
+        k is None and _is_empty_literal_iter(v) for k, v in zip(node.keys, node.values)
+    ):
         return True
     if isinstance(node, ast.Constant) and node.value in {"", b""}:
         return True
+    if _is_zero_arg_empty_ctor(node):
+        return True
+    if (
+        isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "range"
+        and not node.keywords
+        and 1 <= len(node.args) <= 3
+    ):
+        vals = [_const_int(a) for a in node.args]
+        if all(v is not None for v in vals):
+            if len(vals) == 1:
+                return vals[0] <= 0  # type: ignore[operator]
+            if len(vals) == 2:
+                return vals[0] >= vals[1]  # type: ignore[operator]
+            step = vals[2]
+            if step == 0:
+                return True
+            if step > 0:  # type: ignore[operator]
+                return vals[0] >= vals[1]  # type: ignore[operator]
+            return vals[0] <= vals[1]  # type: ignore[operator]
     return False
+
+
+def _is_text_test_runner_ctor(node: ast.AST) -> bool:
+    if not isinstance(node, ast.Call):
+        return False
+    inner = node.func
+    return (isinstance(inner, ast.Attribute) and inner.attr == "TextTestRunner") or (
+        isinstance(inner, ast.Name) and inner.id == "TextTestRunner"
+    )
 
 
 def _python_c_calls_test_runner(snippet: str) -> bool:
@@ -816,55 +913,108 @@ def _python_c_calls_test_runner(snippet: str) -> bool:
     except SyntaxError:
         return False
 
-    def _visit(node: ast.AST) -> bool:
+    runner_vars: set[str] = set()
+
+    def _visit(node: ast.AST, *, consumed_gen: bool = False) -> bool:
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda)):
             return False
+        if isinstance(node, ast.Assign):
+            if _is_text_test_runner_ctor(node.value):
+                for tgt in node.targets:
+                    if isinstance(tgt, ast.Name):
+                        runner_vars.add(tgt.id)
+            return _visit(node.value)
         if isinstance(node, ast.If):
+            if _visit(node.test):
+                return True
             if _is_statically_falsy(node.test):
                 return any(_visit(ch) for ch in node.orelse)
             if _is_statically_truthy(node.test):
                 return any(_visit(ch) for ch in node.body)
         if isinstance(node, ast.IfExp):
+            if _visit(node.test):
+                return True
             if _is_statically_falsy(node.test):
                 return _visit(node.orelse)
             if _is_statically_truthy(node.test):
                 return _visit(node.body)
         if isinstance(node, ast.While):
+            if _visit(node.test):
+                return True
             if _is_statically_falsy(node.test):
                 return any(_visit(ch) for ch in node.orelse)
         if isinstance(node, (ast.For, ast.AsyncFor)):
+            if _visit(node.iter, consumed_gen=True):
+                return True
             if _is_empty_literal_iter(node.iter):
                 return any(_visit(ch) for ch in node.orelse)
-        if isinstance(node, (ast.ListComp, ast.SetComp, ast.GeneratorExp, ast.DictComp)):
-            if any(_is_empty_literal_iter(g.iter) for g in node.generators):
+            return any(_visit(ch) for ch in node.body) or any(_visit(ch) for ch in node.orelse)
+        if isinstance(node, ast.GeneratorExp):
+            if not consumed_gen:
                 return False
+            for g in node.generators:
+                if _visit(g.iter, consumed_gen=True):
+                    return True
+                if _is_empty_literal_iter(g.iter):
+                    return False
+                for cond in g.ifs:
+                    if _visit(cond):
+                        return True
+                    if _is_statically_falsy(cond):
+                        return False
+            return _visit(node.elt)
+        if isinstance(node, (ast.ListComp, ast.SetComp, ast.DictComp)):
+            for g in node.generators:
+                if _visit(g.iter, consumed_gen=True):
+                    return True
+                if _is_empty_literal_iter(g.iter):
+                    return False
+                for cond in g.ifs:
+                    if _visit(cond):
+                        return True
+                    if _is_statically_falsy(cond):
+                        return False
+            if isinstance(node, ast.DictComp):
+                return _visit(node.key) or _visit(node.value)
+            return _visit(node.elt)
         if isinstance(node, ast.BoolOp) and isinstance(node.op, ast.And):
             for val in node.values:
-                if _is_statically_falsy(val):
-                    return False
                 if _visit(val):
                     return True
+                if _is_statically_falsy(val):
+                    return False
             return False
         if isinstance(node, ast.BoolOp) and isinstance(node.op, ast.Or):
             for val in node.values:
-                if _is_statically_truthy(val):
-                    return False
                 if _visit(val):
                     return True
+                if _is_statically_truthy(val):
+                    return False
             return False
         if isinstance(node, ast.Call):
             fn = node.func
             if isinstance(fn, ast.Attribute):
                 if fn.attr == "main" and isinstance(fn.value, ast.Name) and fn.value.id in {"pytest", "unittest"}:
                     return True
-                if fn.attr == "run" and isinstance(fn.value, ast.Call):
-                    inner = fn.value.func
-                    if (isinstance(inner, ast.Attribute) and inner.attr == "TextTestRunner") or (
-                        isinstance(inner, ast.Name) and inner.id == "TextTestRunner"
-                    ):
-                        return True
-            elif isinstance(fn, ast.Name) and fn.id in {"pytest_main", "TextTestRunner"}:
+                if fn.attr == "run" and (
+                    _is_text_test_runner_ctor(fn.value)
+                    or (isinstance(fn.value, ast.Name) and fn.value.id in runner_vars)
+                ):
+                    return True
+            elif isinstance(fn, ast.Name) and fn.id == "pytest_main":
                 return True
+            # Consuming builtins (`list(...)`, `any(...)`, `all(...)`, `tuple(...)`, `set(...)`, `sum(...)`, `next(...)`)
+            # force evaluation of direct GeneratorExp arguments; arbitrary unconsumed GeneratorExp objects do not.
+            consumes = isinstance(fn, ast.Name) and fn.id in {"list", "tuple", "set", "any", "all", "sum", "next", "max", "min"}
+            if _visit(fn):
+                return True
+            for arg in node.args:
+                if _visit(arg, consumed_gen=consumes):
+                    return True
+            for kw in node.keywords:
+                if _visit(kw.value, consumed_gen=False):
+                    return True
+            return False
         return any(_visit(ch) for ch in ast.iter_child_nodes(node))
 
     return _visit(tree)
